@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 7: Madarasa · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 7: Madarasa</h1>
+<p>Darasa ni kielelezo cha kutengeneza vitu vinavyofanana. Kila kitu kina data yake (sifa) na matendo yake (njia).</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Akaunti:
+    fafanua __anzisha__(binafsi, mmiliki, salio=0):
+        binafsi.mmiliki = mmiliki
+        binafsi.salio = salio
+
+    fafanua weka(binafsi, kiasi):
+        binafsi.salio = binafsi.salio + kiasi
+
+    fafanua chukua(binafsi, kiasi):
+        kama kiasi &gt; binafsi.salio:
+            chapa(&quot;Salio halitoshi&quot;)
+            rudisha
+        binafsi.salio = binafsi.salio - kiasi
+
+    fafanua __maandishi__(binafsi):
+        rudisha f&quot;Akaunti ya {binafsi.mmiliki}: shilingi {binafsi.salio}&quot;
+
+akaunti = Akaunti(&quot;Asha&quot;, 5000)
+akaunti.weka(2500)
+akaunti.chukua(10000)
+chapa(akaunti)">Jaribu</button><pre><code>darasa Akaunti:
+    fafanua __anzisha__(binafsi, mmiliki, salio=0):
+        binafsi.mmiliki = mmiliki
+        binafsi.salio = salio
+
+    fafanua weka(binafsi, kiasi):
+        binafsi.salio = binafsi.salio + kiasi
+
+    fafanua chukua(binafsi, kiasi):
+        kama kiasi &gt; binafsi.salio:
+            chapa(&quot;Salio halitoshi&quot;)
+            rudisha
+        binafsi.salio = binafsi.salio - kiasi
+
+    fafanua __maandishi__(binafsi):
+        rudisha f&quot;Akaunti ya {binafsi.mmiliki}: shilingi {binafsi.salio}&quot;
+
+akaunti = Akaunti(&quot;Asha&quot;, 5000)
+akaunti.weka(2500)
+akaunti.chukua(10000)
+chapa(akaunti)</code></pre></div>
+<ul><li><code>__anzisha__</code> huitwa kitu kinapoundwa.</li><li><code>binafsi</code> ni kitu chenyewe.</li><li><code>__maandishi__</code> huamua kitu kinavyoonekana kikichapwa.</li></ul>
+<h2>Kurithi</h2>
+<p>Darasa linaweza kurithi kutoka darasa jingine na kuongeza yake:</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mnyama:
+    fafanua __anzisha__(binafsi, jina):
+        binafsi.jina = jina
+
+    fafanua sauti(binafsi):
+        rudisha &quot;...&quot;
+
+    fafanua jitambulishe(binafsi):
+        chapa(f&quot;{binafsi.jina} husema {binafsi.sauti()}&quot;)
+
+darasa Mbwa(Mnyama):
+    fafanua sauti(binafsi):
+        rudisha &quot;Hau hau&quot;
+
+darasa Paka(Mnyama):
+    fafanua sauti(binafsi):
+        rudisha &quot;Nyau&quot;
+
+kwa mnyama katika [Mbwa(&quot;Simba&quot;), Paka(&quot;Mimi&quot;)]:
+    mnyama.jitambulishe()">Jaribu</button><pre><code>darasa Mnyama:
+    fafanua __anzisha__(binafsi, jina):
+        binafsi.jina = jina
+
+    fafanua sauti(binafsi):
+        rudisha &quot;...&quot;
+
+    fafanua jitambulishe(binafsi):
+        chapa(f&quot;{binafsi.jina} husema {binafsi.sauti()}&quot;)
+
+darasa Mbwa(Mnyama):
+    fafanua sauti(binafsi):
+        rudisha &quot;Hau hau&quot;
+
+darasa Paka(Mnyama):
+    fafanua sauti(binafsi):
+        rudisha &quot;Nyau&quot;
+
+kwa mnyama katika [Mbwa(&quot;Simba&quot;), Paka(&quot;Mimi&quot;)]:
+    mnyama.jitambulishe()</code></pre></div>
+<h2>Zoezi</h2>
+<p>Tengeneza darasa <code>Mwanafunzi</code> lenye jina na orodha ya alama, na njia <code>wastani()</code>.</p><nav class="masomo-nav"><a href="somo-06.html">← Somo lililotangulia</a><a class="mbele" href="somo-08.html">Somo linalofuata →</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 5: Orodha na kamusi · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 5: Orodha na kamusi</h1>
+<h2>Orodha</h2>
+<p>Orodha hushika vitu vingi kwa mpangilio. Kitu cha kwanza kina faharasa 0.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="matunda = [&quot;embe&quot;, &quot;chungwa&quot;, &quot;ndizi&quot;]
+chapa(matunda[0])
+chapa(urefu(matunda))
+
+matunda.ongeza(&quot;nanasi&quot;)
+matunda.ondoa(&quot;chungwa&quot;)
+matunda.panga()
+chapa(matunda)
+chapa(&quot;embe&quot; katika matunda)">Jaribu</button><pre><code>matunda = [&quot;embe&quot;, &quot;chungwa&quot;, &quot;ndizi&quot;]
+chapa(matunda[0])
+chapa(urefu(matunda))
+
+matunda.ongeza(&quot;nanasi&quot;)
+matunda.ondoa(&quot;chungwa&quot;)
+matunda.panga()
+chapa(matunda)
+chapa(&quot;embe&quot; katika matunda)</code></pre></div>
+<p>Njia zinazotumika zaidi:</p>
+<div class="jedwali"><table><thead><tr><th>Njia</th><th>Kazi yake</th></tr></thead><tbody><tr><td><code>ongeza(kitu)</code></td><td>huongeza mwishoni</td></tr><tr><td><code>chomeka(nafasi, kitu)</code></td><td>huingiza mahali fulani</td></tr><tr><td><code>ondoa(kitu)</code></td><td>huondoa kitu</td></tr><tr><td><code>chomoa()</code></td><td>huondoa cha mwisho na kukirudisha</td></tr><tr><td><code>panga()</code></td><td>hupanga</td></tr><tr><td><code>pindua()</code></td><td>hugeuza mpangilio</td></tr></tbody></table></div>
+<p>Vijengwa <code>jumla</code>, <code>kubwa_zaidi</code> na <code>ndogo_zaidi</code> hufanya kazi na orodha za namba:</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="alama = [65, 80, 72, 91]
+chapa(jumla(alama) / urefu(alama))
+chapa(kubwa_zaidi(alama), ndogo_zaidi(alama))">Jaribu</button><pre><code>alama = [65, 80, 72, 91]
+chapa(jumla(alama) / urefu(alama))
+chapa(kubwa_zaidi(alama), ndogo_zaidi(alama))</code></pre></div>
+<p>Kipande cha orodha huchukuliwa kwa <code>[mwanzo:mwisho]</code>:</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="namba_zote = [10, 20, 30, 40, 50]
+chapa(namba_zote[1:3])
+chapa(namba_zote[-1])">Jaribu</button><pre><code>namba_zote = [10, 20, 30, 40, 50]
+chapa(namba_zote[1:3])
+chapa(namba_zote[-1])</code></pre></div>
+<h2>Kamusi</h2>
+<p>Kamusi huunganisha ufunguo na thamani yake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="bei = {&quot;mkate&quot;: 1500, &quot;maziwa&quot;: 2000}
+chapa(bei[&quot;mkate&quot;])
+bei[&quot;sukari&quot;] = 3200
+kwa bidhaa, shilingi katika bei.vipengele():
+    chapa(f&quot;{bidhaa}: {shilingi}&quot;)
+chapa(bei.pata(&quot;chumvi&quot;, 0))">Jaribu</button><pre><code>bei = {&quot;mkate&quot;: 1500, &quot;maziwa&quot;: 2000}
+chapa(bei[&quot;mkate&quot;])
+bei[&quot;sukari&quot;] = 3200
+kwa bidhaa, shilingi katika bei.vipengele():
+    chapa(f&quot;{bidhaa}: {shilingi}&quot;)
+chapa(bei.pata(&quot;chumvi&quot;, 0))</code></pre></div>
+<p><code>pata</code> hurudisha thamani ya pili kama ufunguo haupo, badala ya kutoa kosa.</p>
+<h2>Orodha kwa mstari mmoja</h2>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="mraba = [n * n kwa n katika masafa(1, 6)]
+chapa(mraba)
+shufwa = [n kwa n katika masafa(10) kama n % 2 == 0]
+chapa(shufwa)">Jaribu</button><pre><code>mraba = [n * n kwa n katika masafa(1, 6)]
+chapa(mraba)
+shufwa = [n kwa n katika masafa(10) kama n % 2 == 0]
+chapa(shufwa)</code></pre></div>
+<h2>Zoezi</h2>
+<p>Tengeneza kamusi ya majina ya wanafunzi watatu na alama zao. Chapa jina la mwenye alama kubwa zaidi.</p><nav class="masomo-nav"><a href="somo-04.html">← Somo lililotangulia</a><a class="mbele" href="somo-06.html">Somo linalofuata →</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

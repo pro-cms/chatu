@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 11: Tovuti kamili · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 11: Tovuti kamili</h1>
+<p>Ukurasa mmoja ni faili tu. Tovuti kamili huhifadhi data, hupokea fomu na ina ukurasa wa usimamizi.</p>
+<h2>Kuanzisha</h2>
+<div class="msimbo"><pre><code>chatu anzisha tovuti duka
+cd duka
+chatu anzisha programu bidhaa
+chatu andaa hifadhidata
+chatu unda msimamizi
+chatu endesha tovuti</code></pre></div>
+<p>Fungua <code>http://127.0.0.1:8000/</code> kwenye kivinjari. Ukurasa wa usimamizi uko <code>/usimamizi/</code>.</p>
+<h2>Faili za tovuti</h2>
+<div class="jedwali"><table><thead><tr><th>Faili</th><th>Kazi yake</th></tr></thead><tbody><tr><td><code>mipangilio.sw</code></td><td>mipangilio ya tovuti</td></tr><tr><td><code>anwani.sw</code></td><td>anwani ipi inaonyesha ukurasa upi</td></tr><tr><td><code>mitazamo.sw</code></td><td>kazi zinazotengeneza kurasa</td></tr><tr><td><code>bidhaa/miundo.sw</code></td><td>data inayohifadhiwa</td></tr><tr><td><code>bidhaa/usimamizi.sw</code></td><td>kinachoonekana kwenye usimamizi</td></tr></tbody></table></div>
+<h2>Miundo: data yako</h2>
+<p>Kila darasa la muundo ni jedwali kwenye hifadhidata:</p>
+<div class="msimbo"><pre><code>kutoka tovuti leta miundo
+
+darasa Bidhaa(miundo.Muundo):
+    jina = miundo.UgaWaMaandishi(urefu_wa_juu=100)
+    bei = miundo.UgaWaNamba()
+    ipo_dukani = miundo.UgaWaBuli(chaguo_msingi=Kweli)
+
+    fafanua __maandishi__(binafsi):
+        rudisha binafsi.jina</code></pre></div>
+<p>Kila unapobadilisha miundo, endesha <code>chatu andaa hifadhidata</code>.</p>
+<h2>Kutafuta na kuhifadhi</h2>
+<div class="msimbo"><pre><code>Bidhaa.vitu.unda(jina=&quot;Sukari&quot;, bei=3200)
+
+zote = Bidhaa.vitu.zote()
+rahisi = Bidhaa.vitu.chuja(bei__ndogo_kuliko=5000).panga_kwa(&quot;bei&quot;)
+sukari = Bidhaa.vitu.pata(jina=&quot;Sukari&quot;)
+sukari.bei = 3500
+sukari.hifadhi()</code></pre></div>
+<p>Viambishi vya kuchuja: <code>__ina</code>, <code>__inaanza_na</code>, <code>__kubwa_kuliko</code>, <code>__ndogo_kuliko</code>, <code>__kubwa_au_sawa</code>, <code>__ndogo_au_sawa</code>, <code>__mojawapo</code>, <code>__ni_tupu</code>.</p>
+<h2>Mtazamo: kutengeneza ukurasa</h2>
+<div class="msimbo"><pre><code>kutoka tovuti.vipengele leta Ukurasa, Kichwa, Jedwali
+kutoka .miundo leta Bidhaa
+
+fafanua orodha_ya_bidhaa(ombi):
+    ukurasa = Ukurasa(&quot;Bidhaa&quot;)
+    ukurasa.ongeza(
+        Kichwa(&quot;Bidhaa zetu&quot;),
+        Jedwali([&quot;Jina&quot;, &quot;Bei&quot;], [[b.jina, b.bei] kwa b katika Bidhaa.vitu.zote()]),
+    )
+    rudisha ukurasa.jibu(ombi)</code></pre></div>
+<h2>Fomu</h2>
+<div class="msimbo"><pre><code>kutoka tovuti.mkato leta elekeza
+kutoka tovuti.vipengele leta Ukurasa, Fomu, Ingizo
+
+fafanua ongeza_bidhaa(ombi):
+    kama ombi.imetumwa:
+        Bidhaa.vitu.unda(jina=ombi.TUMA[&quot;jina&quot;], bei=namba(ombi.TUMA[&quot;bei&quot;]))
+        rudisha elekeza(&quot;/bidhaa/&quot;)
+    ukurasa = Ukurasa(&quot;Ongeza bidhaa&quot;)
+    ukurasa.ongeza(Fomu(Ingizo(&quot;jina&quot;, &quot;Jina&quot;), Ingizo(&quot;bei&quot;, &quot;Bei&quot;, aina=&quot;namba&quot;),
+                        kitufe=&quot;Hifadhi&quot;))
+    rudisha ukurasa.jibu(ombi)</code></pre></div>
+<h2>Anwani</h2>
+<div class="msimbo"><pre><code>kutoka tovuti.anwani leta njia
+kutoka . leta mitazamo
+
+mifumo_ya_anwani = [
+    njia(&quot;&quot;, mitazamo.orodha_ya_bidhaa),
+    njia(&quot;ongeza/&quot;, mitazamo.ongeza_bidhaa),
+    njia(&quot;&lt;namba:kitambulisho&gt;/&quot;, mitazamo.bidhaa_moja),
+]</code></pre></div>
+<h2>Zoezi</h2>
+<p>Ongeza uga <code>maelezo</code> kwenye <code>Bidhaa</code>, andaa hifadhidata, na uonyeshe maelezo kwenye jedwali.</p><nav class="masomo-nav"><a href="somo-10.html">← Somo lililotangulia</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

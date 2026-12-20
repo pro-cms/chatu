@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaribu · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+
+<h1>Jaribu Chatu</h1>
+<p>Andika programu hapa chini kisha bonyeza <strong>Endesha</strong>. Kila kitu hufanyika ndani ya kivinjari chako; hakuna cha kusakinisha.</p>
+<div class="uwanja">
+<label for="msimbo">Programu</label>
+<textarea id="msimbo" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<p><button class="kitufe" id="endesha" type="button" disabled>Inapakia Chatu…</button>
+<button class="kitufe pili" id="safisha" type="button">Futa matokeo</button></p>
+<label for="matokeo">Matokeo</label>
+<pre id="matokeo" aria-live="polite"></pre>
+</div>
+
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
+<script>
+const MFANO = `jina = "dunia"
+chapa(f"Habari, {jina}!")
+
+kwa i katika masafa(1, 6):
+    chapa(i, "x 7 =", i * 7)
+`;
+const msimbo = document.getElementById("msimbo");
+const matokeo = document.getElementById("matokeo");
+const kitufe = document.getElementById("endesha");
+msimbo.value = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : MFANO;
+msimbo.addEventListener("keydown", function (tukio) {
+  if (tukio.key === "Tab") {
+    tukio.preventDefault();
+    const a = msimbo.selectionStart;
+    msimbo.setRangeText("    ", a, msimbo.selectionEnd, "end");
+  }
+});
+document.getElementById("safisha").addEventListener("click", function () { matokeo.textContent = ""; });
+function andika(maandishi) { matokeo.textContent += maandishi + "\n"; }
+async function anza() {
+  try {
+    const pyodide = await loadPyodide({ stdout: andika, stderr: andika });
+    const jibu = await fetch("chatu.zip");
+    pyodide.unpackArchive(await jibu.arrayBuffer(), "zip");
+    pyodide.runPython(`
+import sys
+from chatu.amri import endesha_msimbo
+def _endesha(chanzo):
+    try:
+        endesha_msimbo(chanzo, "programu.sw")
+    except SystemExit:
+        pass
+    sys.stdout.flush(); sys.stderr.flush()
+`);
+    const endesha = pyodide.globals.get("_endesha");
+    kitufe.textContent = "Endesha";
+    kitufe.disabled = false;
+    kitufe.addEventListener("click", function () {
+      matokeo.textContent = "";
+      endesha(msimbo.value);
+    });
+  } catch (kosa) {
+    kitufe.textContent = "Imeshindikana kupakia";
+    andika("Chatu haikuweza kupakiwa. Kagua mtandao wako, kisha fungua ukurasa upya.");
+  }
+}
+anza();
+</script>
+</body>
+</html>

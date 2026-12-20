@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 8: Faili na makosa · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 8: Faili na makosa</h1>
+<h2>Kuandika na kusoma faili</h2>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="pamoja fungua(&quot;orodha.txt&quot;, &quot;andika&quot;) iwe faili:
+    faili.andika(&quot;mkate\n&quot;)
+    faili.andika(&quot;maziwa\n&quot;)
+
+pamoja fungua(&quot;orodha.txt&quot;) iwe faili:
+    kwa mstari katika faili:
+        chapa(mstari.nyoa())">Jaribu</button><pre><code>pamoja fungua(&quot;orodha.txt&quot;, &quot;andika&quot;) iwe faili:
+    faili.andika(&quot;mkate\n&quot;)
+    faili.andika(&quot;maziwa\n&quot;)
+
+pamoja fungua(&quot;orodha.txt&quot;) iwe faili:
+    kwa mstari katika faili:
+        chapa(mstari.nyoa())</code></pre></div>
+<p>Hali za kufungua faili ni <code>&quot;soma&quot;</code> (kawaida), <code>&quot;andika&quot;</code> (hufuta yaliyokuwepo) na <code>&quot;ongeza&quot;</code> (huandika mwishoni). <code>pamoja</code> hufunga faili lenyewe ukimaliza.</p>
+<h2>Makosa</h2>
+<p>Programu ikikutana na tatizo, Chatu hueleza kosa na mstari lilipotokea:</p>
+<div class="msimbo"><pre><code>Ufuatiliaji wa kosa (hatua ya mwisho iko chini):
+  Faili &quot;hesabu.sw&quot;, mstari 2, katika &lt;moduli&gt;
+    chapa(10 / idadi)
+KosaLaKugawaKwaSifuri: kugawa kwa sifuri</code></pre></div>
+<p>Soma mstari wa mwisho kwanza: unasema nini kimeharibika.</p>
+<h2>Kushughulikia makosa</h2>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua gawa_salama(a, b):
+    jaribu:
+        rudisha a / b
+    isipokuwa KosaLaKugawaKwaSifuri:
+        chapa(&quot;Huwezi kugawa kwa sifuri&quot;)
+        rudisha Hakuna
+
+chapa(gawa_salama(10, 2))
+chapa(gawa_salama(10, 0))">Jaribu</button><pre><code>fafanua gawa_salama(a, b):
+    jaribu:
+        rudisha a / b
+    isipokuwa KosaLaKugawaKwaSifuri:
+        chapa(&quot;Huwezi kugawa kwa sifuri&quot;)
+        rudisha Hakuna
+
+chapa(gawa_salama(10, 2))
+chapa(gawa_salama(10, 0))</code></pre></div>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    umri = namba(&quot;ishirini&quot;)
+isipokuwa KosaLaThamani iwe kosa:
+    chapa(&quot;Hiyo si namba:&quot;, kosa)
+hatimaye:
+    chapa(&quot;Tumemaliza&quot;)">Jaribu</button><pre><code>jaribu:
+    umri = namba(&quot;ishirini&quot;)
+isipokuwa KosaLaThamani iwe kosa:
+    chapa(&quot;Hiyo si namba:&quot;, kosa)
+hatimaye:
+    chapa(&quot;Tumemaliza&quot;)</code></pre></div>
+<p>Makosa yanayotokea zaidi:</p>
+<div class="jedwali"><table><thead><tr><th>Kosa</th><th>Chanzo chake</th></tr></thead><tbody><tr><td><code>KosaLaJina</code></td><td>umetumia jina ambalo halijafafanuliwa</td></tr><tr><td><code>KosaLaAina</code></td><td>umechanganya aina, kama maandishi na namba</td></tr><tr><td><code>KosaLaThamani</code></td><td>thamani haifai, kama <code>namba(&quot;abc&quot;)</code></td></tr><tr><td><code>KosaLaFaharasa</code></td><td>faharasa iko nje ya orodha</td></tr><tr><td><code>KosaLaUfunguo</code></td><td>ufunguo haumo kwenye kamusi</td></tr><tr><td><code>KosaLaFailiHalipo</code></td><td>faili halipo</td></tr></tbody></table></div>
+<h2>Zoezi</h2>
+<p>Andika programu inayouliza namba mbili na kuzigawa. Mtumiaji akiandika kisicho namba, mwombe ajaribu tena.</p><nav class="masomo-nav"><a href="somo-07.html">← Somo lililotangulia</a><a class="mbele" href="somo-09.html">Somo linalofuata →</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

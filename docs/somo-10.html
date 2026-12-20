@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 10: Ukurasa wako wa kwanza · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 10: Ukurasa wako wa kwanza</h1>
+<p>Moduli ya <code>vipengele</code> hutengeneza ukurasa wa tovuti wenye mwonekano wa kisasa. Wewe unataja vipengele unavyotaka; mpangilio na rangi vimekwisha andaliwa.</p>
+<div class="msimbo"><pre><code>kutoka vipengele leta Ukurasa, Kichwa, Aya, Orodha, Jedwali, Kadi, Safu
+
+ukurasa = Ukurasa(&quot;Mgahawa wa Mama Asha&quot;, rangi=&quot;machungwa&quot;)
+ukurasa.ongeza(
+    Kichwa(&quot;Karibu Mgahawa wa Mama Asha&quot;),
+    Aya(&quot;Tunapika chakula cha nyumbani kila siku.&quot;),
+    Kichwa(&quot;Vyakula vya leo&quot;, ngazi=2),
+    Jedwali(
+        [&quot;Chakula&quot;, &quot;Bei&quot;],
+        [[&quot;Wali na maharage&quot;, 3000], [&quot;Ugali na samaki&quot;, 5000], [&quot;Chipsi mayai&quot;, 3500]],
+    ),
+    Safu(
+        Kadi(&quot;Saa za kazi&quot;, Aya(&quot;Jumatatu hadi Jumamosi, saa 1 asubuhi hadi saa 3 usiku.&quot;)),
+        Kadi(&quot;Mahali&quot;, Aya(&quot;Mtaa wa Uhuru, karibu na soko.&quot;)),
+    ),
+)
+ukurasa.fungua()</code></pre></div>
+<p><code>ukurasa.fungua()</code> hufungua ukurasa kwenye kivinjari chako. <code>ukurasa.hifadhi(&quot;mgahawa.html&quot;)</code> huuhifadhi kwenye faili.</p>
+<h2>Vipengele vilivyopo</h2>
+<div class="jedwali"><table><thead><tr><th>Kipengele</th><th>Kazi yake</th></tr></thead><tbody><tr><td><code>Kichwa(maandishi, ngazi=1)</code></td><td>kichwa cha habari</td></tr><tr><td><code>Aya(maandishi)</code></td><td>aya ya maandishi</td></tr><tr><td><code>Kiungo(maandishi, anwani)</code></td><td>kiungo cha kwenda ukurasa mwingine</td></tr><tr><td><code>Picha(anwani, maelezo)</code></td><td>picha</td></tr><tr><td><code>Orodha(vitu, namba=Uongo)</code></td><td>orodha ya vitu</td></tr><tr><td><code>Jedwali(vichwa, safu)</code></td><td>jedwali</td></tr><tr><td><code>Kadi(kichwa, ...)</code></td><td>kisanduku chenye kichwa</td></tr><tr><td><code>Safu(...)</code></td><td>vipengele kando kwa kando</td></tr><tr><td><code>Tahadhari(maandishi, aina=&quot;taarifa&quot;)</code></td><td>ujumbe wenye rangi</td></tr><tr><td><code>Kitufe(maandishi, anwani)</code></td><td>kitufe</td></tr><tr><td><code>Fomu(...)</code>, <code>Ingizo</code>, <code>EneoLaMaandishi</code>, <code>Chaguo</code>, <code>Tiki</code></td><td>fomu ya kujaza</td></tr></tbody></table></div>
+<p>Rangi zilizopo: <code>&quot;kijani&quot;</code>, <code>&quot;buluu&quot;</code>, <code>&quot;nyekundu&quot;</code>, <code>&quot;zambarau&quot;</code>, <code>&quot;machungwa&quot;</code>, <code>&quot;nyeusi&quot;</code>.</p>
+<h2>Menyu</h2>
+<div class="msimbo"><pre><code>ukurasa = Ukurasa(&quot;Duka&quot;, menyu=[(&quot;Nyumbani&quot;, &quot;/&quot;), (&quot;Bidhaa&quot;, &quot;/bidhaa/&quot;)])</code></pre></div>
+<h2>Zoezi</h2>
+<p>Tengeneza ukurasa unaokutambulisha: jina lako, unachopenda (orodha), na jedwali la ratiba yako ya wiki.</p><nav class="masomo-nav"><a href="somo-09.html">← Somo lililotangulia</a><a class="mbele" href="somo-11.html">Somo linalofuata →</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

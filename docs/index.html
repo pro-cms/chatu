@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatu · Lugha ya programu kwa Kiswahili</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main>
+
+<section class="shujaa">
+<div>
+<h1>Andika programu kwa Kiswahili</h1>
+<p class="utangulizi">Chatu ni lugha kamili ya programu ambayo maneno yake yote ni ya Kiswahili: maagizo, makosa, moduli na hata zana za kutengeneza tovuti. Huhitaji kujua Kiingereza ili kuanza.</p>
+<p><a class="kitufe" href="jaribu.html">Jaribu sasa kwenye kivinjari</a> <a class="kitufe pili" href="somo-01.html">Anza somo la kwanza</a></p>
+</div>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua salamu(jina):
+    kama jina == &quot;&quot;:
+        rudisha &quot;Habari, mgeni!&quot;
+    vinginevyo:
+        rudisha f&quot;Habari, {jina}!&quot;
+
+kwa jina katika [&quot;Asha&quot;, &quot;Juma&quot;, &quot;&quot;]:
+    chapa(salamu(jina))">Jaribu</button><pre><code>fafanua salamu(jina):
+    kama jina == &quot;&quot;:
+        rudisha &quot;Habari, mgeni!&quot;
+    vinginevyo:
+        rudisha f&quot;Habari, {jina}!&quot;
+
+kwa jina katika [&quot;Asha&quot;, &quot;Juma&quot;, &quot;&quot;]:
+    chapa(salamu(jina))</code></pre></div>
+</section>
+
+<section class="safu">
+<div class="kadi"><h3>Lugha nzima kwa Kiswahili</h3><p>Maneno yote ya lugha, vijengwa, makosa na njia za maandishi, orodha, kamusi na faili yana majina ya Kiswahili.</p></div>
+<div class="kadi"><h3>Makosa yanayoeleweka</h3><p>Kosa likitokea, Chatu hukuambia kwa Kiswahili nini kimeharibika na kwenye mstari upi, na hupendekeza jina sahihi.</p></div>
+<div class="kadi"><h3>Tovuti bila HTML</h3><p>Tengeneza kurasa, fomu, hifadhidata na ukurasa wa usimamizi kwa amri chache: <code>chatu anzisha tovuti duka</code>.</p></div>
+</section>
+
+<h2 id="kusakinisha">Kusakinisha</h2>
+<p>Unahitaji Python 3.12 au mpya zaidi kwenye kompyuta yako. Kisha endesha:</p>
+<div class="msimbo"><pre><code>pip install "chatu[tovuti] @ git+https://github.com/pro-cms/chatu"</code></pre></div>
+<p>Baada ya hapo amri ya <code>chatu</code> inapatikana:</p>
+<div class="msimbo"><pre><code>chatu                          fungua dirisha la maingiliano
+chatu endesha programu.sw      endesha programu
+chatu onyesha masomo           orodhesha masomo
+chatu anzisha tovuti duka      anzisha tovuti mpya
+chatu onyesha msaada           onyesha amri zote</code></pre></div>
+<p>Hutaki kusakinisha chochote? <a href="jaribu.html">Jaribu Chatu ndani ya kivinjari</a>, hata kwenye simu.</p>
+
+<h2 id="masomo">Masomo</h2>
+<p>Masomo kumi na moja, kuanzia programu ya kwanza hadi tovuti yenye hifadhidata. Kila mfano una kitufe cha <strong>Jaribu</strong>.</p>
+<ol class="masomo"><li><a href="somo-01.html">Somo la 1: Kuanza</a></li><li><a href="somo-02.html">Somo la 2: Vigeu na aina za data</a></li><li><a href="somo-03.html">Somo la 3: Maamuzi</a></li><li><a href="somo-04.html">Somo la 4: Vitanzi</a></li><li><a href="somo-05.html">Somo la 5: Orodha na kamusi</a></li><li><a href="somo-06.html">Somo la 6: Kazi</a></li><li><a href="somo-07.html">Somo la 7: Madarasa</a></li><li><a href="somo-08.html">Somo la 8: Faili na makosa</a></li><li><a href="somo-09.html">Somo la 9: Moduli</a></li><li><a href="somo-10.html">Somo la 10: Ukurasa wako wa kwanza</a></li><li><a href="somo-11.html">Somo la 11: Tovuti kamili</a></li></ol>
+
+<h2>Chatu inavyofanya kazi</h2>
+<p>Chatu imejengwa juu ya injini ya Python, kwa hiyo ina kasi na uimara wake. Majina unayoyatunga wewe hayabadilishwi kamwe; Chatu hutafsiri tu majina ya lugha na ya maktaba, kwa kuangalia aina halisi ya kila kitu wakati programu inaendeshwa. Maneno yote yako kwenye <a href="kamusi.html">kamusi</a>, na unaweza kupendekeza neno bora kupitia <a href="https://github.com/pro-cms/chatu/issues">GitHub</a>.</p>
+
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

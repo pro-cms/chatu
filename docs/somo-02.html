@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 2: Vigeu na aina za data · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 2: Vigeu na aina za data</h1>
+<p>Kigeu ni jina unalolipa thamani ili uitumie baadaye.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jina = &quot;Asha&quot;
+umri = 20
+chapa(jina, &quot;ana miaka&quot;, umri)
+umri = umri + 1
+chapa(&quot;Mwakani atakuwa na&quot;, umri)">Jaribu</button><pre><code>jina = &quot;Asha&quot;
+umri = 20
+chapa(jina, &quot;ana miaka&quot;, umri)
+umri = umri + 1
+chapa(&quot;Mwakani atakuwa na&quot;, umri)</code></pre></div>
+<h2>Aina za data</h2>
+<div class="jedwali"><table><thead><tr><th>Aina</th><th>Mfano</th><th>Maana</th></tr></thead><tbody><tr><td><code>maandishi</code></td><td><code>&quot;Habari&quot;</code></td><td>herufi na maneno</td></tr><tr><td><code>namba</code></td><td><code>25</code></td><td>namba kamili</td></tr><tr><td><code>desimali</code></td><td><code>2.5</code></td><td>namba yenye sehemu</td></tr><tr><td><code>buli</code></td><td><code>Kweli</code>, <code>Uongo</code></td><td>ndiyo au hapana</td></tr><tr><td><code>Hakuna</code></td><td><code>Hakuna</code></td><td>hakuna thamani</td></tr></tbody></table></div>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="chapa(aina(&quot;Habari&quot;))
+chapa(aina(25))
+chapa(aina(2.5))
+chapa(aina(Kweli))">Jaribu</button><pre><code>chapa(aina(&quot;Habari&quot;))
+chapa(aina(25))
+chapa(aina(2.5))
+chapa(aina(Kweli))</code></pre></div>
+<h2>Kubadilisha aina</h2>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="bei = &quot;1500&quot;
+jumla = namba(bei) * 2
+chapa(jumla)
+chapa(&quot;Jumla ni &quot; + maandishi(jumla))">Jaribu</button><pre><code>bei = &quot;1500&quot;
+jumla = namba(bei) * 2
+chapa(jumla)
+chapa(&quot;Jumla ni &quot; + maandishi(jumla))</code></pre></div>
+<h2>Maandishi ya f</h2>
+<p>Herufi <code>f</code> kabla ya nukuu hukuruhusu kuweka vigeu ndani ya maandishi kwa mabano <code>{}</code>:</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jina = &quot;Juma&quot;
+bei = 2500
+chapa(f&quot;{jina} amelipa shilingi {bei}&quot;)
+chapa(f&quot;Nusu yake ni {bei / 2}&quot;)">Jaribu</button><pre><code>jina = &quot;Juma&quot;
+bei = 2500
+chapa(f&quot;{jina} amelipa shilingi {bei}&quot;)
+chapa(f&quot;Nusu yake ni {bei / 2}&quot;)</code></pre></div>
+<h2>Kupokea jibu kutoka kwa mtumiaji</h2>
+<p><code>ingiza</code> husubiri mtumiaji aandike, kisha hurudisha alichoandika kama maandishi:</p>
+<div class="msimbo"><pre><code>jina = ingiza(&quot;Jina lako nani? &quot;)
+mwaka = namba(ingiza(&quot;Ulizaliwa mwaka gani? &quot;))
+chapa(f&quot;Habari {jina}, una miaka {2026 - mwaka}&quot;)</code></pre></div>
+<h2>Zoezi</h2>
+<p>Andika programu inayouliza urefu na upana wa shamba, kisha ichape eneo lake.</p><nav class="masomo-nav"><a href="somo-01.html">← Somo lililotangulia</a><a class="mbele" href="somo-03.html">Somo linalofuata →</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somo la 1: Kuanza · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<h1>Somo la 1: Kuanza</h1>
+<p>Chatu ni lugha ya kuandika programu za kompyuta kwa Kiswahili. Programu ni orodha ya maagizo ambayo kompyuta huyafuata, moja baada ya jingine.</p>
+<h2>Programu yako ya kwanza</h2>
+<p>Fungua faili jipya, liite <code>salamu.sw</code>, na uandike:</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="chapa(&quot;Habari, dunia!&quot;)">Jaribu</button><pre><code>chapa(&quot;Habari, dunia!&quot;)</code></pre></div>
+<p>Liendeshe kwa amri hii:</p>
+<div class="msimbo"><pre><code>chatu endesha salamu.sw</code></pre></div>
+<p>Kompyuta itaandika <code>Habari, dunia!</code>. Neno <code>chapa</code> huonyesha kitu kwenye skrini. Maandishi huwekwa ndani ya alama za nukuu.</p>
+<h2>Dirisha la maingiliano</h2>
+<p>Ukiandika <code>chatu</code> peke yake, dirisha la maingiliano hufunguka. Humo unaandika agizo moja na kuona jibu papo hapo:</p>
+<div class="msimbo"><pre><code>&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; chapa(&quot;Karibu&quot;)
+Karibu</code></pre></div>
+<p>Andika <code>toka()</code> kumaliza.</p>
+<h2>Hesabu</h2>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="chapa(7 + 3)     # kujumlisha
+chapa(7 - 3)     # kutoa
+chapa(7 * 3)     # kuzidisha
+chapa(7 / 2)     # kugawa: 3.5
+chapa(7 // 2)    # kugawa bila sehemu: 3
+chapa(7 % 2)     # baki: 1
+chapa(2 ** 10)   # kipeo: 1024">Jaribu</button><pre><code>chapa(7 + 3)     # kujumlisha
+chapa(7 - 3)     # kutoa
+chapa(7 * 3)     # kuzidisha
+chapa(7 / 2)     # kugawa: 3.5
+chapa(7 // 2)    # kugawa bila sehemu: 3
+chapa(7 % 2)     # baki: 1
+chapa(2 ** 10)   # kipeo: 1024</code></pre></div>
+<p>Maandishi yanayofuata alama <code>#</code> ni maelezo kwa msomaji. Kompyuta huyaruka.</p>
+<h2>Zoezi</h2>
+<p>Andika programu inayochapa jina lako, kisha umri wako ukizidishwa kwa 12 (miezi uliyoishi).</p><nav class="masomo-nav"><a class="mbele" href="somo-02.html">Somo linalofuata →</a></nav>
+</main>
+<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>
