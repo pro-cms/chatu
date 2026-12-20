@@ -6,6 +6,7 @@ Endesha: python3.13 zana/jenga_hati.py
 import html
 import os
 import re
+import shutil
 import sys
 import zipfile
 
@@ -14,6 +15,9 @@ sys.path.insert(0, MZIZI)
 
 from chatu import __version__ as TOLEO  # noqa: E402
 from chatu import kamusi  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marejeo  # noqa: E402
 
 HATI = os.path.join(MZIZI, "docs")
 MASOMO = os.path.join(MZIZI, "chatu", "masomo")
@@ -31,7 +35,7 @@ UKURASA = """<!doctype html>
 <body>
 <header class="juu"><div>
 <a class="nembo" href="index.html">Chatu</a>
-<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="{hazina}">GitHub</a></nav>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="{hazina}">GitHub</a></nav>
 </div></header>
 <main{darasa}>
 {mwili}
@@ -72,8 +76,8 @@ def markdown(chanzo):
             if lugha == "chatu":
                 kitufe = ('<button class="jaribu" type="button" data-msimbo="'
                           + html.escape(maandishi) + '">Jaribu</button>')
-            matokeo.append(f'<div class="msimbo">{kitufe}<pre><code>'
-                           f"{html.escape(maandishi)}</code></pre></div>")
+            ndani = marejeo.rangi(maandishi) if lugha == "chatu" else html.escape(maandishi)
+            matokeo.append(f'<div class="msimbo">{kitufe}<pre><code>{ndani}</code></pre></div>')
         elif mstari.startswith("#"):
             ngazi = len(mstari) - len(mstari.lstrip("#"))
             matokeo.append(f"<h{ngazi}>{ndani_ya_mstari(mstari[ngazi:].strip())}</h{ngazi}>")
@@ -142,20 +146,42 @@ def masomo():
     return orodha
 
 
+MIFANO_RAHISI = [
+    ("Salamu", "Onyesha maandishi kwenye skrini.",
+     'andika("Habari, dunia!")'),
+    ("Hesabu", "Kompyuta ni kikokotoo chenye nguvu.",
+     'bei = 1500\nidadi = 4\nandika("Jumla:", bei * idadi)'),
+    ("Uamuzi", "Fanya jambo tofauti kulingana na sharti.",
+     'umri = 20\nkama umri >= 18:\n    andika("Ni mtu mzima")\nsivyo:\n    andika("Ni mtoto")'),
+    ("Kitanzi", "Rudia kazi mara nyingi.",
+     'kwa i katika masafa(1, 6):\n    andika(i, "x 7 =", i * 7)'),
+    ("Orodha", "Hifadhi vitu vingi pamoja.",
+     'matunda = ["embe", "ndizi", "papai"]\nmatunda.ongeza("nanasi")\nkwa tunda katika matunda:\n    andika("Napenda", tunda)'),
+    ("Kazi", "Ipe kazi jina, kisha itumie tena na tena.",
+     'fafanua salimia(jina):\n    andika("Habari,", jina + "!")\n\nsalimia("Asha")\nsalimia("Juma")'),
+]
+
 MFANO = '''fafanua salamu(jina):
     kama jina == "":
         rudisha "Habari, mgeni!"
-    vinginevyo:
+    sivyo:
         rudisha f"Habari, {jina}!"
 
 kwa jina katika ["Asha", "Juma", ""]:
     andika(salamu(jina))'''
+
+SAKINISHA_MAC = "curl -fsSL https://pro-cms.github.io/chatu/sakinisha.sh | sh"
+SAKINISHA_WIN = "irm https://pro-cms.github.io/chatu/sakinisha.ps1 | iex"
 
 
 def nyumbani(orodha_ya_masomo):
     masomo_html = "".join(
         f'<li><a href="{lengo}">{html.escape(kichwa)}</a></li>'
         for lengo, kichwa in orodha_ya_masomo)
+    mifano = "".join(
+        f'<div class="kadi mfano"><h3>{html.escape(kichwa)}</h3><p>{html.escape(elezo)}</p>'
+        f"{marejeo.kizuizi(msimbo)}</div>"
+        for kichwa, elezo, msimbo in MIFANO_RAHISI)
     mwili = f"""
 <section class="shujaa">
 <div>
@@ -163,34 +189,153 @@ def nyumbani(orodha_ya_masomo):
 <p class="utangulizi">Chatu ni lugha kamili ya programu ambayo maneno yake yote ni ya Kiswahili: maagizo, makosa, moduli na hata zana za kutengeneza tovuti. Huhitaji kujua Kiingereza ili kuanza.</p>
 <p><a class="kitufe" href="jaribu.html">Jaribu sasa kwenye kivinjari</a> <a class="kitufe pili" href="somo-01.html">Anza somo la kwanza</a></p>
 </div>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="{html.escape(MFANO)}">Jaribu</button><pre><code>{html.escape(MFANO)}</code></pre></div>
+{marejeo.kizuizi(MFANO)}
 </section>
 
-<section class="safu">
-<div class="kadi"><h3>Lugha nzima kwa Kiswahili</h3><p>Maneno yote ya lugha, vijengwa, makosa na njia za maandishi, orodha, kamusi na faili yana majina ya Kiswahili.</p></div>
-<div class="kadi"><h3>Makosa yanayoeleweka</h3><p>Kosa likitokea, Chatu hukuambia kwa Kiswahili nini kimeharibika na kwenye mstari upi, na hupendekeza jina sahihi.</p></div>
-<div class="kadi"><h3>Tovuti bila HTML</h3><p>Tengeneza kurasa, fomu, hifadhidata na ukurasa wa usimamizi kwa amri chache: <code>chatu anzisha tovuti duka</code>.</p></div>
-</section>
+<h2 id="mifano">Mifano rahisi</h2>
+<p>Programu sita ndogo. Bonyeza <strong>Jaribu</strong> kwenye yoyote uiendeshe na kuibadilisha, bila kusakinisha chochote.</p>
+<section class="safu mifano">{mifano}</section>
 
 <h2 id="kusakinisha">Kusakinisha</h2>
-<p>Unahitaji Python 3.12 au mpya zaidi kwenye kompyuta yako. Kisha endesha:</p>
-<div class="msimbo"><pre><code>pip install "chatu[tovuti] @ git+{HAZINA}"</code></pre></div>
-<p>Baada ya hapo amri ya <code>chatu</code> inapatikana:</p>
-<div class="msimbo"><pre><code>chatu                          fungua dirisha la maingiliano
-chatu endesha programu.sw      endesha programu
-chatu onyesha masomo           orodhesha masomo
-chatu anzisha tovuti duka      anzisha tovuti mpya
-chatu onyesha msaada           onyesha amri zote</code></pre></div>
-<p>Hutaki kusakinisha chochote? <a href="jaribu.html">Jaribu Chatu ndani ya kivinjari</a>, hata kwenye simu.</p>
+<p>Fungua dirisha la amri, bandika mstari mmoja, bonyeza Enter. Python ikikosekana, huletwa yenyewe.</p>
+<div class="safu">
+<div class="kadi"><h3>macOS na Linux</h3><div class="msimbo"><pre><code>{html.escape(SAKINISHA_MAC)}</code></pre></div></div>
+<div class="kadi"><h3>Windows (PowerShell)</h3><div class="msimbo"><pre><code>{html.escape(SAKINISHA_WIN)}</code></pre></div></div>
+</div>
+<p>Kisha andika <code>chatu</code>. <a href="sakinisha.html">Mwongozo kamili wa kusakinisha</a>, pamoja na <a href="kihariri.html">rangi za msimbo kwenye VS Code</a>. Hutaki kusakinisha? <a href="jaribu.html">Jaribu ndani ya kivinjari</a>, hata kwenye simu.</p>
+
+<h2>Kwa nini Chatu</h2>
+<section class="safu">
+<div class="kadi"><h3>Lugha nzima kwa Kiswahili</h3><p>Maneno yote ya lugha, vijengwa, makosa na njia za maandishi, orodha, kamusi na faili yana majina ya Kiswahili.</p></div>
+<div class="kadi"><h3>Kila neno limeelezwa</h3><p>Andika <code>msaada(kwa)</code> au <code>chatu eleza kwa</code> upate maana na mfano. <a href="marejeo.html">Marejeo</a> yana kila neno.</p></div>
+<div class="kadi"><h3>Makosa yanayoeleweka</h3><p>Kosa likitokea, Chatu hukuambia kwa Kiswahili nini kimeharibika, kwenye mstari upi, na hupendekeza jina sahihi. <a href="makosa.html">Soma kuhusu makosa</a>.</p></div>
+<div class="kadi"><h3>Tovuti bila HTML</h3><p>Tengeneza kurasa, fomu, hifadhidata na ukurasa wa usimamizi kwa amri chache: <code>chatu anzisha tovuti duka</code>.</p></div>
+<div class="kadi"><h3>Kihariri chenye rangi</h3><p>Kiendelezi cha VS Code hupaka msimbo rangi, hueleza neno ukiligusa na huendesha programu kwa F5.</p></div>
+<div class="kadi"><h3>Nguvu ya Python chini yake</h3><p>Chatu huendeshwa na injini ya Python, kwa hiyo maktaba zake zote zinapatikana kwa <code>leta</code>.</p></div>
+</section>
 
 <h2 id="masomo">Masomo</h2>
-<p>Masomo kumi na moja, kuanzia programu ya kwanza hadi tovuti yenye hifadhidata. Kila mfano una kitufe cha <strong>Jaribu</strong>.</p>
+<p>Masomo {len(orodha_ya_masomo)}, kuanzia programu ya kwanza hadi tovuti yenye hifadhidata. Kila mfano una kitufe cha <strong>Jaribu</strong>.</p>
 <ol class="masomo">{masomo_html}</ol>
 
 <h2>Chatu inavyofanya kazi</h2>
-<p>Chatu imejengwa juu ya injini ya Python, kwa hiyo ina kasi na uimara wake. Majina unayoyatunga wewe hayabadilishwi kamwe; Chatu hutafsiri tu majina ya lugha na ya maktaba, kwa kuangalia aina halisi ya kila kitu wakati programu inaendeshwa. Maneno yote yako kwenye <a href="kamusi.html">kamusi</a>, na unaweza kupendekeza neno bora kupitia <a href="{HAZINA}/issues">GitHub</a>.</p>
+<p>Majina unayoyatunga wewe hayabadilishwi kamwe; Chatu hutafsiri tu majina ya lugha na ya maktaba, kwa kuangalia aina halisi ya kila kitu wakati programu inaendeshwa. Maneno yote yako kwenye <a href="marejeo.html">marejeo</a>, na unaweza kupendekeza neno bora kupitia <a href="{HAZINA}/issues">GitHub</a>.</p>
 """
     andika("index.html", "Chatu · Lugha ya programu kwa Kiswahili", mwili, HATI_YA_JARIBU)
+
+
+SAKINISHA = f"""
+<h1>Kusakinisha Chatu</h1>
+<p>Kusakinisha huchukua dakika moja au mbili. Unahitaji mtandao mara hii moja tu.</p>
+
+<h2 id="mac">macOS na Linux</h2>
+<ol class="hatua">
+<li>Fungua programu ya <strong>Terminal</strong> (kwenye macOS: bonyeza Command na Nafasi, andika Terminal, bonyeza Enter).</li>
+<li>Nakili mstari huu, ubandike kwenye Terminal, kisha bonyeza Enter:
+<div class="msimbo"><pre><code>{html.escape(SAKINISHA_MAC)}</code></pre></div></li>
+<li>Subiri hadi uone neno <strong>Tayari!</strong></li>
+<li>Funga Terminal, ifungue upya, kisha andika <code>chatu</code> na ubonyeze Enter.</li>
+</ol>
+
+<h2 id="windows">Windows</h2>
+<ol class="hatua">
+<li>Bonyeza kitufe cha Windows, andika <strong>PowerShell</strong>, bonyeza Enter.</li>
+<li>Nakili mstari huu, ubandike kwenye PowerShell, kisha bonyeza Enter:
+<div class="msimbo"><pre><code>{html.escape(SAKINISHA_WIN)}</code></pre></div></li>
+<li>Subiri hadi uone neno <strong>Tayari!</strong></li>
+<li>Funga PowerShell, ifungue upya, kisha andika <code>chatu</code> na ubonyeze Enter.</li>
+</ol>
+
+<h2 id="simu">Simu au kompyuta ya mtu mwingine</h2>
+<p>Huhitaji kusakinisha chochote: fungua <a href="jaribu.html">ukurasa wa Jaribu</a> kwenye kivinjari na uandike programu hapo hapo.</p>
+
+<h2 id="kagua">Kagua kama imefanikiwa</h2>
+<p>Ukiandika <code>chatu</code> utaona dirisha la maingiliano. Andika mstari huu na ubonyeze Enter:</p>
+{marejeo.kizuizi('andika("Habari, dunia!")', jaribu=False)}
+<p>Ukiona <code>Habari, dunia!</code>, kila kitu kiko sawa. Andika <code>toka()</code> kutoka.</p>
+
+<h2 id="kwanza">Programu yako ya kwanza kwenye faili</h2>
+<ol class="hatua">
+<li>Fungua kihariri chochote cha maandishi (au <a href="kihariri.html">VS Code</a>) na uandike:
+{marejeo.kizuizi('jina = ingiza("Jina lako ni nani? ")' + chr(10) + 'andika("Karibu,", jina)', jaribu=False)}</li>
+<li>Hifadhi faili kwa jina la <code>salamu.sw</code>.</li>
+<li>Kwenye dirisha la amri, nenda kwenye saraka ya faili hilo kisha andika:
+<div class="msimbo"><pre><code>chatu endesha salamu.sw</code></pre></div></li>
+</ol>
+
+<h2 id="kinachotokea">Kisakinishi kinafanya nini</h2>
+<ul>
+<li>Huweka Chatu ndani ya saraka ya <code>.chatu</code> kwenye saraka yako ya nyumbani. Hakigusi programu nyingine.</li>
+<li>Huweka amri ya <code>chatu</code> mahali ambapo dirisha la amri huiona.</li>
+<li>Chatu huhitaji Python 3.12 au mpya zaidi. Isipokuwepo, kisakinishi huileta chenyewe.</li>
+<li>VS Code ikiwepo, huweka kiendelezi cha Chatu.</li>
+</ul>
+
+<h2 id="njia-nyingine">Njia nyingine</h2>
+<p>Kama tayari unatumia Python 3.12 au mpya zaidi na <code>pip</code>:</p>
+<div class="msimbo"><pre><code>pip install "chatu[tovuti] @ https://github.com/pro-cms/chatu/archive/refs/heads/main.zip"</code></pre></div>
+
+<h2 id="sasisha">Kusasisha na kuondoa</h2>
+<p><strong>Kusasisha:</strong> endesha amri ya kusakinisha tena; toleo jipya huchukua nafasi ya la zamani.</p>
+<p><strong>Kuondoa</strong> kwenye macOS na Linux:</p>
+<div class="msimbo"><pre><code>rm -rf ~/.chatu ~/.local/bin/chatu</code></pre></div>
+<p>Kwenye Windows, futa saraka ya <code>.chatu</code> iliyo ndani ya saraka yako ya mtumiaji.</p>
+
+<h2 id="matatizo">Matatizo ya kawaida</h2>
+<div class="jedwali"><table><thead><tr><th>Unachoona</th><th>Cha kufanya</th></tr></thead><tbody>
+<tr><td><code>chatu: command not found</code>, au kwenye Windows ujumbe kwamba <code>chatu</code> haitambuliki</td><td>Funga dirisha la amri na ufungue jipya. Ikiendelea, endesha amri ya kusakinisha tena.</td></tr>
+<tr><td>Kusakinisha kunasimama katikati</td><td>Kagua mtandao wako, kisha endesha amri tena. Ni salama kuirudia.</td></tr>
+<tr><td>PowerShell inakataa kuendesha hati</td><td>Endesha kwanza <code>Set-ExecutionPolicy -Scope Process Bypass</code>, kisha bandika amri ya kusakinisha tena.</td></tr>
+</tbody></table></div>
+"""
+
+KIHARIRI = f"""
+<h1>Chatu kwenye VS Code</h1>
+<p>VS Code ni kihariri cha msimbo cha bure. Kiendelezi cha Chatu hukifanya kielewe faili za <code>.sw</code>.</p>
+
+<h2 id="sakinisha">Kusakinisha</h2>
+<ol class="hatua">
+<li>Sakinisha <a href="https://code.visualstudio.com">VS Code</a>, kama bado huna.</li>
+<li><a href="sakinisha.html">Sakinisha Chatu</a>.</li>
+<li>Kwenye dirisha la amri, andika:
+<div class="msimbo"><pre><code>chatu sakinisha kihariri</code></pre></div></li>
+<li>Fungua faili lolote linaloishia na <code>.sw</code>.</li>
+</ol>
+<p>Amri hiyo huweka kiendelezi pia kwenye Cursor na VSCodium, kama vipo kwenye kompyuta yako.</p>
+<p>Njia mbadala: pakua <a href="chatu.vsix">chatu.vsix</a>, kisha ndani ya VS Code fungua Extensions, bonyeza nukta tatu juu, na uchague <strong>Install from VSIX</strong>.</p>
+
+<h2 id="kinachofanya">Kinachofanya</h2>
+<div class="jedwali"><table><thead><tr><th>Kipengele</th><th>Maelezo</th></tr></thead><tbody>
+<tr><td>Rangi za msimbo</td><td>Maneno ya lugha, vijengwa, makosa, majina ya kazi na madarasa, hoja, namba, maandishi, maoni na thamani zilizo ndani ya <code>f"..."</code> hupata rangi tofauti.</td></tr>
+<tr><td>Maelezo ya neno</td><td>Weka kishale juu ya neno lolote upate maana yake na mfano, kwa Kiswahili.</td></tr>
+<tr><td>Ukamilishaji</td><td>Unapoandika, hupendekezwa maneno ya lugha, vijengwa, makosa, moduli baada ya <code>leta</code>, na njia baada ya nukta.</td></tr>
+<tr><td>Vifupisho</td><td>Andika <code>kama</code>, <code>kwa</code>, <code>fafanua</code>, <code>darasa</code>, <code>jaribu</code> au <code>tumia</code>, kisha bonyeza Tab kupata umbo zima.</td></tr>
+<tr><td>Kuendesha</td><td>Bonyeza kitufe cha kuendesha kilicho juu kulia, au F5.</td></tr>
+<tr><td>Makosa</td><td>Kila unapohifadhi, kosa la sintaksia hupigiwa mstari mwekundu na kuelezwa kwa Kiswahili.</td></tr>
+<tr><td>Kusogeza ndani</td><td>Ukibonyeza Enter baada ya mstari unaoishia na nukta-pacha, mstari mpya husogezwa ndani wenyewe.</td></tr>
+<tr><td>Muhtasari</td><td>Kazi na madarasa ya faili huonekana kwenye sehemu ya Outline.</td></tr>
+<tr><td>Violezo</td><td>Vitambulisho kama <code>{{% kwa kitabu katika vitabu %}}</code> hupata rangi ndani ya faili za HTML.</td></tr>
+</tbody></table></div>
+
+<h2 id="mfano">Rangi zinavyoonekana</h2>
+{marejeo.kizuizi(chr(10).join([
+    '# Hesabu wastani wa alama',
+    'kutoka takwimu leta wastani',
+    '',
+    'darasa Mwanafunzi:',
+    '    fafanua __anzisha__(binafsi, jina, alama):',
+    '        binafsi.jina = jina',
+    '        binafsi.alama = alama',
+    '',
+    '    fafanua daraja(binafsi):',
+    '        kama wastani(binafsi.alama) >= 50:',
+    '            rudisha "amefaulu"',
+    '        rudisha "hajafaulu"',
+    '',
+    'neema = Mwanafunzi("Neema", [72, 65, 88])',
+    'andika(f"{neema.jina}: {neema.daraja()}")',
+]))}
+"""
 
 
 def kamusi_html():
@@ -348,6 +493,42 @@ color:var(--maandishi);resize:vertical;tab-size:4;margin-bottom:12px}
 textarea:focus{outline:2px solid var(--rangi);outline-offset:1px}
 #matokeo{min-height:120px;white-space:pre-wrap;word-break:break-word}
 footer{border-top:1px solid var(--mpaka);color:var(--hafifu);font-size:14px}
+:root{--r-k:#a626a4;--r-b:#0b6fb8;--r-e:#b3400b;--r-s:#3a7a22;--r-n:#986801;--r-c:#7a828b;
+--r-f:#1f5fd0;--r-t:#b3400b;--r-w:#1f5fd0;--r-v:#a626a4}
+@media (prefers-color-scheme:dark){:root{--r-k:#d291e4;--r-b:#6cb6ff;--r-e:#f69d50;--r-s:#8ddb8c;
+--r-n:#e5c07b;--r-c:#768390;--r-f:#82aaff;--r-t:#f69d50;--r-w:#82aaff;--r-v:#d291e4}}
+.r-k{color:var(--r-k)}.r-b{color:var(--r-b)}.r-e{color:var(--r-e)}.r-s{color:var(--r-s)}
+.r-n{color:var(--r-n)}.r-c{color:var(--r-c);font-style:italic}.r-f{color:var(--r-f);font-weight:600}
+.r-t{color:var(--r-t)}.r-w{color:var(--r-w)}.r-v{color:var(--r-v);font-style:italic}
+.mifano{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.mfano p{margin:0 0 10px}.mfano .msimbo pre,.neno .msimbo pre{padding-top:40px}.mfano .msimbo{margin:0}.kadi .msimbo{margin:8px 0 0}
+a.kadi.kiungo{text-decoration:none;color:inherit;display:block}
+a.kadi.kiungo:hover{border-color:var(--rangi)}a.kadi.kiungo h3{color:var(--rangi)}
+.neno{margin:0 0 28px;padding-top:8px;scroll-margin-top:70px}
+.neno h3{margin:0 0 6px;font-size:20px}.neno h3 code{font-size:1em;padding:3px 8px}
+.nanga{margin-left:8px;color:var(--hafifu);text-decoration:none;font-weight:400;opacity:0}
+.neno:hover .nanga,.nanga:focus{opacity:1}
+tr[id],h2[id],h3[id]{scroll-margin-top:70px}
+tr:target,.neno:target{background:color-mix(in srgb,var(--rangi) 10%,transparent)}
+.chipu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.chipu a{text-decoration:none}.chipu code{display:block;padding:3px 9px;border:1px solid var(--mpaka);
+background:var(--kadi);color:var(--rangi)}.chipu a:hover code{border-color:var(--rangi)}
+.njia-ya-ukurasa{font-size:14px;color:var(--hafifu);margin:0 0 10px}
+.hatua{padding-left:24px}.hatua li{margin:0 0 12px}.hatua .msimbo{margin:8px 0 0}
+.ukoo,.ukoo ul{list-style:none;margin:0;padding-left:20px;border-left:1px solid var(--mpaka)}
+.ukoo{padding-left:0;border-left:0;margin:0 0 20px;font-size:15px}.ukoo li{margin:3px 0}
+.ukoo a{text-decoration:none}
+.muhtasari{margin:0 0 16px;border:1px solid var(--mpaka);border-radius:10px;background:var(--kadi);
+border-collapse:separate;border-spacing:0}.muhtasari td:first-child{white-space:nowrap}
+.tafuta{margin:0 0 28px}.tafuta label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.tafuta input{width:100%;font:17px system-ui,sans-serif;padding:12px 14px;border:1px solid var(--mpaka);
+border-radius:10px;background:var(--kadi);color:var(--maandishi)}
+.tafuta input:focus{outline:2px solid var(--rangi);outline-offset:1px}
+#majibu{list-style:none;margin:8px 0 0;padding:0}
+#majibu li a{display:grid;grid-template-columns:minmax(0,auto) auto;gap:2px 10px;align-items:baseline;
+justify-content:start;justify-items:start;padding:8px 12px;border-bottom:1px solid var(--mpaka);text-decoration:none;color:inherit}
+#majibu li a:hover{background:var(--kadi)}#majibu .kundi{font-size:13px;color:var(--hafifu)}
+#majibu .elezo{grid-column:1/-1;font-size:15px;color:var(--hafifu)}#majibu .tupu{padding:8px 12px;color:var(--hafifu)}
 """
 
 
@@ -371,6 +552,23 @@ def kuu():
     nyumbani(masomo())
     kamusi_html()
     andika("jaribu.html", "Jaribu · Chatu", JARIBU, HATI_YA_UWANJA, "somo")
+    andika("sakinisha.html", "Kusakinisha · Chatu", SAKINISHA, darasa="somo")
+    andika("kihariri.html", "Chatu kwenye VS Code · Chatu", KIHARIRI, HATI_YA_JARIBU, "somo")
+    for jina, kichwa, mwili in (
+            ("maneno.html", "Maneno ya lugha", marejeo.maneno_html()),
+            ("vijengwa.html", "Vijengwa", marejeo.vijengwa_html()),
+            ("makosa.html", "Makosa", marejeo.makosa_html()),
+            ("aina.html", "Aina na njia zake", marejeo.aina_html()),
+            ("moduli.html", "Moduli", marejeo.moduli_html(andika)),
+            ("tovuti-marejeo.html", "Marejeo ya tovuti", marejeo.tovuti_html()),
+            ("amri.html", "Amri", marejeo.amri_html())):
+        njia = '<p class="njia-ya-ukurasa"><a href="marejeo.html">Marejeo</a></p>'
+        andika(jina, f"{kichwa} · Chatu", njia + mwili, HATI_YA_JARIBU, "somo")
+    andika("marejeo.html", "Marejeo · Chatu", marejeo.marejeo_html(), marejeo.HATI_YA_TAFUTA)
+    with open(os.path.join(HATI, "faharasa.json"), "w", encoding="utf-8") as faili:
+        faili.write(marejeo.faharasa_json())
+    for jina in ("sakinisha.sh", "sakinisha.ps1"):
+        shutil.copyfile(os.path.join(MZIZI, jina), os.path.join(HATI, jina))
     kifurushi()
     print(f"Tovuti ya maelezo imejengwa: {HATI}")
 

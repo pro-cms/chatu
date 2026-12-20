@@ -58,3 +58,39 @@ color:var(--maandishi);resize:vertical;tab-size:4;margin-bottom:12px}
 textarea:focus{outline:2px solid var(--rangi);outline-offset:1px}
 #matokeo{min-height:120px;white-space:pre-wrap;word-break:break-word}
 footer{border-top:1px solid var(--mpaka);color:var(--hafifu);font-size:14px}
+:root{--r-k:#a626a4;--r-b:#0b6fb8;--r-e:#b3400b;--r-s:#3a7a22;--r-n:#986801;--r-c:#7a828b;
+--r-f:#1f5fd0;--r-t:#b3400b;--r-w:#1f5fd0;--r-v:#a626a4}
+@media (prefers-color-scheme:dark){:root{--r-k:#d291e4;--r-b:#6cb6ff;--r-e:#f69d50;--r-s:#8ddb8c;
+--r-n:#e5c07b;--r-c:#768390;--r-f:#82aaff;--r-t:#f69d50;--r-w:#82aaff;--r-v:#d291e4}}
+.r-k{color:var(--r-k)}.r-b{color:var(--r-b)}.r-e{color:var(--r-e)}.r-s{color:var(--r-s)}
+.r-n{color:var(--r-n)}.r-c{color:var(--r-c);font-style:italic}.r-f{color:var(--r-f);font-weight:600}
+.r-t{color:var(--r-t)}.r-w{color:var(--r-w)}.r-v{color:var(--r-v);font-style:italic}
+.mifano{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.mfano p{margin:0 0 10px}.mfano .msimbo pre,.neno .msimbo pre{padding-top:40px}.mfano .msimbo{margin:0}.kadi .msimbo{margin:8px 0 0}
+a.kadi.kiungo{text-decoration:none;color:inherit;display:block}
+a.kadi.kiungo:hover{border-color:var(--rangi)}a.kadi.kiungo h3{color:var(--rangi)}
+.neno{margin:0 0 28px;padding-top:8px;scroll-margin-top:70px}
+.neno h3{margin:0 0 6px;font-size:20px}.neno h3 code{font-size:1em;padding:3px 8px}
+.nanga{margin-left:8px;color:var(--hafifu);text-decoration:none;font-weight:400;opacity:0}
+.neno:hover .nanga,.nanga:focus{opacity:1}
+tr[id],h2[id],h3[id]{scroll-margin-top:70px}
+tr:target,.neno:target{background:color-mix(in srgb,var(--rangi) 10%,transparent)}
+.chipu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.chipu a{text-decoration:none}.chipu code{display:block;padding:3px 9px;border:1px solid var(--mpaka);
+background:var(--kadi);color:var(--rangi)}.chipu a:hover code{border-color:var(--rangi)}
+.njia-ya-ukurasa{font-size:14px;color:var(--hafifu);margin:0 0 10px}
+.hatua{padding-left:24px}.hatua li{margin:0 0 12px}.hatua .msimbo{margin:8px 0 0}
+.ukoo,.ukoo ul{list-style:none;margin:0;padding-left:20px;border-left:1px solid var(--mpaka)}
+.ukoo{padding-left:0;border-left:0;margin:0 0 20px;font-size:15px}.ukoo li{margin:3px 0}
+.ukoo a{text-decoration:none}
+.muhtasari{margin:0 0 16px;border:1px solid var(--mpaka);border-radius:10px;background:var(--kadi);
+border-collapse:separate;border-spacing:0}.muhtasari td:first-child{white-space:nowrap}
+.tafuta{margin:0 0 28px}.tafuta label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.tafuta input{width:100%;font:17px system-ui,sans-serif;padding:12px 14px;border:1px solid var(--mpaka);
+border-radius:10px;background:var(--kadi);color:var(--maandishi)}
+.tafuta input:focus{outline:2px solid var(--rangi);outline-offset:1px}
+#majibu{list-style:none;margin:8px 0 0;padding:0}
+#majibu li a{display:grid;grid-template-columns:minmax(0,auto) auto;gap:2px 10px;align-items:baseline;
+justify-content:start;justify-items:start;padding:8px 12px;border-bottom:1px solid var(--mpaka);text-decoration:none;color:inherit}
+#majibu li a:hover{background:var(--kadi)}#majibu .kundi{font-size:13px;color:var(--hafifu)}
+#majibu .elezo{grid-column:1/-1;font-size:15px;color:var(--hafifu)}#majibu .tupu{padding:8px 12px;color:var(--hafifu)}

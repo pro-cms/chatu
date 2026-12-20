@@ -10,7 +10,7 @@
 <body>
 <header class="juu"><div>
 <a class="nembo" href="index.html">Chatu</a>
-<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
 </div></header>
 <main>
 
@@ -23,46 +23,79 @@
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua salamu(jina):
     kama jina == &quot;&quot;:
         rudisha &quot;Habari, mgeni!&quot;
-    vinginevyo:
+    sivyo:
         rudisha f&quot;Habari, {jina}!&quot;
 
 kwa jina katika [&quot;Asha&quot;, &quot;Juma&quot;, &quot;&quot;]:
-    andika(salamu(jina))">Jaribu</button><pre><code>fafanua salamu(jina):
-    kama jina == &quot;&quot;:
-        rudisha &quot;Habari, mgeni!&quot;
-    vinginevyo:
-        rudisha f&quot;Habari, {jina}!&quot;
+    andika(salamu(jina))">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">salamu</span>(jina):
+    <span class="r-k">kama</span> jina == <span class="r-s">""</span>:
+        <span class="r-k">rudisha</span> <span class="r-s">"Habari, mgeni!"</span>
+    <span class="r-k">sivyo</span>:
+        <span class="r-k">rudisha</span> <span class="r-s">f"Habari, {jina}!"</span>
 
-kwa jina katika [&quot;Asha&quot;, &quot;Juma&quot;, &quot;&quot;]:
-    andika(salamu(jina))</code></pre></div>
+<span class="r-k">kwa</span> jina <span class="r-k">katika</span> [<span class="r-s">"Asha"</span>, <span class="r-s">"Juma"</span>, <span class="r-s">""</span>]:
+    <span class="r-b">andika</span>(<span class="r-w">salamu</span>(jina))</code></pre></div>
 </section>
 
-<section class="safu">
-<div class="kadi"><h3>Lugha nzima kwa Kiswahili</h3><p>Maneno yote ya lugha, vijengwa, makosa na njia za maandishi, orodha, kamusi na faili yana majina ya Kiswahili.</p></div>
-<div class="kadi"><h3>Makosa yanayoeleweka</h3><p>Kosa likitokea, Chatu hukuambia kwa Kiswahili nini kimeharibika na kwenye mstari upi, na hupendekeza jina sahihi.</p></div>
-<div class="kadi"><h3>Tovuti bila HTML</h3><p>Tengeneza kurasa, fomu, hifadhidata na ukurasa wa usimamizi kwa amri chache: <code>chatu anzisha tovuti duka</code>.</p></div>
-</section>
+<h2 id="mifano">Mifano rahisi</h2>
+<p>Programu sita ndogo. Bonyeza <strong>Jaribu</strong> kwenye yoyote uiendeshe na kuibadilisha, bila kusakinisha chochote.</p>
+<section class="safu mifano"><div class="kadi mfano"><h3>Salamu</h3><p>Onyesha maandishi kwenye skrini.</p><div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(&quot;Habari, dunia!&quot;)">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-s">"Habari, dunia!"</span>)</code></pre></div></div><div class="kadi mfano"><h3>Hesabu</h3><p>Kompyuta ni kikokotoo chenye nguvu.</p><div class="msimbo"><button class="jaribu" type="button" data-msimbo="bei = 1500
+idadi = 4
+andika(&quot;Jumla:&quot;, bei * idadi)">Jaribu</button><pre><code>bei = <span class="r-n">1500</span>
+idadi = <span class="r-n">4</span>
+<span class="r-b">andika</span>(<span class="r-s">"Jumla:"</span>, bei * idadi)</code></pre></div></div><div class="kadi mfano"><h3>Uamuzi</h3><p>Fanya jambo tofauti kulingana na sharti.</p><div class="msimbo"><button class="jaribu" type="button" data-msimbo="umri = 20
+kama umri &gt;= 18:
+    andika(&quot;Ni mtu mzima&quot;)
+sivyo:
+    andika(&quot;Ni mtoto&quot;)">Jaribu</button><pre><code>umri = <span class="r-n">20</span>
+<span class="r-k">kama</span> umri &gt;= <span class="r-n">18</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Ni mtu mzima"</span>)
+<span class="r-k">sivyo</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Ni mtoto"</span>)</code></pre></div></div><div class="kadi mfano"><h3>Kitanzi</h3><p>Rudia kazi mara nyingi.</p><div class="msimbo"><button class="jaribu" type="button" data-msimbo="kwa i katika masafa(1, 6):
+    andika(i, &quot;x 7 =&quot;, i * 7)">Jaribu</button><pre><code><span class="r-k">kwa</span> i <span class="r-k">katika</span> <span class="r-b">masafa</span>(<span class="r-n">1</span>, <span class="r-n">6</span>):
+    <span class="r-b">andika</span>(i, <span class="r-s">"x 7 ="</span>, i * <span class="r-n">7</span>)</code></pre></div></div><div class="kadi mfano"><h3>Orodha</h3><p>Hifadhi vitu vingi pamoja.</p><div class="msimbo"><button class="jaribu" type="button" data-msimbo="matunda = [&quot;embe&quot;, &quot;ndizi&quot;, &quot;papai&quot;]
+matunda.ongeza(&quot;nanasi&quot;)
+kwa tunda katika matunda:
+    andika(&quot;Napenda&quot;, tunda)">Jaribu</button><pre><code>matunda = [<span class="r-s">"embe"</span>, <span class="r-s">"ndizi"</span>, <span class="r-s">"papai"</span>]
+matunda.<span class="r-w">ongeza</span>(<span class="r-s">"nanasi"</span>)
+<span class="r-k">kwa</span> tunda <span class="r-k">katika</span> matunda:
+    <span class="r-b">andika</span>(<span class="r-s">"Napenda"</span>, tunda)</code></pre></div></div><div class="kadi mfano"><h3>Kazi</h3><p>Ipe kazi jina, kisha itumie tena na tena.</p><div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua salimia(jina):
+    andika(&quot;Habari,&quot;, jina + &quot;!&quot;)
+
+salimia(&quot;Asha&quot;)
+salimia(&quot;Juma&quot;)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">salimia</span>(jina):
+    <span class="r-b">andika</span>(<span class="r-s">"Habari,"</span>, jina + <span class="r-s">"!"</span>)
+
+<span class="r-w">salimia</span>(<span class="r-s">"Asha"</span>)
+<span class="r-w">salimia</span>(<span class="r-s">"Juma"</span>)</code></pre></div></div></section>
 
 <h2 id="kusakinisha">Kusakinisha</h2>
-<p>Unahitaji Python 3.12 au mpya zaidi kwenye kompyuta yako. Kisha endesha:</p>
-<div class="msimbo"><pre><code>pip install "chatu[tovuti] @ git+https://github.com/pro-cms/chatu"</code></pre></div>
-<p>Baada ya hapo amri ya <code>chatu</code> inapatikana:</p>
-<div class="msimbo"><pre><code>chatu                          fungua dirisha la maingiliano
-chatu endesha programu.sw      endesha programu
-chatu onyesha masomo           orodhesha masomo
-chatu anzisha tovuti duka      anzisha tovuti mpya
-chatu onyesha msaada           onyesha amri zote</code></pre></div>
-<p>Hutaki kusakinisha chochote? <a href="jaribu.html">Jaribu Chatu ndani ya kivinjari</a>, hata kwenye simu.</p>
+<p>Fungua dirisha la amri, bandika mstari mmoja, bonyeza Enter. Python ikikosekana, huletwa yenyewe.</p>
+<div class="safu">
+<div class="kadi"><h3>macOS na Linux</h3><div class="msimbo"><pre><code>curl -fsSL https://pro-cms.github.io/chatu/sakinisha.sh | sh</code></pre></div></div>
+<div class="kadi"><h3>Windows (PowerShell)</h3><div class="msimbo"><pre><code>irm https://pro-cms.github.io/chatu/sakinisha.ps1 | iex</code></pre></div></div>
+</div>
+<p>Kisha andika <code>chatu</code>. <a href="sakinisha.html">Mwongozo kamili wa kusakinisha</a>, pamoja na <a href="kihariri.html">rangi za msimbo kwenye VS Code</a>. Hutaki kusakinisha? <a href="jaribu.html">Jaribu ndani ya kivinjari</a>, hata kwenye simu.</p>
+
+<h2>Kwa nini Chatu</h2>
+<section class="safu">
+<div class="kadi"><h3>Lugha nzima kwa Kiswahili</h3><p>Maneno yote ya lugha, vijengwa, makosa na njia za maandishi, orodha, kamusi na faili yana majina ya Kiswahili.</p></div>
+<div class="kadi"><h3>Kila neno limeelezwa</h3><p>Andika <code>msaada(kwa)</code> au <code>chatu eleza kwa</code> upate maana na mfano. <a href="marejeo.html">Marejeo</a> yana kila neno.</p></div>
+<div class="kadi"><h3>Makosa yanayoeleweka</h3><p>Kosa likitokea, Chatu hukuambia kwa Kiswahili nini kimeharibika, kwenye mstari upi, na hupendekeza jina sahihi. <a href="makosa.html">Soma kuhusu makosa</a>.</p></div>
+<div class="kadi"><h3>Tovuti bila HTML</h3><p>Tengeneza kurasa, fomu, hifadhidata na ukurasa wa usimamizi kwa amri chache: <code>chatu anzisha tovuti duka</code>.</p></div>
+<div class="kadi"><h3>Kihariri chenye rangi</h3><p>Kiendelezi cha VS Code hupaka msimbo rangi, hueleza neno ukiligusa na huendesha programu kwa F5.</p></div>
+<div class="kadi"><h3>Nguvu ya Python chini yake</h3><p>Chatu huendeshwa na injini ya Python, kwa hiyo maktaba zake zote zinapatikana kwa <code>leta</code>.</p></div>
+</section>
 
 <h2 id="masomo">Masomo</h2>
-<p>Masomo kumi na moja, kuanzia programu ya kwanza hadi tovuti yenye hifadhidata. Kila mfano una kitufe cha <strong>Jaribu</strong>.</p>
+<p>Masomo 11, kuanzia programu ya kwanza hadi tovuti yenye hifadhidata. Kila mfano una kitufe cha <strong>Jaribu</strong>.</p>
 <ol class="masomo"><li><a href="somo-01.html">Somo la 1: Kuanza</a></li><li><a href="somo-02.html">Somo la 2: Vigeu na aina za data</a></li><li><a href="somo-03.html">Somo la 3: Maamuzi</a></li><li><a href="somo-04.html">Somo la 4: Vitanzi</a></li><li><a href="somo-05.html">Somo la 5: Orodha na kamusi</a></li><li><a href="somo-06.html">Somo la 6: Kazi</a></li><li><a href="somo-07.html">Somo la 7: Madarasa</a></li><li><a href="somo-08.html">Somo la 8: Faili na makosa</a></li><li><a href="somo-09.html">Somo la 9: Moduli</a></li><li><a href="somo-10.html">Somo la 10: Ukurasa wako wa kwanza</a></li><li><a href="somo-11.html">Somo la 11: Tovuti kamili</a></li></ol>
 
 <h2>Chatu inavyofanya kazi</h2>
-<p>Chatu imejengwa juu ya injini ya Python, kwa hiyo ina kasi na uimara wake. Majina unayoyatunga wewe hayabadilishwi kamwe; Chatu hutafsiri tu majina ya lugha na ya maktaba, kwa kuangalia aina halisi ya kila kitu wakati programu inaendeshwa. Maneno yote yako kwenye <a href="kamusi.html">kamusi</a>, na unaweza kupendekeza neno bora kupitia <a href="https://github.com/pro-cms/chatu/issues">GitHub</a>.</p>
+<p>Majina unayoyatunga wewe hayabadilishwi kamwe; Chatu hutafsiri tu majina ya lugha na ya maktaba, kwa kuangalia aina halisi ya kila kitu wakati programu inaendeshwa. Maneno yote yako kwenye <a href="marejeo.html">marejeo</a>, na unaweza kupendekeza neno bora kupitia <a href="https://github.com/pro-cms/chatu/issues">GitHub</a>.</p>
 
 </main>
-<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
 <script>
 document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
   kitufe.addEventListener("click", function () {

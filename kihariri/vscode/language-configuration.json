@@ -1,0 +1,23 @@
+{
+ "comments": {"lineComment": "#"},
+ "brackets": [["{", "}"], ["[", "]"], ["(", ")"]],
+ "autoClosingPairs": [
+  {"open": "{", "close": "}"}, {"open": "[", "close": "]"}, {"open": "(", "close": ")"},
+  {"open": "\"", "close": "\"", "notIn": ["string"]},
+  {"open": "'", "close": "'", "notIn": ["string", "comment"]},
+  {"open": "\"\"\"", "close": "\"\"\"", "notIn": ["string"]},
+  {"open": "f\"", "close": "\"", "notIn": ["string", "comment"]}
+ ],
+ "surroundingPairs": [["{", "}"], ["[", "]"], ["(", ")"], ["\"", "\""], ["'", "'"]],
+ "wordPattern": "[\\p{L}_][\\p{L}\\p{N}_]*",
+ "folding": {"offSide": true, "markers": {"start": "^\\s*#\\s*eneo\\b", "end": "^\\s*#\\s*mwisho_eneo\\b"}},
+ "indentationRules": {
+  "increaseIndentPattern": "^\\s*(kama|au_kama|sivyo|kwa|wakati|fafanua|darasa|jaribu|shika|hatimaye|tumia|linganisha|ikiwa|sambamba)\\b.*:\\s*(#.*)?$",
+  "decreaseIndentPattern": "^\\s*(au_kama|sivyo|shika|hatimaye)\\b.*:\\s*(#.*)?$"
+ },
+ "onEnterRules": [
+  {"beforeText": "^\\s*(rudisha|vunja|endelea|pita|rusha)\\b.*$", "action": {"indent": "outdent"}},
+  {"beforeText": "^\\s*#.*$", "afterText": ".+$", "action": {"indent": "none", "appendText": "# "}},
+  {"beforeText": ":\\s*(#.*)?$", "action": {"indent": "indent"}}
+ ]
+}

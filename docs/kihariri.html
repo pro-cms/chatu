@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatu kwenye VS Code · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+
+<h1>Chatu kwenye VS Code</h1>
+<p>VS Code ni kihariri cha msimbo cha bure. Kiendelezi cha Chatu hukifanya kielewe faili za <code>.sw</code>.</p>
+
+<h2 id="sakinisha">Kusakinisha</h2>
+<ol class="hatua">
+<li>Sakinisha <a href="https://code.visualstudio.com">VS Code</a>, kama bado huna.</li>
+<li><a href="sakinisha.html">Sakinisha Chatu</a>.</li>
+<li>Kwenye dirisha la amri, andika:
+<div class="msimbo"><pre><code>chatu sakinisha kihariri</code></pre></div></li>
+<li>Fungua faili lolote linaloishia na <code>.sw</code>.</li>
+</ol>
+<p>Amri hiyo huweka kiendelezi pia kwenye Cursor na VSCodium, kama vipo kwenye kompyuta yako.</p>
+<p>Njia mbadala: pakua <a href="chatu.vsix">chatu.vsix</a>, kisha ndani ya VS Code fungua Extensions, bonyeza nukta tatu juu, na uchague <strong>Install from VSIX</strong>.</p>
+
+<h2 id="kinachofanya">Kinachofanya</h2>
+<div class="jedwali"><table><thead><tr><th>Kipengele</th><th>Maelezo</th></tr></thead><tbody>
+<tr><td>Rangi za msimbo</td><td>Maneno ya lugha, vijengwa, makosa, majina ya kazi na madarasa, hoja, namba, maandishi, maoni na thamani zilizo ndani ya <code>f"..."</code> hupata rangi tofauti.</td></tr>
+<tr><td>Maelezo ya neno</td><td>Weka kishale juu ya neno lolote upate maana yake na mfano, kwa Kiswahili.</td></tr>
+<tr><td>Ukamilishaji</td><td>Unapoandika, hupendekezwa maneno ya lugha, vijengwa, makosa, moduli baada ya <code>leta</code>, na njia baada ya nukta.</td></tr>
+<tr><td>Vifupisho</td><td>Andika <code>kama</code>, <code>kwa</code>, <code>fafanua</code>, <code>darasa</code>, <code>jaribu</code> au <code>tumia</code>, kisha bonyeza Tab kupata umbo zima.</td></tr>
+<tr><td>Kuendesha</td><td>Bonyeza kitufe cha kuendesha kilicho juu kulia, au F5.</td></tr>
+<tr><td>Makosa</td><td>Kila unapohifadhi, kosa la sintaksia hupigiwa mstari mwekundu na kuelezwa kwa Kiswahili.</td></tr>
+<tr><td>Kusogeza ndani</td><td>Ukibonyeza Enter baada ya mstari unaoishia na nukta-pacha, mstari mpya husogezwa ndani wenyewe.</td></tr>
+<tr><td>Muhtasari</td><td>Kazi na madarasa ya faili huonekana kwenye sehemu ya Outline.</td></tr>
+<tr><td>Violezo</td><td>Vitambulisho kama <code>{% kwa kitabu katika vitabu %}</code> hupata rangi ndani ya faili za HTML.</td></tr>
+</tbody></table></div>
+
+<h2 id="mfano">Rangi zinavyoonekana</h2>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="# Hesabu wastani wa alama
+kutoka takwimu leta wastani
+
+darasa Mwanafunzi:
+    fafanua __anzisha__(binafsi, jina, alama):
+        binafsi.jina = jina
+        binafsi.alama = alama
+
+    fafanua daraja(binafsi):
+        kama wastani(binafsi.alama) &gt;= 50:
+            rudisha &quot;amefaulu&quot;
+        rudisha &quot;hajafaulu&quot;
+
+neema = Mwanafunzi(&quot;Neema&quot;, [72, 65, 88])
+andika(f&quot;{neema.jina}: {neema.daraja()}&quot;)">Jaribu</button><pre><code><span class="r-c"># Hesabu wastani wa alama</span>
+<span class="r-k">kutoka</span> takwimu <span class="r-k">leta</span> wastani
+
+<span class="r-k">darasa</span> <span class="r-f">Mwanafunzi</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina, alama):
+        <span class="r-v">binafsi</span>.jina = jina
+        <span class="r-v">binafsi</span>.alama = alama
+
+    <span class="r-k">fafanua</span> <span class="r-f">daraja</span>(<span class="r-v">binafsi</span>):
+        <span class="r-k">kama</span> <span class="r-w">wastani</span>(<span class="r-v">binafsi</span>.alama) &gt;= <span class="r-n">50</span>:
+            <span class="r-k">rudisha</span> <span class="r-s">"amefaulu"</span>
+        <span class="r-k">rudisha</span> <span class="r-s">"hajafaulu"</span>
+
+neema = <span class="r-w">Mwanafunzi</span>(<span class="r-s">"Neema"</span>, [<span class="r-n">72</span>, <span class="r-n">65</span>, <span class="r-n">88</span>])
+<span class="r-b">andika</span>(<span class="r-s">f"{neema.jina}: {neema.daraja()}"</span>)</code></pre></div>
+
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

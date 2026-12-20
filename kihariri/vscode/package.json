@@ -1,0 +1,134 @@
+{
+ "name": "chatu",
+ "displayName": "Chatu - Python kwa Kiswahili",
+ "description": "Rangi za msimbo, maelezo ya kila neno, ukamilishaji, vifupisho na kitufe cha kuendesha kwa lugha ya Chatu (.sw).",
+ "version": "0.2.0",
+ "publisher": "chatu",
+ "license": "MIT",
+ "icon": "picha/chatu.png",
+ "repository": {
+  "type": "git",
+  "url": "https://github.com/pro-cms/chatu"
+ },
+ "homepage": "https://pro-cms.github.io/chatu/",
+ "engines": {
+  "vscode": "^1.75.0"
+ },
+ "categories": [
+  "Programming Languages",
+  "Snippets"
+ ],
+ "keywords": [
+  "chatu",
+  "kiswahili",
+  "swahili",
+  "python"
+ ],
+ "main": "./extension.js",
+ "activationEvents": [],
+ "contributes": {
+  "languages": [
+   {
+    "id": "chatu",
+    "aliases": [
+     "Chatu",
+     "chatu"
+    ],
+    "extensions": [
+     ".sw"
+    ],
+    "configuration": "./language-configuration.json",
+    "icon": {
+     "light": "./picha/faili.svg",
+     "dark": "./picha/faili.svg"
+    }
+   }
+  ],
+  "grammars": [
+   {
+    "language": "chatu",
+    "scopeName": "source.chatu",
+    "path": "./syntaxes/chatu.tmLanguage.json"
+   },
+   {
+    "scopeName": "chatu.violezo.injection",
+    "path": "./syntaxes/violezo.injection.json",
+    "injectTo": [
+     "text.html.basic",
+     "text.html.derivative"
+    ]
+   }
+  ],
+  "snippets": [
+   {
+    "language": "chatu",
+    "path": "./snippets/chatu.json"
+   }
+  ],
+  "commands": [
+   {
+    "command": "chatu.endesha",
+    "title": "Chatu: Endesha faili hili",
+    "icon": "$(play)"
+   },
+   {
+    "command": "chatu.eleza",
+    "title": "Chatu: Eleza neno lililo kwenye kishale"
+   },
+   {
+    "command": "chatu.dirisha",
+    "title": "Chatu: Fungua dirisha la maingiliano"
+   }
+  ],
+  "menus": {
+   "editor/title/run": [
+    {
+     "command": "chatu.endesha",
+     "when": "resourceLangId == chatu",
+     "group": "navigation"
+    }
+   ],
+   "editor/context": [
+    {
+     "command": "chatu.endesha",
+     "when": "resourceLangId == chatu",
+     "group": "navigation@1"
+    },
+    {
+     "command": "chatu.eleza",
+     "when": "resourceLangId == chatu",
+     "group": "navigation@2"
+    }
+   ]
+  },
+  "keybindings": [
+   {
+    "command": "chatu.endesha",
+    "key": "f5",
+    "when": "editorLangId == chatu && !inDebugMode"
+   }
+  ],
+  "configuration": {
+   "title": "Chatu",
+   "properties": {
+    "chatu.amri": {
+     "type": "string",
+     "default": "",
+     "description": "Njia ya amri ya chatu. Ikiachwa tupu, kiendelezi huitafuta chenyewe."
+    },
+    "chatu.kaguaUnapohifadhi": {
+     "type": "boolean",
+     "default": true,
+     "description": "Kagua makosa ya sintaksia kila faili linapohifadhiwa."
+    }
+   }
+  },
+  "configurationDefaults": {
+   "[chatu]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.wordBasedSuggestions": "currentDocument"
+   }
+  }
+ }
+}

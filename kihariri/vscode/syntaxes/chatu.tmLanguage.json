@@ -1,0 +1,1772 @@
+{
+ "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+ "name": "Chatu",
+ "scopeName": "source.chatu",
+ "patterns": [
+  {
+   "include": "#kauli"
+  }
+ ],
+ "repository": {
+  "kauli": {
+   "patterns": [
+    {
+     "include": "#maoni"
+    },
+    {
+     "include": "#kuleta"
+    },
+    {
+     "include": "#darasa"
+    },
+    {
+     "include": "#kazi"
+    },
+    {
+     "include": "#kipambo"
+    },
+    {
+     "include": "#linganisha"
+    },
+    {
+     "include": "#usemi"
+    }
+   ]
+  },
+  "usemi": {
+   "patterns": [
+    {
+     "include": "#maoni"
+    },
+    {
+     "include": "#maandishi"
+    },
+    {
+     "include": "#namba"
+    },
+    {
+     "include": "#lamda"
+    },
+    {
+     "include": "#maneno"
+    },
+    {
+     "include": "#wito_wa_njia"
+    },
+    {
+     "include": "#wito"
+    },
+    {
+     "include": "#majina_ya_msingi"
+    },
+    {
+     "include": "#sifa"
+    },
+    {
+     "include": "#viendeshaji"
+    },
+    {
+     "include": "#mabano"
+    },
+    {
+     "include": "#majina"
+    }
+   ]
+  },
+  "maoni": {
+   "patterns": [
+    {
+     "name": "comment.line.number-sign.chatu",
+     "begin": "#",
+     "end": "$",
+     "beginCaptures": {
+      "0": {
+       "name": "punctuation.definition.comment.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "keyword.codetag.notation.chatu",
+       "match": "\\b(KUMBUKA|FANYA|REKEBISHA|ONYO)\\b"
+      }
+     ]
+    }
+   ]
+  },
+  "maandishi": {
+   "patterns": [
+    {
+     "name": "string.quoted.docstring.multi.chatu",
+     "begin": "^(\\s*)([rRuU]?)(\\\"\\\"\\\"|''')",
+     "beginCaptures": {
+      "2": {
+       "name": "storage.type.string.chatu"
+      },
+      "3": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\3)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "keyword.codetag.notation.chatu",
+       "match": "\\b(KUMBUKA|FANYA|REKEBISHA|ONYO)\\b"
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([fF][rR]|[rR][fF])(\\\"\\\"\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\"\\\"\\\")",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([fF][rR]|[rR][fF])(''')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(''')",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.single.chatu",
+     "begin": "(?<![[:alnum:]_])([fF][rR]|[rR][fF])(\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\")|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}|(?=\\n)",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.single.chatu",
+     "begin": "(?<![[:alnum:]_])([fF][rR]|[rR][fF])(')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(')|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}|(?=\\n)",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([fF])(\\\"\\\"\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\"\\\"\\\")",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([fF])(''')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(''')",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.single.chatu",
+     "begin": "(?<![[:alnum:]_])([fF])(\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\")|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}|(?=\\n)",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.interpolated.single.chatu",
+     "begin": "(?<![[:alnum:]_])([fF])(')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(')|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\{\\{|\\}\\}"
+      },
+      {
+       "name": "meta.interpolation.chatu",
+       "begin": "\\{",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.begin.chatu"
+        }
+       },
+       "end": "\\}|(?=\\n)",
+       "endCaptures": {
+        "0": {
+         "name": "punctuation.section.interpolation.end.chatu"
+        }
+       },
+       "contentName": "source.chatu.embedded",
+       "patterns": [
+        {
+         "match": "(=)?(![rsa])(?=[:}])",
+         "captures": {
+          "1": {
+           "name": "keyword.operator.assignment.chatu"
+          },
+          "2": {
+           "name": "storage.type.format.chatu"
+          }
+         }
+        },
+        {
+         "begin": ":(?!=)",
+         "end": "(?=\\})",
+         "name": "storage.type.format.chatu",
+         "patterns": [
+          {
+           "begin": "\\{",
+           "end": "\\}",
+           "patterns": [
+            {
+             "include": "#usemi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "include": "#usemi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.binary.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([bB][rR]|[rR][bB]|[bB])(\\\"\\\"\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\"\\\"\\\")",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.binary.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([bB][rR]|[rR][bB]|[bB])(''')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(''')",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.binary.single.chatu",
+     "begin": "(?<![[:alnum:]_])([bB][rR]|[rR][bB]|[bB])(\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\")|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.binary.single.chatu",
+     "begin": "(?<![[:alnum:]_])([bB][rR]|[rR][bB]|[bB])(')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(')|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.raw.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([rR])(\\\"\\\"\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\"\\\"\\\")",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.raw.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([rR])(''')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(''')",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.raw.single.chatu",
+     "begin": "(?<![[:alnum:]_])([rR])(\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\")|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.raw.single.chatu",
+     "begin": "(?<![[:alnum:]_])([rR])(')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(')|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([uU]?)(\\\"\\\"\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\"\\\"\\\")",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.multi.chatu",
+     "begin": "(?<![[:alnum:]_])([uU]?)(''')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(''')",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.single.chatu",
+     "begin": "(?<![[:alnum:]_])([uU]?)(\\\")",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(\\\")|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    },
+    {
+     "name": "string.quoted.single.chatu",
+     "begin": "(?<![[:alnum:]_])([uU]?)(')",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.chatu"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.chatu"
+      }
+     },
+     "end": "(')|((?<!\\\\)\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.string.end.chatu"
+      },
+      "2": {
+       "name": "invalid.illegal.newline.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.chatu",
+       "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\\{[\\w\\s-]+\\}|[0-7]{1,3}|[\\\\'\\\"abfnrtv]|$)"
+      },
+      {
+       "name": "constant.character.format.placeholder.chatu",
+       "match": "\\{\\{|\\}\\}|\\{[\\w.\\[\\]]*(![rsa])?(:[^{}]*)?\\}|%(\\([\\w\\s]*\\))?[-+ #0]*(\\d+|\\*)?(\\.(\\d+|\\*))?[sdifrxXoeEgGc%]"
+      }
+     ]
+    }
+   ]
+  },
+  "namba": {
+   "patterns": [
+    {
+     "name": "constant.numeric.hex.chatu",
+     "match": "(?<![\\w.])0[xX](_?[0-9a-fA-F])+\\b"
+    },
+    {
+     "name": "constant.numeric.bin.chatu",
+     "match": "(?<![\\w.])0[bB](_?[01])+\\b"
+    },
+    {
+     "name": "constant.numeric.oct.chatu",
+     "match": "(?<![\\w.])0[oO](_?[0-7])+\\b"
+    },
+    {
+     "name": "constant.numeric.float.chatu",
+     "match": "(?<![\\w.])(\\d(_?\\d)*)?\\.\\d(_?\\d)*([eE][+-]?\\d(_?\\d)*)?[jJ]?\\b|(?<![\\w.])\\d(_?\\d)*[eE][+-]?\\d(_?\\d)*[jJ]?\\b|(?<![\\w.])\\d(_?\\d)*\\.(?![\\w.])"
+    },
+    {
+     "name": "constant.numeric.dec.chatu",
+     "match": "(?<![\\w.])\\d(_?\\d)*[jJ]?\\b"
+    }
+   ]
+  },
+  "maneno": {
+   "patterns": [
+    {
+     "name": "keyword.control.flow.chatu",
+     "match": "\\b(shika)\\*"
+    },
+    {
+     "name": "keyword.control.flow.chatu",
+     "match": "(?<!\\.)\\b(thibitisha|hatimaye|au_kama|endelea|rudisha|zalisha|jaribu|subiri|wakati|rusha|shika|sivyo|tumia|vunja|kama|pita|kwa)\\b"
+    },
+    {
+     "name": "keyword.control.import.chatu",
+     "match": "(?<!\\.)\\b(kutoka|leta|iwe)\\b"
+    },
+    {
+     "name": "keyword.operator.logical.chatu",
+     "match": "(?<!\\.)\\b(katika|au|na|ni|si)\\b"
+    },
+    {
+     "name": "storage.type.function.chatu",
+     "match": "(?<!\\.)\\b(fafanua|lamda)\\b"
+    },
+    {
+     "name": "storage.type.class.chatu",
+     "match": "(?<!\\.)\\b(darasa)\\b"
+    },
+    {
+     "name": "storage.modifier.async.chatu",
+     "match": "(?<!\\.)\\b(sambamba)\\b"
+    },
+    {
+     "name": "storage.modifier.declaration.chatu",
+     "match": "(?<!\\.)\\b(kiulimwengu|ya_nje)\\b"
+    },
+    {
+     "name": "keyword.other.del.chatu",
+     "match": "(?<!\\.)\\b(futa)\\b"
+    },
+    {
+     "name": "constant.language.chatu",
+     "match": "(?<!\\.)\\b(Hakuna|Kweli|Uongo)\\b"
+    }
+   ]
+  },
+  "majina_ya_msingi": {
+   "patterns": [
+    {
+     "name": "variable.language.special.self.chatu",
+     "match": "(?<!\\.)\\b(binafsi)\\b"
+    },
+    {
+     "name": "constant.language.chatu",
+     "match": "(?<!\\.)\\b(Haijatekelezwa|Kadhalika)\\b"
+    },
+    {
+     "name": "support.type.exception.chatu",
+     "match": "(?<!\\.)\\b(KosaLaMuunganishoKuanzaUpya|KosaLaMuunganishoKukataliwa|KosaLaMuunganishoKusitishwa|KosaLaBombaLililovunjika|KosaLaKigeuHakijawekwa|KosaLaKutafsiriUnicode|KosaLaKugawaKwaSifuri|KosaLaKusimbuaUnicode|KundiLaMakosaYaMsingi|MwishoWaRudioSambamba|KosaLaHaijatekelezwa|KosaLaKusimbaUnicode|KufungwaKwaKizalishi|OnyoLaKuachwaBaadaye|KosaLaHifadhiYaMuda|KosaLaMchakatoHaupo|KosaLaMchakatoMtoto|KosaLaMwishoWaFaili|KosaLaKufungaChatu|KosaLaNdaniYaMfumo|KosaLaFailiHalipo|KosaLaModuliHaipo|KosaLaMuunganisho|KosaLaUtekelezaji|KosaLaUthibitisho|OnyoLaUtekelezaji|KosaLaKumbukumbu|KosaLaMudaKwisha|OnyoLaRasilimali|KosaLaFailiLipo|KosaLaKujirudia|KosaLaKukatizwa|KosaLaSintaksia|KosaLaUtafutaji|OnyoLaSintaksia|KatizoLaKibodi|KosaLaDesimali|KosaLaFaharasa|KosaLaKufurika|KosaLaNiSaraka|KosaLaSiSaraka|KutokaKwaMfumo|OnyoLaMtumiaji|OnyoLaUsimbaji|KosaLaKuzuiwa|KosaLaThamani|KosaLaUfunguo|KosaLaUnicode|KundiLaMakosa|MwishoWaRudio|OnyoLaBaadaye|OnyoLaKuachwa|OnyoLaUnicode|KosaLaHesabu|KosaLaKuleta|KosaLaMsingi|KosaLaNafasi|KosaLaRuhusa|OnyoLaKuleta|KosaLaMfumo|KosaLaRejeo|OnyoLaBaiti|KosaLaAina|KosaLaJina|KosaLaSifa|KosaLaTabo|Kosa|Onyo)\\b"
+    },
+    {
+     "name": "support.type.chatu",
+     "match": "(?<!\\.)\\b(mwonekano_wa_kumbukumbu|njia_ya_darasa|changamano|safu_baiti|seti_ganda|maandishi|njia_tuli|tia_namba|unganisha|desimali|kifungu|kipande|kamusi|masafa|orodha|ramani|baiti|chuja|geuza|mzazi|namba|aina|buli|kitu|seti|sifa)\\b"
+    },
+    {
+     "name": "support.function.builtin.chatu",
+     "match": "(?<!\\.)\\b(kifuatacho_sambamba|namba_ya_herufi|ni_darasa_dogo|rudia_sambamba|thamani_kamili|za_kiulimwengu|kitambulisho|kubwa_zaidi|ndogo_zaidi|hakimiliki|kifuatacho|futa_sifa|gawa_baki|kwa_ascii|orodhesha|pata_sifa|wakilisha|weka_sifa|chochote|ina_sifa|inaitika|shukrani|tathmini|tekeleza|za_ndani|kadiria|ni_aina|andika|binari|fungua|herufi|ingiza|leseni|msaada|ondoka|umbiza|andaa|heksa|heshi|jumla|kipeo|kituo|panga|rudia|urefu|vigeu|vyote|okta|toka)\\b"
+    },
+    {
+     "name": "support.function.magic.chatu",
+     "match": "\\b__(pata_kipengele_cha_darasa|zidisha_matriki_kulia|hoja_za_kulinganisha|sogeza_kushoto_kulia|zidisha_matriki_hapa|anzisha_darasa_dogo|kifuatacho_sambamba|mpangilio_wa_wazazi|sogeza_kushoto_hapa|baada_ya_kuanzisha|sogeza_kulia_kulia|gawa_kamili_kulia|kagua_darasa_dogo|sogeza_kulia_hapa|gawa_kamili_hapa|gawa_baki_kulia|madarasa_madogo|maelezo_ya_aina|ondoka_sambamba|zidisha_matriki|au_pekee_kulia|futa_kipengele|ingia_sambamba|jumlisha_kulia|pata_kila_sifa|pata_kipengele|rudia_sambamba|sogeza_kushoto|thamani_kamili|weka_kipengele|za_kiulimwengu|au_pekee_hapa|chaguo_msingi|jumlisha_hapa|kubwa_au_sawa|ndogo_au_sawa|zidisha_kulia|sogeza_kulia|zidisha_hapa|gawa_kamili|jina_kamili|kipeo_kulia|ufuatiliaji|baki_kulia|changamano|gawa_kulia|kagua_kitu|kifuatacho|kipeo_hapa|baki_hapa|futa_sifa|gawa_baki|gawa_hapa|kifurushi|maandishi|orodhesha|pata_sifa|toa_kulia|wakilisha|weka_jina|weka_sifa|au_kulia|au_pekee|desimali|faharasa|jumlisha|madokezo|muktadha|na_kulia|toa_hapa|anzisha|au_hapa|binafsi|kadiria|maelezo|na_hapa|si_sawa|zidisha|chanya|chanzo|darasa|kamusi|moduli|msimbo|nafasi|ondoka|pindua|sakafu|subiri|ukubwa|umbiza|wazazi|andaa|baiti|faili|geuza|haipo|heshi|ingia|kipeo|kubwa|mzazi|namba|ndogo|ondoa|rudia|toleo|urefu|vyote|baki|buli|dari|futa|gawa|hasi|jina|kata|kazi|leta|njia|pata|sawa|unda|weka|ina|ita|toa|au|na)__\\b"
+    }
+   ]
+  },
+  "wito": {
+   "patterns": [
+    {
+     "name": "meta.function-call.chatu",
+     "begin": "(?<!\\.)\\b(?!(?:kiulimwengu|thibitisha|hatimaye|sambamba|au_kama|endelea|fafanua|rudisha|zalisha|Hakuna|darasa|jaribu|katika|kutoka|subiri|wakati|ya_nje|Kweli|Uongo|lamda|rusha|shika|sivyo|tumia|vunja|futa|kama|leta|pita|iwe|kwa|au|na|ni|si)\\b)([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
+     "beginCaptures": {
+      "1": {
+       "patterns": [
+        {
+         "include": "#majina_ya_msingi"
+        },
+        {
+         "name": "entity.name.type.class.chatu",
+         "match": "\\b[A-Z][[:alnum:]_]*"
+        },
+        {
+         "name": "entity.name.function.call.chatu",
+         "match": "[[:alpha:]_][[:alnum:]_]*"
+        }
+       ]
+      },
+      "2": {
+       "name": "punctuation.definition.arguments.begin.chatu"
+      }
+     },
+     "end": "\\)",
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.definition.arguments.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "match": "\\b([[:alpha:]_][[:alnum:]_]*)\\s*(=)(?!=)",
+       "captures": {
+        "1": {
+         "name": "variable.parameter.function-call.chatu"
+        },
+        "2": {
+         "name": "keyword.operator.assignment.chatu"
+        }
+       }
+      },
+      {
+       "include": "#usemi"
+      }
+     ]
+    }
+   ]
+  },
+  "wito_wa_njia": {
+   "patterns": [
+    {
+     "name": "meta.function-call.method.chatu",
+     "begin": "(\\.)\\s*([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
+     "beginCaptures": {
+      "1": {
+       "name": "punctuation.accessor.chatu"
+      },
+      "2": {
+       "patterns": [
+        {
+         "name": "support.function.magic.chatu",
+         "match": "__[[:alnum:]_]+__"
+        },
+        {
+         "name": "entity.name.type.class.chatu",
+         "match": "\\b[A-Z][[:alnum:]_]*"
+        },
+        {
+         "name": "entity.name.function.member.chatu",
+         "match": "[[:alpha:]_][[:alnum:]_]*"
+        }
+       ]
+      },
+      "3": {
+       "name": "punctuation.definition.arguments.begin.chatu"
+      }
+     },
+     "end": "\\)",
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.definition.arguments.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "match": "\\b([[:alpha:]_][[:alnum:]_]*)\\s*(=)(?!=)",
+       "captures": {
+        "1": {
+         "name": "variable.parameter.function-call.chatu"
+        },
+        "2": {
+         "name": "keyword.operator.assignment.chatu"
+        }
+       }
+      },
+      {
+       "include": "#usemi"
+      }
+     ]
+    }
+   ]
+  },
+  "sifa": {
+   "patterns": [
+    {
+     "match": "(\\.)\\s*([[:alpha:]_][[:alnum:]_]*)",
+     "captures": {
+      "1": {
+       "name": "punctuation.accessor.chatu"
+      },
+      "2": {
+       "patterns": [
+        {
+         "name": "support.function.magic.chatu",
+         "match": "__[[:alnum:]_]+__"
+        },
+        {
+         "name": "constant.other.caps.chatu",
+         "match": "\\b[A-Z][A-Z0-9_]+\\b"
+        },
+        {
+         "name": "entity.name.type.class.chatu",
+         "match": "\\b[A-Z][[:alnum:]_]*"
+        },
+        {
+         "name": "variable.other.property.chatu",
+         "match": "[[:alpha:]_][[:alnum:]_]*"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "lamda": {
+   "patterns": [
+    {
+     "name": "meta.lambda-function.chatu",
+     "begin": "\\b(lamda)\\b",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.function.lambda.chatu"
+      }
+     },
+     "end": "(:)|(?=\\n)",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.section.function.lambda.begin.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "include": "#maoni"
+      },
+      {
+       "name": "variable.parameter.function.language.special.self.chatu",
+       "match": "\\b(binafsi)\\b"
+      },
+      {
+       "name": "keyword.operator.unpacking.parameter.chatu",
+       "match": "\\*\\*|\\*"
+      },
+      {
+       "name": "punctuation.separator.parameters.chatu",
+       "match": ",|/"
+      },
+      {
+       "begin": ":",
+       "end": "(?=[,)=]|$)",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.separator.annotation.chatu"
+        }
+       },
+       "patterns": [
+        {
+         "include": "#usemi"
+        }
+       ]
+      },
+      {
+       "begin": "=",
+       "end": "(?=[,)]|$)",
+       "beginCaptures": {
+        "0": {
+         "name": "keyword.operator.assignment.chatu"
+        }
+       },
+       "patterns": [
+        {
+         "include": "#usemi"
+        }
+       ]
+      },
+      {
+       "name": "variable.parameter.function.chatu",
+       "match": "[[:alpha:]_][[:alnum:]_]*"
+      }
+     ]
+    }
+   ]
+  },
+  "viendeshaji": {
+   "patterns": [
+    {
+     "name": "keyword.operator.annotation.result.chatu",
+     "match": "->"
+    },
+    {
+     "name": "keyword.operator.assignment.walrus.chatu",
+     "match": ":="
+    },
+    {
+     "name": "keyword.operator.assignment.augmented.chatu",
+     "match": "\\*\\*=|//=|<<=|>>=|[-+*/%@&|^]="
+    },
+    {
+     "name": "keyword.operator.comparison.chatu",
+     "match": "==|!=|<=|>=|<|>"
+    },
+    {
+     "name": "keyword.operator.assignment.chatu",
+     "match": "="
+    },
+    {
+     "name": "keyword.operator.arithmetic.chatu",
+     "match": "\\*\\*|//|[-+*/%@]"
+    },
+    {
+     "name": "keyword.operator.bitwise.chatu",
+     "match": "<<|>>|[&|^~]"
+    },
+    {
+     "name": "punctuation.separator.chatu",
+     "match": "[,:;]"
+    }
+   ]
+  },
+  "mabano": {
+   "patterns": [
+    {
+     "begin": "\\(",
+     "end": "\\)",
+     "name": "meta.parens.chatu",
+     "beginCaptures": {
+      "0": {
+       "name": "punctuation.parenthesis.begin.chatu"
+      }
+     },
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.parenthesis.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "include": "#usemi"
+      }
+     ]
+    },
+    {
+     "begin": "\\[",
+     "end": "\\]",
+     "name": "meta.brackets.chatu",
+     "beginCaptures": {
+      "0": {
+       "name": "punctuation.definition.list.begin.chatu"
+      }
+     },
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.definition.list.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "include": "#usemi"
+      }
+     ]
+    },
+    {
+     "begin": "\\{",
+     "end": "\\}",
+     "name": "meta.braces.chatu",
+     "beginCaptures": {
+      "0": {
+       "name": "punctuation.definition.dict.begin.chatu"
+      }
+     },
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.definition.dict.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "include": "#usemi"
+      }
+     ]
+    }
+   ]
+  },
+  "majina": {
+   "patterns": [
+    {
+     "name": "constant.other.caps.chatu",
+     "match": "\\b[A-Z][A-Z0-9_]+\\b"
+    },
+    {
+     "name": "entity.name.type.class.chatu",
+     "match": "\\b[A-Z][[:alnum:]_]*[a-z][[:alnum:]_]*\\b"
+    },
+    {
+     "name": "variable.other.chatu",
+     "match": "[[:alpha:]_][[:alnum:]_]*"
+    }
+   ]
+  },
+  "kuleta": {
+   "patterns": [
+    {
+     "name": "meta.import.chatu",
+     "begin": "^\\s*(kutoka)\\b",
+     "end": "\\b(leta)\\b|$",
+     "beginCaptures": {
+      "1": {
+       "name": "keyword.control.import.chatu"
+      }
+     },
+     "endCaptures": {
+      "1": {
+       "name": "keyword.control.import.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "name": "punctuation.separator.period.chatu",
+       "match": "\\.+(?=\\s|$)"
+      },
+      {
+       "match": "[[:alpha:]_][[:alnum:]_]*(\\.[[:alpha:]_][[:alnum:]_]*)*",
+       "captures": {
+        "0": {
+         "patterns": [
+          {
+           "name": "support.module.chatu",
+           "match": "\\b(changanua_anwani|madarasa_ya_data|desimali_kamili|kunja_maandishi|mfumo_wa_chatu|faili_za_muda|kitambulisho|tafuta_faili|zana_za_kazi|mikusanyiko|kivinjari|vipengele|hisabati|mafaili|marudio|mtandao|takwimu|base64|herufi|jukwaa|nakala|nasibu|nywila|ruwaza|sehemu|tarehe|tovuti|heshi|mfumo|teuzi|json|muda|njia|siri|zipu|csv)\\b"
+          },
+          {
+           "name": "punctuation.separator.period.chatu",
+           "match": "\\."
+          },
+          {
+           "name": "entity.name.namespace.chatu",
+           "match": "[[:alpha:]_][[:alnum:]_]*"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "meta.import.chatu",
+     "begin": "^\\s*(leta)\\b",
+     "end": "$",
+     "beginCaptures": {
+      "1": {
+       "name": "keyword.control.import.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "include": "#maoni"
+      },
+      {
+       "name": "keyword.control.import.chatu",
+       "match": "\\biwe\\b"
+      },
+      {
+       "name": "punctuation.separator.chatu",
+       "match": ","
+      },
+      {
+       "match": "[[:alpha:]_][[:alnum:]_]*(\\.[[:alpha:]_][[:alnum:]_]*)*",
+       "captures": {
+        "0": {
+         "patterns": [
+          {
+           "name": "support.module.chatu",
+           "match": "\\b(changanua_anwani|madarasa_ya_data|desimali_kamili|kunja_maandishi|mfumo_wa_chatu|faili_za_muda|kitambulisho|tafuta_faili|zana_za_kazi|mikusanyiko|kivinjari|vipengele|hisabati|mafaili|marudio|mtandao|takwimu|base64|herufi|jukwaa|nakala|nasibu|nywila|ruwaza|sehemu|tarehe|tovuti|heshi|mfumo|teuzi|json|muda|njia|siri|zipu|csv)\\b"
+          },
+          {
+           "name": "punctuation.separator.period.chatu",
+           "match": "\\."
+          },
+          {
+           "name": "entity.name.namespace.chatu",
+           "match": "[[:alpha:]_][[:alnum:]_]*"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "darasa": {
+   "patterns": [
+    {
+     "name": "meta.class.chatu",
+     "begin": "^\\s*(darasa)\\s+([[:alpha:]_][[:alnum:]_]*)\\s*(\\()?",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.class.chatu"
+      },
+      "2": {
+       "name": "entity.name.type.class.chatu"
+      },
+      "3": {
+       "name": "punctuation.definition.inheritance.begin.chatu"
+      }
+     },
+     "end": "(\\))|(?=:)|$",
+     "endCaptures": {
+      "1": {
+       "name": "punctuation.definition.inheritance.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "match": "\\b([[:alpha:]_][[:alnum:]_]*)\\s*(=)(?!=)",
+       "captures": {
+        "1": {
+         "name": "variable.parameter.function-call.chatu"
+        },
+        "2": {
+         "name": "keyword.operator.assignment.chatu"
+        }
+       }
+      },
+      {
+       "include": "#maoni"
+      },
+      {
+       "include": "#maandishi"
+      },
+      {
+       "include": "#mabano"
+      },
+      {
+       "include": "#majina_ya_msingi"
+      },
+      {
+       "name": "punctuation.separator.chatu",
+       "match": "[,.]"
+      },
+      {
+       "name": "entity.other.inherited-class.chatu",
+       "match": "[[:alpha:]_][[:alnum:]_]*"
+      }
+     ]
+    }
+   ]
+  },
+  "kazi": {
+   "patterns": [
+    {
+     "name": "meta.function.chatu",
+     "begin": "^\\s*(?:(sambamba)\\s+)?(fafanua)\\s+([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.modifier.async.chatu"
+      },
+      "2": {
+       "name": "storage.type.function.chatu"
+      },
+      "3": {
+       "patterns": [
+        {
+         "name": "support.function.magic.chatu",
+         "match": "\\b__(pata_kipengele_cha_darasa|zidisha_matriki_kulia|hoja_za_kulinganisha|sogeza_kushoto_kulia|zidisha_matriki_hapa|anzisha_darasa_dogo|kifuatacho_sambamba|mpangilio_wa_wazazi|sogeza_kushoto_hapa|baada_ya_kuanzisha|sogeza_kulia_kulia|gawa_kamili_kulia|kagua_darasa_dogo|sogeza_kulia_hapa|gawa_kamili_hapa|gawa_baki_kulia|madarasa_madogo|maelezo_ya_aina|ondoka_sambamba|zidisha_matriki|au_pekee_kulia|futa_kipengele|ingia_sambamba|jumlisha_kulia|pata_kila_sifa|pata_kipengele|rudia_sambamba|sogeza_kushoto|thamani_kamili|weka_kipengele|za_kiulimwengu|au_pekee_hapa|chaguo_msingi|jumlisha_hapa|kubwa_au_sawa|ndogo_au_sawa|zidisha_kulia|sogeza_kulia|zidisha_hapa|gawa_kamili|jina_kamili|kipeo_kulia|ufuatiliaji|baki_kulia|changamano|gawa_kulia|kagua_kitu|kifuatacho|kipeo_hapa|baki_hapa|futa_sifa|gawa_baki|gawa_hapa|kifurushi|maandishi|orodhesha|pata_sifa|toa_kulia|wakilisha|weka_jina|weka_sifa|au_kulia|au_pekee|desimali|faharasa|jumlisha|madokezo|muktadha|na_kulia|toa_hapa|anzisha|au_hapa|binafsi|kadiria|maelezo|na_hapa|si_sawa|zidisha|chanya|chanzo|darasa|kamusi|moduli|msimbo|nafasi|ondoka|pindua|sakafu|subiri|ukubwa|umbiza|wazazi|andaa|baiti|faili|geuza|haipo|heshi|ingia|kipeo|kubwa|mzazi|namba|ndogo|ondoa|rudia|toleo|urefu|vyote|baki|buli|dari|futa|gawa|hasi|jina|kata|kazi|leta|njia|pata|sawa|unda|weka|ina|ita|toa|au|na)__\\b"
+        },
+        {
+         "name": "entity.name.function.chatu",
+         "match": "[[:alpha:]_][[:alnum:]_]*"
+        }
+       ]
+      },
+      "4": {
+       "name": "punctuation.definition.parameters.begin.chatu"
+      }
+     },
+     "end": "\\)",
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.definition.parameters.end.chatu"
+      }
+     },
+     "patterns": [
+      {
+       "include": "#maoni"
+      },
+      {
+       "name": "variable.parameter.function.language.special.self.chatu",
+       "match": "\\b(binafsi)\\b"
+      },
+      {
+       "name": "keyword.operator.unpacking.parameter.chatu",
+       "match": "\\*\\*|\\*"
+      },
+      {
+       "name": "punctuation.separator.parameters.chatu",
+       "match": ",|/"
+      },
+      {
+       "begin": ":",
+       "end": "(?=[,)=]|$)",
+       "beginCaptures": {
+        "0": {
+         "name": "punctuation.separator.annotation.chatu"
+        }
+       },
+       "patterns": [
+        {
+         "include": "#usemi"
+        }
+       ]
+      },
+      {
+       "begin": "=",
+       "end": "(?=[,)]|$)",
+       "beginCaptures": {
+        "0": {
+         "name": "keyword.operator.assignment.chatu"
+        }
+       },
+       "patterns": [
+        {
+         "include": "#usemi"
+        }
+       ]
+      },
+      {
+       "name": "variable.parameter.function.chatu",
+       "match": "[[:alpha:]_][[:alnum:]_]*"
+      }
+     ]
+    }
+   ]
+  },
+  "kipambo": {
+   "patterns": [
+    {
+     "name": "meta.function.decorator.chatu",
+     "match": "^\\s*(@)\\s*([[:alpha:]_][[:alnum:]_]*(?:\\.[[:alpha:]_][[:alnum:]_]*)*)",
+     "captures": {
+      "1": {
+       "name": "punctuation.definition.decorator.chatu"
+      },
+      "2": {
+       "patterns": [
+        {
+         "name": "support.type.chatu",
+         "match": "\\b(sifa|njia_tuli|njia_ya_darasa)\\b(?!\\.)"
+        },
+        {
+         "name": "entity.name.function.decorator.chatu",
+         "match": ".+"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "linganisha": {
+   "patterns": [
+    {
+     "match": "^\\s*(linganisha|ikiwa)\\b(?=.*:\\s*(#.*)?$)",
+     "captures": {
+      "1": {
+       "name": "keyword.control.flow.chatu"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

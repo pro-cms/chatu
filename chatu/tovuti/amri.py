@@ -109,7 +109,7 @@ fafanua orodha_ya_vitu(ombi):
             ["Jina", "Maelezo", "Tarehe"],
             [[kitu.jina, kitu.maelezo, kitu.tarehe.umbiza("%d/%m/%Y")] kwa kitu katika vitu],
         ))
-    vinginevyo:
+    sivyo:
         ukurasa.ongeza(Tahadhari("Bado hakuna kitu. Ongeza cha kwanza."))
     ukurasa.ongeza(Kitufe("Ongeza", "/{programu}/ongeza/"))
     rudisha ukurasa.jibu(ombi)

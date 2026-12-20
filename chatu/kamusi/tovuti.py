@@ -45,7 +45,7 @@ VIAMBISHI = m("""
 ni_sawa=iexact ni_sawa_hasa=exact ina=icontains ina_hasa=contains
 inaanza_na=istartswith inaanza_na_hasa=startswith inaishia_na=iendswith
 inaishia_na_hasa=endswith kubwa_kuliko=gt kubwa_au_sawa=gte ndogo_kuliko=lt
-ndogo_au_sawa=lte kati_ya=range ni_tupu=isnull mojawapo=in ruwaza=regex
+ndogo_au_sawa=lte kati_ya=range ni_hakuna=isnull mojawapo=in ruwaza=regex
 mwaka=year mwezi=month siku=day siku_ya_wiki=week_day saa=hour dakika=minute
 sekunde=second tarehe=date ufunguo_mkuu=pk kitambulisho=id
 """)
@@ -81,8 +81,8 @@ nyuga=fields jina=name sharti=condition bapa=flat chaguo_msingi_za=defaults
 nyuga_za_kusasisha=update_fields
 """)
 MADARASA["django.db.models.base.Model"] = m("""
-hifadhi=save ondoa=delete safisha=clean safisha_kamili=full_clean
-onyesha_upya=refresh_from_db ufunguo_mkuu=pk kitambulisho=id? vitu=objects?
+hifadhi=save ondoa=delete kagua=clean kagua_kamili=full_clean
+soma_upya=refresh_from_db ufunguo_mkuu=pk kitambulisho=id? vitu=objects?
 Maelezo=Meta? KosaLaKutokuwepo=DoesNotExist? KosaLaVingi=MultipleObjectsReturned?
 pata_anwani_kamili=get_absolute_url?
 """)
@@ -95,9 +95,9 @@ ya_karibuni_kwa=get_latest_by ruhusa=permissions
 _MASWALI = m("""
 zote=all chuja=filter bila=exclude pata=get unda=create pata_au_unda=get_or_create
 sasisha_au_unda=update_or_create panga_kwa=order_by idadi=count ipo=exists
-wa_kwanza=first wa_mwisho=last thamani=values orodha_ya_thamani=values_list
-sasisha=update tofauti=distinct pindua=reverse hakuna=none jumlisha=aggregate
-ongeza_maelezo=annotate leta_husiani=select_related
+wa_kwanza=first wa_mwisho=last kama_kamusi=values kama_orodha=values_list
+sasisha=update tofauti=distinct pindua=reverse bila_kitu=none jumlisha=aggregate
+kokotoa=annotate leta_husiani=select_related
 leta_husiani_mapema=prefetch_related unda_kwa_wingi=bulk_create
 wa_karibuni=latest wa_zamani=earliest kwa_wingi=in_bulk nyuga_pekee=only
 ahirisha=defer tarehe=dates muungano=union ina=contains
@@ -164,9 +164,9 @@ VitufeVyaChaguo=RadioSelect KisandukuChaTiki=CheckboxInput
 VisandukuVyaTiki=CheckboxSelectMultiple IngizoLaFaili=FileInput
 """)
 MADARASA["django.forms.forms.BaseForm"] = m("""
-ni_halali=is_valid data_safi=cleaned_data? makosa=errors kama_p=as_p
-kama_jedwali=as_table kama_orodha=as_ul kama_div=as_div ongeza_kosa=add_error
-safisha=clean imebadilika=has_changed nyuga=fields? data=data? mwanzo=initial?
+ni_halali=is_valid data_safi=cleaned_data? makosa=errors kama_aya=as_p
+kama_jedwali=as_table kama_orodha=as_ul kama_sehemu=as_div ongeza_kosa=add_error
+kagua=clean imebadilika=has_changed nyuga=fields? data=data? mwanzo=initial?
 """)
 MADARASA["django.forms.models.BaseModelForm"] = m(
     "hifadhi=save kitu=instance? Maelezo=Meta?")
@@ -184,7 +184,7 @@ hifadhi_sasa=commit sifa=attrs seti_ya_maswali=queryset faili=files
 # --------------------------------------------------------------- usimamizi
 MAJINA["django.contrib.admin"] = m("""
 tovuti_ya_usimamizi=site sajili=register UsimamiziWaMuundo=ModelAdmin
-SafuZaNdani=TabularInline RundoLaNdani=StackedInline onyesho=display
+JedwaliLaNdani=TabularInline RundoLaNdani=StackedInline onyesho=display
 """)
 MADARASA["django.contrib.admin.sites.AdminSite"] = m("""
 sajili=register anwani=urls kichwa_cha_tovuti=site_header jina_la_tovuti=site_title
@@ -218,7 +218,7 @@ darasa_la_fomu=form_class? mpangilio=ordering? muktadha_wa_ziada=extra_context?
 kitu=object? orodha_ya_vitu=object_list? pata_seti_ya_maswali=get_queryset?
 pata_muktadha=get_context_data? pata_kitu=get_object? fomu_halali=form_valid?
 fomu_batili=form_invalid? pata_anwani_ya_mafanikio=get_success_url?
-anwani=url? jina_la_ruwaza=pattern_name?
+anwani=url? jina_la_anwani=pattern_name?
 """)
 
 # --------------------------------------------------------------- watumiaji
@@ -275,29 +275,29 @@ MAJINA["django.core.exceptions"] = m("""
 KosaLaUthibitisho=ValidationError KosaLaKutokuwepo=ObjectDoesNotExist
 KosaLaRuhusa=PermissionDenied
 """)
-MAJINA["django.utils.timezone"] = m("sasa=now leo=localdate saa_za_hapa=localtime")
+MAJINA["django.utils.timezone"] = m("sasa=now leo=localdate wakati_wa_hapa=localtime")
 
 # ----------------------------------------------------------------- violezo
 VITAMBULISHO = m("""
-kwa=for mwisho_kwa=endfor tupu=empty kama=if au_kama=elif vinginevyo=else
+kwa=for mwisho_kwa=endfor tupu=empty kama=if au_kama=elif sivyo=else
 mwisho_kama=endif panua=extends sehemu=block mwisho_sehemu=endblock
 jumuisha=include anwani=url tuli=static pakia=load tokeni_ya_csrf=csrf_token
-pamoja=with mwisho_pamoja=endwith maoni=comment mwisho_maoni=endcomment sasa=now
+tumia=with mwisho_tumia=endwith maoni=comment mwisho_maoni=endcomment sasa=now
 zungusha=cycle ghafi=verbatim mwisho_ghafi=endverbatim
 """)
 MANENO_YA_VIOLEZO = m("""
 na=and au=or si=not katika=in ni=is iwe=as Kweli=True Uongo=False Hakuna=None
-pamoja=with pekee=only kinyume=reversed ubinadamu=humanize
+tumia=with pekee=only kinyume=reversed ubinadamu=humanize
 """)
 VICHUJIO = m("""
 urefu=length herufi_kubwa=upper herufi_ndogo=lower kichwa=title
 herufi_kubwa_mwanzo=capfirst tarehe=date saa=time chaguo_msingi=default
 kama_hakuna=default_if_none salama=safe kata_maneno=truncatewords
 kata_herufi=truncatechars unga=join cha_kwanza=first cha_mwisho=last ongeza=add
-wingi=pluralize mistari_mipya=linebreaks mistari_br=linebreaksbr
+wingi=pluralize mistari_mipya=linebreaks mikato_ya_mistari=linebreaksbr
 umbo_la_desimali=floatformat namba_yenye_mikato=intcomma kipande=slice
-panga_kwa=dictsort epuka=escape ondoa_vitambulisho=striptags tangu=timesince
-hadi=timeuntil ndiyo_hapana=yesno simba_anwani=urlencode
+panga_kwa=dictsort salimisha=escape ondoa_vitambulisho=striptags tangu=timesince
+hadi=timeuntil ndiyo_hapana=yesno andaa_kwa_anwani=urlencode
 idadi_ya_maneno=wordcount
 """)
 # Njia za vigeu: {{ kitanzi.namba }}, {{ sehemu.mzazi }}.

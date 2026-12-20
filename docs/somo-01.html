@@ -10,14 +10,14 @@
 <body>
 <header class="juu"><div>
 <a class="nembo" href="index.html">Chatu</a>
-<nav><a href="index.html#masomo">Masomo</a><a href="jaribu.html">Jaribu</a><a href="kamusi.html">Kamusi</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
 </div></header>
 <main class="somo">
 <h1>Somo la 1: Kuanza</h1>
 <p>Chatu ni lugha ya kuandika programu za kompyuta kwa Kiswahili. Programu ni orodha ya maagizo ambayo kompyuta huyafuata, moja baada ya jingine.</p>
 <h2>Programu yako ya kwanza</h2>
 <p>Fungua faili jipya, liite <code>salamu.sw</code>, na uandike:</p>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(&quot;Habari, dunia!&quot;)">Jaribu</button><pre><code>andika(&quot;Habari, dunia!&quot;)</code></pre></div>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(&quot;Habari, dunia!&quot;)">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-s">"Habari, dunia!"</span>)</code></pre></div>
 <p>Liendeshe kwa amri hii:</p>
 <div class="msimbo"><pre><code>chatu endesha salamu.sw</code></pre></div>
 <p>Kompyuta itaandika <code>Habari, dunia!</code>. Neno <code>andika</code> huonyesha kitu kwenye skrini. Maandishi huwekwa ndani ya alama za nukuu.</p>
@@ -35,18 +35,26 @@ andika(7 * 3)     # kuzidisha
 andika(7 / 2)     # kugawa: 3.5
 andika(7 // 2)    # kugawa bila sehemu: 3
 andika(7 % 2)     # baki: 1
-andika(2 ** 10)   # kipeo: 1024">Jaribu</button><pre><code>andika(7 + 3)     # kujumlisha
-andika(7 - 3)     # kutoa
-andika(7 * 3)     # kuzidisha
-andika(7 / 2)     # kugawa: 3.5
-andika(7 // 2)    # kugawa bila sehemu: 3
-andika(7 % 2)     # baki: 1
-andika(2 ** 10)   # kipeo: 1024</code></pre></div>
+andika(2 ** 10)   # kipeo: 1024">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-n">7</span> + <span class="r-n">3</span>)     <span class="r-c"># kujumlisha</span>
+<span class="r-b">andika</span>(<span class="r-n">7</span> - <span class="r-n">3</span>)     <span class="r-c"># kutoa</span>
+<span class="r-b">andika</span>(<span class="r-n">7</span> * <span class="r-n">3</span>)     <span class="r-c"># kuzidisha</span>
+<span class="r-b">andika</span>(<span class="r-n">7</span> / <span class="r-n">2</span>)     <span class="r-c"># kugawa: 3.5</span>
+<span class="r-b">andika</span>(<span class="r-n">7</span> // <span class="r-n">2</span>)    <span class="r-c"># kugawa bila sehemu: 3</span>
+<span class="r-b">andika</span>(<span class="r-n">7</span> % <span class="r-n">2</span>)     <span class="r-c"># baki: 1</span>
+<span class="r-b">andika</span>(<span class="r-n">2</span> ** <span class="r-n">10</span>)   <span class="r-c"># kipeo: 1024</span></code></pre></div>
 <p>Maandishi yanayofuata alama <code>#</code> ni maelezo kwa msomaji. Kompyuta huyaruka.</p>
+<h2>Kupata msaada</h2>
+<p>Kila neno la Chatu lina maelezo yake. Ndani ya dirisha la maingiliano, andika <code>msaada</code> na jina la kitu ndani ya mabano. Kwa neno la lugha, liweke ndani ya alama za nukuu:</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="msaada(andika)
+msaada(&quot;kwa&quot;)">Jaribu</button><pre><code><span class="r-b">msaada</span>(<span class="r-b">andika</span>)
+<span class="r-b">msaada</span>(<span class="r-s">"kwa"</span>)</code></pre></div>
+<p>Kwenye dirisha la amri la kompyuta, amri ya <code>chatu eleza</code> hufanya kazi hiyo hiyo:</p>
+<div class="msimbo"><pre><code>chatu eleza andika
+chatu eleza KosaLaJina</code></pre></div>
 <h2>Zoezi</h2>
 <p>Andika programu inayoandika jina lako, kisha umri wako ukizidishwa kwa 12 (miezi uliyoishi).</p><nav class="masomo-nav"><a class="mbele" href="somo-02.html">Somo linalofuata →</a></nav>
 </main>
-<footer><div>Chatu 0.1.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
 <script>
 document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
   kitufe.addEventListener("click", function () {

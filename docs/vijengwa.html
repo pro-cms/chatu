@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijengwa · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<p class="njia-ya-ukurasa"><a href="marejeo.html">Marejeo</a></p><h1>Vijengwa</h1>
+<p>Vijengwa ni kazi na aina zilizo tayari ndani ya lugha: huhitaji kuleta chochote ili kuvitumia. Kwenye dirisha la maingiliano, <code>msaada(jina)</code> hutoa maelezo haya haya.</p>
+<h2>Kuonyesha na kuingiza</h2><p class="chipu"><a href="#andika"><code>andika</code></a><a href="#ingiza"><code>ingiza</code></a><a href="#fungua"><code>fungua</code></a><a href="#msaada"><code>msaada</code></a></p>
+<section class="neno" id="andika"><h3><code>andika</code><a class="nanga" href="#andika" aria-label="Kiungo cha andika">#</a></h3><p>Huonyesha vitu kwenye skrini, kisha huenda mstari mpya. Vitu kadhaa hutenganishwa kwa nafasi. <code>kitenganishi=</code> hubadilisha kinachowekwa kati ya vitu, <code>mwisho=</code> hubadilisha kinachowekwa mwishoni, na <code>faili=</code> huandika kwenye faili badala ya skrini.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(&quot;Habari, dunia!&quot;)
+andika(&quot;Jumla:&quot;, 2 + 3)
+andika(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, kitenganishi=&quot;-&quot;)
+andika(&quot;Bila mstari mpya&quot;, mwisho=&quot; &quot;)
+andika(&quot;...naendelea&quot;)">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-s">"Habari, dunia!"</span>)
+<span class="r-b">andika</span>(<span class="r-s">"Jumla:"</span>, <span class="r-n">2</span> + <span class="r-n">3</span>)
+<span class="r-b">andika</span>(<span class="r-s">"a"</span>, <span class="r-s">"b"</span>, <span class="r-s">"c"</span>, kitenganishi=<span class="r-s">"-"</span>)
+<span class="r-b">andika</span>(<span class="r-s">"Bila mstari mpya"</span>, mwisho=<span class="r-s">" "</span>)
+<span class="r-b">andika</span>(<span class="r-s">"...naendelea"</span>)</code></pre></div>
+</section>
+<section class="neno" id="ingiza"><h3><code>ingiza</code><a class="nanga" href="#ingiza" aria-label="Kiungo cha ingiza">#</a></h3><p>Humwonyesha mtumiaji swali, husubiri aandike jibu na kubonyeza Enter, kisha hurudisha alichoandika kama maandishi. Kupata namba, geuza kwa <code>namba()</code> au <code>desimali()</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jina = ingiza(&quot;Jina lako ni nani? &quot;)
+andika(&quot;Karibu,&quot;, jina)">Jaribu</button><pre><code>jina = <span class="r-b">ingiza</span>(<span class="r-s">"Jina lako ni nani? "</span>)
+<span class="r-b">andika</span>(<span class="r-s">"Karibu,"</span>, jina)</code></pre></div>
+</section>
+<section class="neno" id="fungua"><h3><code>fungua</code><a class="nanga" href="#fungua" aria-label="Kiungo cha fungua">#</a></h3><p>Hufungua faili na kurudisha kitu cha faili cha kusoma au kuandika. Hali ni "soma" (kawaida), "andika" (huanza upya na kufuta yaliyokuwepo), "ongeza" (huandika mwishoni) au "unda" (hushindwa faili likiwepo). Tumia pamoja na <code>tumia</code> ili faili lifungwe lenyewe.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="tumia fungua(&quot;orodha.txt&quot;, &quot;andika&quot;) iwe faili:
+    faili.andika(&quot;maziwa\nmkate\n&quot;)
+tumia fungua(&quot;orodha.txt&quot;) iwe faili:
+    kwa mstari katika faili:
+        andika(mstari.nyoa())">Jaribu</button><pre><code><span class="r-k">tumia</span> <span class="r-b">fungua</span>(<span class="r-s">"orodha.txt"</span>, <span class="r-s">"andika"</span>) <span class="r-k">iwe</span> faili:
+    faili.<span class="r-w">andika</span>(<span class="r-s">"maziwa\nmkate\n"</span>)
+<span class="r-k">tumia</span> <span class="r-b">fungua</span>(<span class="r-s">"orodha.txt"</span>) <span class="r-k">iwe</span> faili:
+    <span class="r-k">kwa</span> mstari <span class="r-k">katika</span> faili:
+        <span class="r-b">andika</span>(mstari.<span class="r-w">nyoa</span>())</code></pre></div>
+</section>
+<section class="neno" id="msaada"><h3><code>msaada</code><a class="nanga" href="#msaada" aria-label="Kiungo cha msaada">#</a></h3><p>Huonyesha maelezo ya kitu kwa Kiswahili: neno la lugha, kijengwa, kosa, moduli au aina, pamoja na sifa na njia zake. Andika jina la neno la lugha ndani ya alama za nukuu.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="msaada(urefu)
+msaada(&quot;kwa&quot;)">Jaribu</button><pre><code><span class="r-b">msaada</span>(<span class="r-b">urefu</span>)
+<span class="r-b">msaada</span>(<span class="r-s">"kwa"</span>)</code></pre></div>
+</section>
+<h2>Aina za data</h2><p class="chipu"><a href="#namba"><code>namba</code></a><a href="#desimali"><code>desimali</code></a><a href="#maandishi"><code>maandishi</code></a><a href="#buli"><code>buli</code></a><a href="#orodha"><code>orodha</code></a><a href="#kamusi"><code>kamusi</code></a><a href="#kifungu"><code>kifungu</code></a><a href="#seti"><code>seti</code></a><a href="#seti_ganda"><code>seti_ganda</code></a><a href="#changamano"><code>changamano</code></a><a href="#baiti"><code>baiti</code></a><a href="#safu_baiti"><code>safu_baiti</code></a><a href="#mwonekano_wa_kumbukumbu"><code>mwonekano_wa_kumbukumbu</code></a><a href="#masafa"><code>masafa</code></a><a href="#kipande"><code>kipande</code></a><a href="#kitu"><code>kitu</code></a><a href="#aina"><code>aina</code></a></p>
+<section class="neno" id="namba"><h3><code>namba</code><a class="nanga" href="#namba" aria-label="Kiungo cha namba">#</a></h3><p>Aina ya namba kamili (zisizo na desimali), na pia kazi ya kugeuza kitu kuwa namba kamili. Maandishi kama "25" huwa 25; desimali hukatwa sehemu ya desimali. <code>msingi=</code> husoma maandishi ya msingi mwingine.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(namba(&quot;25&quot;) + 5)
+andika(namba(7.9))
+andika(namba(&quot;101&quot;, msingi=2))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">namba</span>(<span class="r-s">"25"</span>) + <span class="r-n">5</span>)
+<span class="r-b">andika</span>(<span class="r-b">namba</span>(<span class="r-n">7.9</span>))
+<span class="r-b">andika</span>(<span class="r-b">namba</span>(<span class="r-s">"101"</span>, msingi=<span class="r-n">2</span>))</code></pre></div>
+</section>
+<section class="neno" id="desimali"><h3><code>desimali</code><a class="nanga" href="#desimali" aria-label="Kiungo cha desimali">#</a></h3><p>Aina ya namba zenye nukta ya desimali, na pia kazi ya kugeuza kitu kuwa namba ya desimali.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(desimali(&quot;3.5&quot;) * 2)
+andika(desimali(4))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">desimali</span>(<span class="r-s">"3.5"</span>) * <span class="r-n">2</span>)
+<span class="r-b">andika</span>(<span class="r-b">desimali</span>(<span class="r-n">4</span>))</code></pre></div>
+</section>
+<section class="neno" id="maandishi"><h3><code>maandishi</code><a class="nanga" href="#maandishi" aria-label="Kiungo cha maandishi">#</a></h3><p>Aina ya maandishi (herufi zilizo ndani ya alama za nukuu), na pia kazi ya kugeuza kitu chochote kuwa maandishi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="umri = 30
+andika(&quot;Nina miaka &quot; + maandishi(umri))">Jaribu</button><pre><code>umri = <span class="r-n">30</span>
+<span class="r-b">andika</span>(<span class="r-s">"Nina miaka "</span> + <span class="r-b">maandishi</span>(umri))</code></pre></div>
+</section>
+<section class="neno" id="buli"><h3><code>buli</code><a class="nanga" href="#buli" aria-label="Kiungo cha buli">#</a></h3><p>Aina ya thamani za ukweli (Kweli na Uongo), na pia kazi ya kugeuza kitu kuwa Kweli au Uongo. Sifuri, maandishi matupu, mikusanyiko mitupu na Hakuna huwa Uongo; vingine vyote huwa Kweli.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(buli(0), buli(7))
+andika(buli(&quot;&quot;), buli(&quot;neno&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">buli</span>(<span class="r-n">0</span>), <span class="r-b">buli</span>(<span class="r-n">7</span>))
+<span class="r-b">andika</span>(<span class="r-b">buli</span>(<span class="r-s">""</span>), <span class="r-b">buli</span>(<span class="r-s">"neno"</span>))</code></pre></div>
+</section>
+<section class="neno" id="orodha"><h3><code>orodha</code><a class="nanga" href="#orodha" aria-label="Kiungo cha orodha">#</a></h3><p>Aina ya orodha: mkusanyiko wenye mpangilio unaoweza kubadilishwa, huandikwa kwa mabano ya mraba <code>[ ]</code>. Kama kazi, hugeuza mkusanyiko wowote kuwa orodha.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="matunda = [&quot;embe&quot;, &quot;ndizi&quot;]
+matunda.ongeza(&quot;papai&quot;)
+andika(matunda)
+andika(orodha(&quot;abc&quot;))">Jaribu</button><pre><code>matunda = [<span class="r-s">"embe"</span>, <span class="r-s">"ndizi"</span>]
+matunda.<span class="r-w">ongeza</span>(<span class="r-s">"papai"</span>)
+<span class="r-b">andika</span>(matunda)
+<span class="r-b">andika</span>(<span class="r-b">orodha</span>(<span class="r-s">"abc"</span>))</code></pre></div>
+</section>
+<section class="neno" id="kamusi"><h3><code>kamusi</code><a class="nanga" href="#kamusi" aria-label="Kiungo cha kamusi">#</a></h3><p>Aina ya kamusi: mkusanyiko wa jozi za ufunguo na thamani, huandikwa kwa mabano ya msokoto <code>{ufunguo: thamani}</code>. Unapata thamani kwa kutaja ufunguo wake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="bei = {&quot;embe&quot;: 500, &quot;ndizi&quot;: 200}
+andika(bei[&quot;embe&quot;])
+bei[&quot;papai&quot;] = 1000
+andika(kamusi(a=1, b=2))">Jaribu</button><pre><code>bei = {<span class="r-s">"embe"</span>: <span class="r-n">500</span>, <span class="r-s">"ndizi"</span>: <span class="r-n">200</span>}
+<span class="r-b">andika</span>(bei[<span class="r-s">"embe"</span>])
+bei[<span class="r-s">"papai"</span>] = <span class="r-n">1000</span>
+<span class="r-b">andika</span>(<span class="r-b">kamusi</span>(a=<span class="r-n">1</span>, b=<span class="r-n">2</span>))</code></pre></div>
+</section>
+<section class="neno" id="kifungu"><h3><code>kifungu</code><a class="nanga" href="#kifungu" aria-label="Kiungo cha kifungu">#</a></h3><p>Aina ya kifungu: mkusanyiko wenye mpangilio usioweza kubadilishwa baada ya kuundwa, huandikwa kwa mabano ya kawaida <code>( )</code>. Hufaa kwa data isiyobadilika, kama viwianishi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="mahali = (6.8, 39.3)
+andika(mahali[0])
+andika(kifungu([1, 2, 3]))">Jaribu</button><pre><code>mahali = (<span class="r-n">6.8</span>, <span class="r-n">39.3</span>)
+<span class="r-b">andika</span>(mahali[<span class="r-n">0</span>])
+<span class="r-b">andika</span>(<span class="r-b">kifungu</span>([<span class="r-n">1</span>, <span class="r-n">2</span>, <span class="r-n">3</span>]))</code></pre></div>
+</section>
+<section class="neno" id="seti"><h3><code>seti</code><a class="nanga" href="#seti" aria-label="Kiungo cha seti">#</a></h3><p>Aina ya seti: mkusanyiko usio na mpangilio na usioruhusu kitu kujirudia. Hufaa kuondoa marudio na kuuliza haraka kama kitu kimo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="namba_zangu = seti([1, 2, 2, 3, 3, 3])
+andika(namba_zangu)
+andika(2 katika namba_zangu)">Jaribu</button><pre><code>namba_zangu = <span class="r-b">seti</span>([<span class="r-n">1</span>, <span class="r-n">2</span>, <span class="r-n">2</span>, <span class="r-n">3</span>, <span class="r-n">3</span>, <span class="r-n">3</span>])
+<span class="r-b">andika</span>(namba_zangu)
+<span class="r-b">andika</span>(<span class="r-n">2</span> <span class="r-k">katika</span> namba_zangu)</code></pre></div>
+</section>
+<section class="neno" id="seti_ganda"><h3><code>seti_ganda</code><a class="nanga" href="#seti_ganda" aria-label="Kiungo cha seti_ganda">#</a></h3><p>Seti isiyoweza kubadilishwa baada ya kuundwa. Kwa sababu hiyo inaweza kuwa ufunguo wa kamusi au kipengele cha seti nyingine.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="rangi = seti_ganda([&quot;nyekundu&quot;, &quot;kijani&quot;])
+andika(&quot;kijani&quot; katika rangi)">Jaribu</button><pre><code>rangi = <span class="r-b">seti_ganda</span>([<span class="r-s">"nyekundu"</span>, <span class="r-s">"kijani"</span>])
+<span class="r-b">andika</span>(<span class="r-s">"kijani"</span> <span class="r-k">katika</span> rangi)</code></pre></div>
+</section>
+<section class="neno" id="changamano"><h3><code>changamano</code><a class="nanga" href="#changamano" aria-label="Kiungo cha changamano">#</a></h3><p>Aina ya namba changamano: namba zenye sehemu halisi na sehemu dhahania. Hutumika katika hisabati ya juu na uhandisi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="z = changamano(3, 4)
+andika(z.sehemu_halisi, z.sehemu_dhahania)
+andika(thamani_kamili(z))">Jaribu</button><pre><code>z = <span class="r-b">changamano</span>(<span class="r-n">3</span>, <span class="r-n">4</span>)
+<span class="r-b">andika</span>(z.sehemu_halisi, z.sehemu_dhahania)
+<span class="r-b">andika</span>(<span class="r-b">thamani_kamili</span>(z))</code></pre></div>
+</section>
+<section class="neno" id="baiti"><h3><code>baiti</code><a class="nanga" href="#baiti" aria-label="Kiungo cha baiti">#</a></h3><p>Aina ya mfululizo wa baiti usiobadilika: data ghafi kama inavyohifadhiwa au kutumwa mtandaoni, si maandishi. Maandishi hugeuzwa kuwa baiti kwa njia ya <code>simba</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="data = &quot;Habari&quot;.simba()
+andika(data)
+andika(baiti([72, 105]))">Jaribu</button><pre><code>data = <span class="r-s">"Habari"</span>.<span class="r-w">simba</span>()
+<span class="r-b">andika</span>(data)
+<span class="r-b">andika</span>(<span class="r-b">baiti</span>([<span class="r-n">72</span>, <span class="r-n">105</span>]))</code></pre></div>
+</section>
+<section class="neno" id="safu_baiti"><h3><code>safu_baiti</code><a class="nanga" href="#safu_baiti" aria-label="Kiungo cha safu_baiti">#</a></h3><p>Kama <code>baiti</code>, lakini inaweza kubadilishwa baada ya kuundwa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="data = safu_baiti(b&quot;abc&quot;)
+data[0] = 65
+andika(data)">Jaribu</button><pre><code>data = <span class="r-b">safu_baiti</span>(<span class="r-s">b"abc"</span>)
+data[<span class="r-n">0</span>] = <span class="r-n">65</span>
+<span class="r-b">andika</span>(data)</code></pre></div>
+</section>
+<section class="neno" id="mwonekano_wa_kumbukumbu"><h3><code>mwonekano_wa_kumbukumbu</code><a class="nanga" href="#mwonekano_wa_kumbukumbu" aria-label="Kiungo cha mwonekano_wa_kumbukumbu">#</a></h3><p>Hukuruhusu kusoma na kubadilisha baiti za kitu kingine moja kwa moja bila kuzinakili. Ni kwa kazi za juu za data kubwa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="mwonekano = mwonekano_wa_kumbukumbu(b&quot;abc&quot;)
+andika(mwonekano[0])">Jaribu</button><pre><code>mwonekano = <span class="r-b">mwonekano_wa_kumbukumbu</span>(<span class="r-s">b"abc"</span>)
+<span class="r-b">andika</span>(mwonekano[<span class="r-n">0</span>])</code></pre></div>
+</section>
+<section class="neno" id="masafa"><h3><code>masafa</code><a class="nanga" href="#masafa" aria-label="Kiungo cha masafa">#</a></h3><p>Hutoa mfululizo wa namba kamili. <code>masafa(5)</code> ni 0 hadi 4. <code>masafa(2, 6)</code> ni 2 hadi 5. <code>masafa(0, 10, 2)</code> huruka kwa hatua ya 2. Namba ya mwisho haimo. Hutumika zaidi na <code>kwa</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="kwa i katika masafa(1, 4):
+    andika(i)
+andika(orodha(masafa(0, 10, 2)))">Jaribu</button><pre><code><span class="r-k">kwa</span> i <span class="r-k">katika</span> <span class="r-b">masafa</span>(<span class="r-n">1</span>, <span class="r-n">4</span>):
+    <span class="r-b">andika</span>(i)
+<span class="r-b">andika</span>(<span class="r-b">orodha</span>(<span class="r-b">masafa</span>(<span class="r-n">0</span>, <span class="r-n">10</span>, <span class="r-n">2</span>)))</code></pre></div>
+</section>
+<section class="neno" id="kipande"><h3><code>kipande</code><a class="nanga" href="#kipande" aria-label="Kiungo cha kipande">#</a></h3><p>Hueleza sehemu ya mfululizo: mwanzo, mwisho na hatua. Ni sawa na maandishi ya <code>[mwanzo:mwisho:hatua]</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="tatu_za_kwanza = kipande(0, 3)
+andika([10, 20, 30, 40, 50][tatu_za_kwanza])">Jaribu</button><pre><code>tatu_za_kwanza = <span class="r-b">kipande</span>(<span class="r-n">0</span>, <span class="r-n">3</span>)
+<span class="r-b">andika</span>([<span class="r-n">10</span>, <span class="r-n">20</span>, <span class="r-n">30</span>, <span class="r-n">40</span>, <span class="r-n">50</span>][tatu_za_kwanza])</code></pre></div>
+</section>
+<section class="neno" id="kitu"><h3><code>kitu</code><a class="nanga" href="#kitu" aria-label="Kiungo cha kitu">#</a></h3><p>Darasa la msingi kabisa ambalo madarasa yote hurithi kutoka kwake. <code>kitu()</code> huunda kitu kitupu kisicho na sifa, kinachofaa kama alama ya kipekee.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="alama = kitu()
+andika(ni_aina(alama, kitu))">Jaribu</button><pre><code>alama = <span class="r-b">kitu</span>()
+<span class="r-b">andika</span>(<span class="r-b">ni_aina</span>(alama, <span class="r-b">kitu</span>))</code></pre></div>
+</section>
+<section class="neno" id="aina"><h3><code>aina</code><a class="nanga" href="#aina" aria-label="Kiungo cha aina">#</a></h3><p>Hurudisha aina ya kitu: je, ni namba, maandishi, orodha, au darasa gani.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(aina(42))
+andika(aina(&quot;neno&quot;))
+andika(aina([1, 2]))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">aina</span>(<span class="r-n">42</span>))
+<span class="r-b">andika</span>(<span class="r-b">aina</span>(<span class="r-s">"neno"</span>))
+<span class="r-b">andika</span>(<span class="r-b">aina</span>([<span class="r-n">1</span>, <span class="r-n">2</span>]))</code></pre></div>
+</section>
+<h2>Hesabu</h2><p class="chipu"><a href="#jumla"><code>jumla</code></a><a href="#kubwa_zaidi"><code>kubwa_zaidi</code></a><a href="#ndogo_zaidi"><code>ndogo_zaidi</code></a><a href="#thamani_kamili"><code>thamani_kamili</code></a><a href="#kadiria"><code>kadiria</code></a><a href="#kipeo"><code>kipeo</code></a><a href="#gawa_baki"><code>gawa_baki</code></a><a href="#binari"><code>binari</code></a><a href="#okta"><code>okta</code></a><a href="#heksa"><code>heksa</code></a></p>
+<section class="neno" id="jumla"><h3><code>jumla</code><a class="nanga" href="#jumla" aria-label="Kiungo cha jumla">#</a></h3><p>Hujumlisha namba zote zilizomo kwenye mkusanyiko. <code>mwanzo=</code> ni namba ya kuanzia.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(jumla([10, 20, 30]))
+andika(jumla([1, 2], mwanzo=100))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">jumla</span>([<span class="r-n">10</span>, <span class="r-n">20</span>, <span class="r-n">30</span>]))
+<span class="r-b">andika</span>(<span class="r-b">jumla</span>([<span class="r-n">1</span>, <span class="r-n">2</span>], mwanzo=<span class="r-n">100</span>))</code></pre></div>
+</section>
+<section class="neno" id="kubwa_zaidi"><h3><code>kubwa_zaidi</code><a class="nanga" href="#kubwa_zaidi" aria-label="Kiungo cha kubwa_zaidi">#</a></h3><p>Hurudisha kitu kikubwa kuliko vyote kwenye mkusanyiko, au kati ya hoja ulizotoa. <code>ufunguo=</code> ni kazi ya kuamua kipimo cha ukubwa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(kubwa_zaidi([4, 9, 2]))
+andika(kubwa_zaidi(&quot;embe&quot;, &quot;papai&quot;, &quot;fenesi&quot;, ufunguo=urefu))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">kubwa_zaidi</span>([<span class="r-n">4</span>, <span class="r-n">9</span>, <span class="r-n">2</span>]))
+<span class="r-b">andika</span>(<span class="r-b">kubwa_zaidi</span>(<span class="r-s">"embe"</span>, <span class="r-s">"papai"</span>, <span class="r-s">"fenesi"</span>, ufunguo=<span class="r-b">urefu</span>))</code></pre></div>
+</section>
+<section class="neno" id="ndogo_zaidi"><h3><code>ndogo_zaidi</code><a class="nanga" href="#ndogo_zaidi" aria-label="Kiungo cha ndogo_zaidi">#</a></h3><p>Hurudisha kitu kidogo kuliko vyote kwenye mkusanyiko, au kati ya hoja ulizotoa. <code>ufunguo=</code> ni kazi ya kuamua kipimo cha udogo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(ndogo_zaidi([4, 9, 2]))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">ndogo_zaidi</span>([<span class="r-n">4</span>, <span class="r-n">9</span>, <span class="r-n">2</span>]))</code></pre></div>
+</section>
+<section class="neno" id="thamani_kamili"><h3><code>thamani_kamili</code><a class="nanga" href="#thamani_kamili" aria-label="Kiungo cha thamani_kamili">#</a></h3><p>Hurudisha ukubwa wa namba bila alama yake: namba hasi huwa chanya.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(thamani_kamili(-12))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">thamani_kamili</span>(-<span class="r-n">12</span>))</code></pre></div>
+</section>
+<section class="neno" id="kadiria"><h3><code>kadiria</code><a class="nanga" href="#kadiria" aria-label="Kiungo cha kadiria">#</a></h3><p>Hukadiria namba hadi namba kamili iliyo karibu, au hadi idadi ya tarakimu za desimali uliyotaja. Namba iliyo katikati kabisa (kama 2.5) huenda kwenye namba shufwa iliyo karibu.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(kadiria(3.7))
+andika(kadiria(3.14159, 2))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">kadiria</span>(<span class="r-n">3.7</span>))
+<span class="r-b">andika</span>(<span class="r-b">kadiria</span>(<span class="r-n">3.14159</span>, <span class="r-n">2</span>))</code></pre></div>
+</section>
+<section class="neno" id="kipeo"><h3><code>kipeo</code><a class="nanga" href="#kipeo" aria-label="Kiungo cha kipeo">#</a></h3><p>Hupandisha namba kwa kipeo: <code>kipeo(2, 3)</code> ni 2 mara 2 mara 2. Hoja ya tatu, ikitolewa, hutoa baki la jibu likigawanywa kwa namba hiyo. Ni sawa na alama <code>**</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(kipeo(2, 3))
+andika(kipeo(2, 10, 1000))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">kipeo</span>(<span class="r-n">2</span>, <span class="r-n">3</span>))
+<span class="r-b">andika</span>(<span class="r-b">kipeo</span>(<span class="r-n">2</span>, <span class="r-n">10</span>, <span class="r-n">1000</span>))</code></pre></div>
+</section>
+<section class="neno" id="gawa_baki"><h3><code>gawa_baki</code><a class="nanga" href="#gawa_baki" aria-label="Kiungo cha gawa_baki">#</a></h3><p>Hugawa namba mbili na kurudisha kifungu cha majibu mawili: mara ngapi inaingia, na baki.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(gawa_baki(17, 5))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">gawa_baki</span>(<span class="r-n">17</span>, <span class="r-n">5</span>))</code></pre></div>
+</section>
+<section class="neno" id="binari"><h3><code>binari</code><a class="nanga" href="#binari" aria-label="Kiungo cha binari">#</a></h3><p>Hurudisha maandishi ya namba kamili katika msingi wa 2 (sifuri na moja), yakianza na 0b.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(binari(10))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">binari</span>(<span class="r-n">10</span>))</code></pre></div>
+</section>
+<section class="neno" id="okta"><h3><code>okta</code><a class="nanga" href="#okta" aria-label="Kiungo cha okta">#</a></h3><p>Hurudisha maandishi ya namba kamili katika msingi wa 8, yakianza na 0o.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(okta(64))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">okta</span>(<span class="r-n">64</span>))</code></pre></div>
+</section>
+<section class="neno" id="heksa"><h3><code>heksa</code><a class="nanga" href="#heksa" aria-label="Kiungo cha heksa">#</a></h3><p>Hurudisha maandishi ya namba kamili katika msingi wa 16, yakianza na 0x.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(heksa(255))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">heksa</span>(<span class="r-n">255</span>))</code></pre></div>
+</section>
+<h2>Mikusanyiko</h2><p class="chipu"><a href="#urefu"><code>urefu</code></a><a href="#panga"><code>panga</code></a><a href="#geuza"><code>geuza</code></a><a href="#tia_namba"><code>tia_namba</code></a><a href="#unganisha"><code>unganisha</code></a><a href="#ramani"><code>ramani</code></a><a href="#chuja"><code>chuja</code></a><a href="#vyote"><code>vyote</code></a><a href="#chochote"><code>chochote</code></a><a href="#rudia"><code>rudia</code></a><a href="#kifuatacho"><code>kifuatacho</code></a></p>
+<section class="neno" id="urefu"><h3><code>urefu</code><a class="nanga" href="#urefu" aria-label="Kiungo cha urefu">#</a></h3><p>Hurudisha idadi ya vitu vilivyomo: herufi za maandishi, vipengele vya orodha, funguo za kamusi, na kadhalika.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(urefu(&quot;Tanzania&quot;))
+andika(urefu([10, 20, 30]))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">urefu</span>(<span class="r-s">"Tanzania"</span>))
+<span class="r-b">andika</span>(<span class="r-b">urefu</span>([<span class="r-n">10</span>, <span class="r-n">20</span>, <span class="r-n">30</span>]))</code></pre></div>
+</section>
+<section class="neno" id="panga"><h3><code>panga</code><a class="nanga" href="#panga" aria-label="Kiungo cha panga">#</a></h3><p>Hurudisha orodha mpya iliyopangwa kutoka ndogo hadi kubwa (au kialfabeti), bila kubadilisha mkusanyiko wa awali. <code>kinyume=Kweli</code> hupanga kutoka kubwa hadi ndogo; <code>ufunguo=</code> ni kazi ya kuamua kigezo cha kupanga.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(panga([3, 1, 2]))
+andika(panga([&quot;Zawadi&quot;, &quot;Ali&quot;], kinyume=Kweli))
+andika(panga([&quot;papai&quot;, &quot;embe&quot;], ufunguo=urefu))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">panga</span>([<span class="r-n">3</span>, <span class="r-n">1</span>, <span class="r-n">2</span>]))
+<span class="r-b">andika</span>(<span class="r-b">panga</span>([<span class="r-s">"Zawadi"</span>, <span class="r-s">"Ali"</span>], kinyume=<span class="r-t">Kweli</span>))
+<span class="r-b">andika</span>(<span class="r-b">panga</span>([<span class="r-s">"papai"</span>, <span class="r-s">"embe"</span>], ufunguo=<span class="r-b">urefu</span>))</code></pre></div>
+</section>
+<section class="neno" id="geuza"><h3><code>geuza</code><a class="nanga" href="#geuza" aria-label="Kiungo cha geuza">#</a></h3><p>Hutoa vitu vya mkusanyiko kuanzia cha mwisho hadi cha kwanza. Tumia <code>orodha()</code> kuviona vyote.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(orodha(geuza([1, 2, 3])))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">orodha</span>(<span class="r-b">geuza</span>([<span class="r-n">1</span>, <span class="r-n">2</span>, <span class="r-n">3</span>])))</code></pre></div>
+</section>
+<section class="neno" id="tia_namba"><h3><code>tia_namba</code><a class="nanga" href="#tia_namba" aria-label="Kiungo cha tia_namba">#</a></h3><p>Hupitia mkusanyiko huku ikikipa kila kitu namba yake ya nafasi. Hutoa jozi za (namba, kitu). <code>mwanzo=</code> huchagua namba ya kwanza (kawaida ni 0).</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="kwa nafasi, tunda katika tia_namba([&quot;embe&quot;, &quot;ndizi&quot;], mwanzo=1):
+    andika(nafasi, tunda)">Jaribu</button><pre><code><span class="r-k">kwa</span> nafasi, tunda <span class="r-k">katika</span> <span class="r-b">tia_namba</span>([<span class="r-s">"embe"</span>, <span class="r-s">"ndizi"</span>], mwanzo=<span class="r-n">1</span>):
+    <span class="r-b">andika</span>(nafasi, tunda)</code></pre></div>
+</section>
+<section class="neno" id="unganisha"><h3><code>unganisha</code><a class="nanga" href="#unganisha" aria-label="Kiungo cha unganisha">#</a></h3><p>Huunganisha mikusanyiko miwili au zaidi kipengele kwa kipengele: cha kwanza na cha kwanza, cha pili na cha pili. Husimama mkusanyiko mfupi zaidi unapoisha.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="majina = [&quot;Asha&quot;, &quot;Juma&quot;]
+umri = [25, 31]
+kwa jina, miaka katika unganisha(majina, umri):
+    andika(jina, miaka)">Jaribu</button><pre><code>majina = [<span class="r-s">"Asha"</span>, <span class="r-s">"Juma"</span>]
+umri = [<span class="r-n">25</span>, <span class="r-n">31</span>]
+<span class="r-k">kwa</span> jina, miaka <span class="r-k">katika</span> <span class="r-b">unganisha</span>(majina, umri):
+    <span class="r-b">andika</span>(jina, miaka)</code></pre></div>
+</section>
+<section class="neno" id="ramani"><h3><code>ramani</code><a class="nanga" href="#ramani" aria-label="Kiungo cha ramani">#</a></h3><p>Hutumia kazi moja kwa kila kitu cha mkusanyiko na kutoa majibu yake moja moja.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(orodha(ramani(maandishi, [1, 2, 3])))
+andika(orodha(ramani(lamda x: x * x, [1, 2, 3])))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">orodha</span>(<span class="r-b">ramani</span>(<span class="r-b">maandishi</span>, [<span class="r-n">1</span>, <span class="r-n">2</span>, <span class="r-n">3</span>])))
+<span class="r-b">andika</span>(<span class="r-b">orodha</span>(<span class="r-b">ramani</span>(<span class="r-k">lamda</span> x: x * x, [<span class="r-n">1</span>, <span class="r-n">2</span>, <span class="r-n">3</span>])))</code></pre></div>
+</section>
+<section class="neno" id="chuja"><h3><code>chuja</code><a class="nanga" href="#chuja" aria-label="Kiungo cha chuja">#</a></h3><p>Hubakiza vitu vile tu ambavyo kazi uliyotoa inavirudishia Kweli.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(orodha(chuja(lamda x: x &gt; 10, [4, 15, 8, 22])))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">orodha</span>(<span class="r-b">chuja</span>(<span class="r-k">lamda</span> x: x &gt; <span class="r-n">10</span>, [<span class="r-n">4</span>, <span class="r-n">15</span>, <span class="r-n">8</span>, <span class="r-n">22</span>])))</code></pre></div>
+</section>
+<section class="neno" id="vyote"><h3><code>vyote</code><a class="nanga" href="#vyote" aria-label="Kiungo cha vyote">#</a></h3><p>Hurudisha Kweli iwapo kila kitu kwenye mkusanyiko ni kweli (au mkusanyiko ni mtupu).</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="alama = [70, 85, 90]
+andika(vyote(a &gt;= 50 kwa a katika alama))">Jaribu</button><pre><code>alama = [<span class="r-n">70</span>, <span class="r-n">85</span>, <span class="r-n">90</span>]
+<span class="r-b">andika</span>(<span class="r-b">vyote</span>(a &gt;= <span class="r-n">50</span> <span class="r-k">kwa</span> a <span class="r-k">katika</span> alama))</code></pre></div>
+</section>
+<section class="neno" id="chochote"><h3><code>chochote</code><a class="nanga" href="#chochote" aria-label="Kiungo cha chochote">#</a></h3><p>Hurudisha Kweli iwapo angalau kitu kimoja kwenye mkusanyiko ni kweli.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="alama = [30, 45, 90]
+andika(chochote(a &gt;= 80 kwa a katika alama))">Jaribu</button><pre><code>alama = [<span class="r-n">30</span>, <span class="r-n">45</span>, <span class="r-n">90</span>]
+<span class="r-b">andika</span>(<span class="r-b">chochote</span>(a &gt;= <span class="r-n">80</span> <span class="r-k">kwa</span> a <span class="r-k">katika</span> alama))</code></pre></div>
+</section>
+<section class="neno" id="rudia"><h3><code>rudia</code><a class="nanga" href="#rudia" aria-label="Kiungo cha rudia">#</a></h3><p>Hurudisha kirudio cha mkusanyiko: kitu kinachotoa vipengele kimoja kimoja kila unapokiomba kwa <code>kifuatacho</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="kirudio = rudia([&quot;a&quot;, &quot;b&quot;])
+andika(kifuatacho(kirudio))
+andika(kifuatacho(kirudio))">Jaribu</button><pre><code>kirudio = <span class="r-b">rudia</span>([<span class="r-s">"a"</span>, <span class="r-s">"b"</span>])
+<span class="r-b">andika</span>(<span class="r-b">kifuatacho</span>(kirudio))
+<span class="r-b">andika</span>(<span class="r-b">kifuatacho</span>(kirudio))</code></pre></div>
+</section>
+<section class="neno" id="kifuatacho"><h3><code>kifuatacho</code><a class="nanga" href="#kifuatacho" aria-label="Kiungo cha kifuatacho">#</a></h3><p>Hurudisha kitu kinachofuata kutoka kwenye kirudio. Vitu vikiisha, hutoa thamani ya pili uliyotoa, au huleta kosa la MwishoWaRudio.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="kirudio = rudia([1])
+andika(kifuatacho(kirudio))
+andika(kifuatacho(kirudio, &quot;vimeisha&quot;))">Jaribu</button><pre><code>kirudio = <span class="r-b">rudia</span>([<span class="r-n">1</span>])
+<span class="r-b">andika</span>(<span class="r-b">kifuatacho</span>(kirudio))
+<span class="r-b">andika</span>(<span class="r-b">kifuatacho</span>(kirudio, <span class="r-s">"vimeisha"</span>))</code></pre></div>
+</section>
+<h2>Maandishi na herufi</h2><p class="chipu"><a href="#umbiza"><code>umbiza</code></a><a href="#wakilisha"><code>wakilisha</code></a><a href="#kwa_ascii"><code>kwa_ascii</code></a><a href="#herufi"><code>herufi</code></a><a href="#namba_ya_herufi"><code>namba_ya_herufi</code></a></p>
+<section class="neno" id="umbiza"><h3><code>umbiza</code><a class="nanga" href="#umbiza" aria-label="Kiungo cha umbiza">#</a></h3><p>Hugeuza thamani kuwa maandishi kwa umbo ulilotaja, kama idadi ya desimali au mikato ya maelfu.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(umbiza(3.14159, &quot;.2f&quot;))
+andika(umbiza(1500000, &quot;,&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">umbiza</span>(<span class="r-n">3.14159</span>, <span class="r-s">".2f"</span>))
+<span class="r-b">andika</span>(<span class="r-b">umbiza</span>(<span class="r-n">1500000</span>, <span class="r-s">","</span>))</code></pre></div>
+</section>
+<section class="neno" id="wakilisha"><h3><code>wakilisha</code><a class="nanga" href="#wakilisha" aria-label="Kiungo cha wakilisha">#</a></h3><p>Hurudisha maandishi yanayoonyesha kitu jinsi kinavyoandikwa kwenye msimbo; kwa mfano maandishi huonekana pamoja na alama zake za nukuu. Hufaa wakati wa kutafuta makosa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(wakilisha(&quot;neno&quot;))
+andika(wakilisha([1, &quot;a&quot;]))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">wakilisha</span>(<span class="r-s">"neno"</span>))
+<span class="r-b">andika</span>(<span class="r-b">wakilisha</span>([<span class="r-n">1</span>, <span class="r-s">"a"</span>]))</code></pre></div>
+</section>
+<section class="neno" id="kwa_ascii"><h3><code>kwa_ascii</code><a class="nanga" href="#kwa_ascii" aria-label="Kiungo cha kwa_ascii">#</a></h3><p>Kama <code>wakilisha</code>, lakini herufi zisizo za ASCII (kama zenye lafudhi) huandikwa kwa misimbo yake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(kwa_ascii(&quot;café&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">kwa_ascii</span>(<span class="r-s">"café"</span>))</code></pre></div>
+</section>
+<section class="neno" id="herufi"><h3><code>herufi</code><a class="nanga" href="#herufi" aria-label="Kiungo cha herufi">#</a></h3><p>Hurudisha herufi yenye namba fulani ya Unicode. Kinyume chake ni <code>namba_ya_herufi</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(herufi(65))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">herufi</span>(<span class="r-n">65</span>))</code></pre></div>
+</section>
+<section class="neno" id="namba_ya_herufi"><h3><code>namba_ya_herufi</code><a class="nanga" href="#namba_ya_herufi" aria-label="Kiungo cha namba_ya_herufi">#</a></h3><p>Hurudisha namba ya Unicode ya herufi moja. Kinyume chake ni <code>herufi</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(namba_ya_herufi(&quot;A&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">namba_ya_herufi</span>(<span class="r-s">"A"</span>))</code></pre></div>
+</section>
+<h2>Vitu, sifa na madarasa</h2><p class="chipu"><a href="#ni_aina"><code>ni_aina</code></a><a href="#ni_darasa_dogo"><code>ni_darasa_dogo</code></a><a href="#inaitika"><code>inaitika</code></a><a href="#pata_sifa"><code>pata_sifa</code></a><a href="#weka_sifa"><code>weka_sifa</code></a><a href="#ina_sifa"><code>ina_sifa</code></a><a href="#futa_sifa"><code>futa_sifa</code></a><a href="#orodhesha"><code>orodhesha</code></a><a href="#vigeu"><code>vigeu</code></a><a href="#kitambulisho"><code>kitambulisho</code></a><a href="#heshi"><code>heshi</code></a><a href="#mzazi"><code>mzazi</code></a><a href="#sifa"><code>sifa</code></a><a href="#njia_tuli"><code>njia_tuli</code></a><a href="#njia_ya_darasa"><code>njia_ya_darasa</code></a></p>
+<section class="neno" id="ni_aina"><h3><code>ni_aina</code><a class="nanga" href="#ni_aina" aria-label="Kiungo cha ni_aina">#</a></h3><p>Huuliza kama kitu ni cha aina fulani (au cha mojawapo ya aina kadhaa). Hurudisha Kweli au Uongo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(ni_aina(5, namba))
+andika(ni_aina(&quot;tano&quot;, (namba, desimali)))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">ni_aina</span>(<span class="r-n">5</span>, <span class="r-b">namba</span>))
+<span class="r-b">andika</span>(<span class="r-b">ni_aina</span>(<span class="r-s">"tano"</span>, (<span class="r-b">namba</span>, <span class="r-b">desimali</span>)))</code></pre></div>
+</section>
+<section class="neno" id="ni_darasa_dogo"><h3><code>ni_darasa_dogo</code><a class="nanga" href="#ni_darasa_dogo" aria-label="Kiungo cha ni_darasa_dogo">#</a></h3><p>Huuliza kama darasa moja linarithi kutoka darasa jingine. Hurudisha Kweli au Uongo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(ni_darasa_dogo(KosaLaThamani, Kosa))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">ni_darasa_dogo</span>(<span class="r-e">KosaLaThamani</span>, <span class="r-e">Kosa</span>))</code></pre></div>
+</section>
+<section class="neno" id="inaitika"><h3><code>inaitika</code><a class="nanga" href="#inaitika" aria-label="Kiungo cha inaitika">#</a></h3><p>Huuliza kama kitu kinaweza kuitwa kwa mabano, kama kazi au darasa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(inaitika(urefu), inaitika(5))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">inaitika</span>(<span class="r-b">urefu</span>), <span class="r-b">inaitika</span>(<span class="r-n">5</span>))</code></pre></div>
+</section>
+<section class="neno" id="pata_sifa"><h3><code>pata_sifa</code><a class="nanga" href="#pata_sifa" aria-label="Kiungo cha pata_sifa">#</a></h3><p>Hurudisha sifa ya kitu kwa kutaja jina lake kama maandishi. Hoja ya tatu ni thamani ya kurudisha sifa isipokuwepo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(pata_sifa(&quot;neno&quot;, &quot;herufi_kubwa&quot;)())
+andika(pata_sifa(5, &quot;haipo&quot;, &quot;sina&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">pata_sifa</span>(<span class="r-s">"neno"</span>, <span class="r-s">"herufi_kubwa"</span>)())
+<span class="r-b">andika</span>(<span class="r-b">pata_sifa</span>(<span class="r-n">5</span>, <span class="r-s">"haipo"</span>, <span class="r-s">"sina"</span>))</code></pre></div>
+</section>
+<section class="neno" id="weka_sifa"><h3><code>weka_sifa</code><a class="nanga" href="#weka_sifa" aria-label="Kiungo cha weka_sifa">#</a></h3><p>Huweka sifa ya kitu kwa kutaja jina lake kama maandishi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Gari:
+    pita
+
+gari = Gari()
+weka_sifa(gari, &quot;rangi&quot;, &quot;nyekundu&quot;)
+andika(gari.rangi)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Gari</span>:
+    <span class="r-k">pita</span>
+
+gari = <span class="r-w">Gari</span>()
+<span class="r-b">weka_sifa</span>(gari, <span class="r-s">"rangi"</span>, <span class="r-s">"nyekundu"</span>)
+<span class="r-b">andika</span>(gari.rangi)</code></pre></div>
+</section>
+<section class="neno" id="ina_sifa"><h3><code>ina_sifa</code><a class="nanga" href="#ina_sifa" aria-label="Kiungo cha ina_sifa">#</a></h3><p>Huuliza kama kitu kina sifa yenye jina fulani. Hurudisha Kweli au Uongo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(ina_sifa([], &quot;ongeza&quot;))
+andika(ina_sifa([], &quot;ruka&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">ina_sifa</span>([], <span class="r-s">"ongeza"</span>))
+<span class="r-b">andika</span>(<span class="r-b">ina_sifa</span>([], <span class="r-s">"ruka"</span>))</code></pre></div>
+</section>
+<section class="neno" id="futa_sifa"><h3><code>futa_sifa</code><a class="nanga" href="#futa_sifa" aria-label="Kiungo cha futa_sifa">#</a></h3><p>Hufuta sifa ya kitu kwa kutaja jina lake kama maandishi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Gari:
+    pita
+
+gari = Gari()
+gari.rangi = &quot;bluu&quot;
+futa_sifa(gari, &quot;rangi&quot;)
+andika(ina_sifa(gari, &quot;rangi&quot;))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Gari</span>:
+    <span class="r-k">pita</span>
+
+gari = <span class="r-w">Gari</span>()
+gari.rangi = <span class="r-s">"bluu"</span>
+<span class="r-b">futa_sifa</span>(gari, <span class="r-s">"rangi"</span>)
+<span class="r-b">andika</span>(<span class="r-b">ina_sifa</span>(gari, <span class="r-s">"rangi"</span>))</code></pre></div>
+</section>
+<section class="neno" id="orodhesha"><h3><code>orodhesha</code><a class="nanga" href="#orodhesha" aria-label="Kiungo cha orodhesha">#</a></h3><p>Hurudisha orodha ya majina ya sifa na njia za kitu. Bila hoja, hurudisha majina yaliyopo kwenye programu yako kwa sasa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(orodhesha([])[:3])">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">orodhesha</span>([])[:<span class="r-n">3</span>])</code></pre></div>
+</section>
+<section class="neno" id="vigeu"><h3><code>vigeu</code><a class="nanga" href="#vigeu" aria-label="Kiungo cha vigeu">#</a></h3><p>Hurudisha kamusi ya sifa za kitu na thamani zake. Bila hoja, ni sawa na <code>za_ndani()</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mtu:
+    fafanua __anzisha__(binafsi):
+        binafsi.jina = &quot;Asha&quot;
+
+andika(vigeu(Mtu()))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mtu</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>):
+        <span class="r-v">binafsi</span>.jina = <span class="r-s">"Asha"</span>
+
+<span class="r-b">andika</span>(<span class="r-b">vigeu</span>(<span class="r-w">Mtu</span>()))</code></pre></div>
+</section>
+<section class="neno" id="kitambulisho"><h3><code>kitambulisho</code><a class="nanga" href="#kitambulisho" aria-label="Kiungo cha kitambulisho">#</a></h3><p>Hurudisha namba ya kipekee ya kitu kwa muda wote kinapoishi kwenye kumbukumbu. Vitu viwili tofauti vilivyo hai havina namba moja.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="a = [1]
+b = a
+andika(kitambulisho(a) == kitambulisho(b))">Jaribu</button><pre><code>a = [<span class="r-n">1</span>]
+b = a
+<span class="r-b">andika</span>(<span class="r-b">kitambulisho</span>(a) == <span class="r-b">kitambulisho</span>(b))</code></pre></div>
+</section>
+<section class="neno" id="heshi"><h3><code>heshi</code><a class="nanga" href="#heshi" aria-label="Kiungo cha heshi">#</a></h3><p>Hurudisha namba inayowakilisha thamani ya kitu, inayotumiwa na kamusi na seti kukipata haraka. Vitu vinavyobadilika, kama orodha, havina heshi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(heshi(&quot;neno&quot;) == heshi(&quot;neno&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">heshi</span>(<span class="r-s">"neno"</span>) == <span class="r-b">heshi</span>(<span class="r-s">"neno"</span>))</code></pre></div>
+</section>
+<section class="neno" id="mzazi"><h3><code>mzazi</code><a class="nanga" href="#mzazi" aria-label="Kiungo cha mzazi">#</a></h3><p>Ndani ya njia ya darasa, hukupa darasa mzazi ili uite njia yake. Hutumika zaidi kuita <code>__anzisha__</code> ya mzazi kabla ya kuongeza mambo ya darasa lako.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mtu:
+    fafanua __anzisha__(binafsi, jina):
+        binafsi.jina = jina
+
+darasa Mwanafunzi(Mtu):
+    fafanua __anzisha__(binafsi, jina, shule):
+        mzazi().__anzisha__(jina)
+        binafsi.shule = shule
+
+m = Mwanafunzi(&quot;Neema&quot;, &quot;Azania&quot;)
+andika(m.jina, m.shule)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mtu</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
+        <span class="r-v">binafsi</span>.jina = jina
+
+<span class="r-k">darasa</span> <span class="r-f">Mwanafunzi</span>(Mtu):
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina, shule):
+        <span class="r-b">mzazi</span>().<span class="r-w">__anzisha__</span>(jina)
+        <span class="r-v">binafsi</span>.shule = shule
+
+m = <span class="r-w">Mwanafunzi</span>(<span class="r-s">"Neema"</span>, <span class="r-s">"Azania"</span>)
+<span class="r-b">andika</span>(m.jina, m.shule)</code></pre></div>
+</section>
+<section class="neno" id="sifa"><h3><code>sifa</code><a class="nanga" href="#sifa" aria-label="Kiungo cha sifa">#</a></h3><p>Kipambo kinachogeuza njia ya darasa kuwa sifa: unaisoma bila mabano, lakini thamani yake hukokotolewa kila unapoisoma.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mstatili:
+    fafanua __anzisha__(binafsi, urefu_wake, upana):
+        binafsi.urefu_wake = urefu_wake
+        binafsi.upana = upana
+
+    @sifa
+    fafanua eneo(binafsi):
+        rudisha binafsi.urefu_wake * binafsi.upana
+
+andika(Mstatili(4, 5).eneo)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mstatili</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, urefu_wake, upana):
+        <span class="r-v">binafsi</span>.urefu_wake = urefu_wake
+        <span class="r-v">binafsi</span>.upana = upana
+
+    @<span class="r-b">sifa</span>
+    <span class="r-k">fafanua</span> <span class="r-f">eneo</span>(<span class="r-v">binafsi</span>):
+        <span class="r-k">rudisha</span> <span class="r-v">binafsi</span>.urefu_wake * <span class="r-v">binafsi</span>.upana
+
+<span class="r-b">andika</span>(<span class="r-w">Mstatili</span>(<span class="r-n">4</span>, <span class="r-n">5</span>).eneo)</code></pre></div>
+</section>
+<section class="neno" id="njia_tuli"><h3><code>njia_tuli</code><a class="nanga" href="#njia_tuli" aria-label="Kiungo cha njia_tuli">#</a></h3><p>Kipambo kinachofanya njia ya darasa isipokee <code>binafsi</code>: ni kazi ya kawaida iliyowekwa ndani ya darasa kwa mpangilio tu.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Hesabu:
+    @njia_tuli
+    fafanua mara_mbili(x):
+        rudisha x * 2
+
+andika(Hesabu.mara_mbili(8))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Hesabu</span>:
+    @<span class="r-b">njia_tuli</span>
+    <span class="r-k">fafanua</span> <span class="r-f">mara_mbili</span>(x):
+        <span class="r-k">rudisha</span> x * <span class="r-n">2</span>
+
+<span class="r-b">andika</span>(Hesabu.<span class="r-w">mara_mbili</span>(<span class="r-n">8</span>))</code></pre></div>
+</section>
+<section class="neno" id="njia_ya_darasa"><h3><code>njia_ya_darasa</code><a class="nanga" href="#njia_ya_darasa" aria-label="Kiungo cha njia_ya_darasa">#</a></h3><p>Kipambo kinachofanya njia ipokee darasa lenyewe (si kitu kimoja) kama hoja ya kwanza. Hutumika zaidi kutengeneza njia mbadala za kuunda vitu.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mtu:
+    fafanua __anzisha__(binafsi, jina):
+        binafsi.jina = jina
+
+    @njia_ya_darasa
+    fafanua mgeni(darasa_lenyewe):
+        rudisha darasa_lenyewe(&quot;Mgeni&quot;)
+
+andika(Mtu.mgeni().jina)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mtu</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
+        <span class="r-v">binafsi</span>.jina = jina
+
+    @<span class="r-b">njia_ya_darasa</span>
+    <span class="r-k">fafanua</span> <span class="r-f">mgeni</span>(darasa_lenyewe):
+        <span class="r-k">rudisha</span> <span class="r-w">darasa_lenyewe</span>(<span class="r-s">"Mgeni"</span>)
+
+<span class="r-b">andika</span>(Mtu.<span class="r-w">mgeni</span>().jina)</code></pre></div>
+</section>
+<h2>Msimbo na mazingira</h2><p class="chipu"><a href="#tathmini"><code>tathmini</code></a><a href="#tekeleza"><code>tekeleza</code></a><a href="#andaa"><code>andaa</code></a><a href="#za_kiulimwengu"><code>za_kiulimwengu</code></a><a href="#za_ndani"><code>za_ndani</code></a><a href="#kituo"><code>kituo</code></a><a href="#toka"><code>toka</code></a><a href="#ondoka"><code>ondoka</code></a></p>
+<section class="neno" id="tathmini"><h3><code>tathmini</code><a class="nanga" href="#tathmini" aria-label="Kiungo cha tathmini">#</a></h3><p>Hukokotoa usemi wa Chatu ulioandikwa kama maandishi na kurudisha jibu lake. Usiutumie kwa maandishi kutoka kwa watu usiowaamini.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="andika(tathmini(&quot;2 + 3 * 4&quot;))">Jaribu</button><pre><code><span class="r-b">andika</span>(<span class="r-b">tathmini</span>(<span class="r-s">"2 + 3 * 4"</span>))</code></pre></div>
+</section>
+<section class="neno" id="tekeleza"><h3><code>tekeleza</code><a class="nanga" href="#tekeleza" aria-label="Kiungo cha tekeleza">#</a></h3><p>Huendesha msimbo wa Chatu ulioandikwa kama maandishi. Usiutumie kwa maandishi kutoka kwa watu usiowaamini.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="tekeleza(&#x27;andika(&quot;Naendeshwa kutoka kwenye maandishi&quot;)&#x27;)">Jaribu</button><pre><code><span class="r-b">tekeleza</span>(<span class="r-s">'andika("Naendeshwa kutoka kwenye maandishi")'</span>)</code></pre></div>
+</section>
+<section class="neno" id="andaa"><h3><code>andaa</code><a class="nanga" href="#andaa" aria-label="Kiungo cha andaa">#</a></h3><p>Hutayarisha msimbo wa Chatu ulio kama maandishi ili uendeshwe baadaye kwa <code>tekeleza</code> au <code>tathmini</code>. Hufaa msimbo uleule unapoendeshwa mara nyingi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="msimbo = andaa(&quot;3 * 7&quot;, &quot;&lt;mfano&gt;&quot;, &quot;eval&quot;)
+andika(tathmini(msimbo))">Jaribu</button><pre><code>msimbo = <span class="r-b">andaa</span>(<span class="r-s">"3 * 7"</span>, <span class="r-s">"&lt;mfano&gt;"</span>, <span class="r-s">"eval"</span>)
+<span class="r-b">andika</span>(<span class="r-b">tathmini</span>(msimbo))</code></pre></div>
+</section>
+<section class="neno" id="za_kiulimwengu"><h3><code>za_kiulimwengu</code><a class="nanga" href="#za_kiulimwengu" aria-label="Kiungo cha za_kiulimwengu">#</a></h3><p>Hurudisha kamusi ya majina yote ya programu nzima (yaliyo nje ya kazi) na thamani zake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="bei = 500
+andika(za_kiulimwengu()[&quot;bei&quot;])">Jaribu</button><pre><code>bei = <span class="r-n">500</span>
+<span class="r-b">andika</span>(<span class="r-b">za_kiulimwengu</span>()[<span class="r-s">"bei"</span>])</code></pre></div>
+</section>
+<section class="neno" id="za_ndani"><h3><code>za_ndani</code><a class="nanga" href="#za_ndani" aria-label="Kiungo cha za_ndani">#</a></h3><p>Hurudisha kamusi ya majina yaliyopo mahali ulipo sasa (kwa mfano ndani ya kazi) na thamani zake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua onyesha_vigeu():
+    a = 1
+    rudisha za_ndani()
+
+andika(onyesha_vigeu())">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">onyesha_vigeu</span>():
+    a = <span class="r-n">1</span>
+    <span class="r-k">rudisha</span> <span class="r-b">za_ndani</span>()
+
+<span class="r-b">andika</span>(<span class="r-w">onyesha_vigeu</span>())</code></pre></div>
+</section>
+<section class="neno" id="kituo"><h3><code>kituo</code><a class="nanga" href="#kituo" aria-label="Kiungo cha kituo">#</a></h3><p>Husimamisha programu mahali hapo na kufungua kitafuta-makosa, ili uchunguze thamani za vigeu hatua kwa hatua.</p>
+<div class="msimbo"><pre><code><span class="r-c"># haiendeshwi</span>
+<span class="r-b">kituo</span>()</code></pre></div>
+</section>
+<section class="neno" id="toka"><h3><code>toka</code><a class="nanga" href="#toka" aria-label="Kiungo cha toka">#</a></h3><p>Humaliza programu papo hapo. Kwenye dirisha la maingiliano, hulifunga.</p>
+<div class="msimbo"><pre><code><span class="r-c"># haiendeshwi</span>
+<span class="r-b">toka</span>()</code></pre></div>
+</section>
+<section class="neno" id="ondoka"><h3><code>ondoka</code><a class="nanga" href="#ondoka" aria-label="Kiungo cha ondoka">#</a></h3><p>Sawa na <code>toka</code>: humaliza programu au kufunga dirisha la maingiliano.</p>
+<div class="msimbo"><pre><code><span class="r-c"># haiendeshwi</span>
+<span class="r-b">ondoka</span>()</code></pre></div>
+</section>
+<h2>Thamani maalum</h2><p class="chipu"><a href="#Kadhalika"><code>Kadhalika</code></a><a href="#Haijatekelezwa"><code>Haijatekelezwa</code></a></p>
+<section class="neno" id="Kadhalika"><h3><code>Kadhalika</code><a class="nanga" href="#Kadhalika" aria-label="Kiungo cha Kadhalika">#</a></h3><p>Thamani maalum inayoandikwa pia kama <code>...</code>. Humaanisha "na kadhalika" au "sehemu hii itajazwa baadaye". Baadhi ya maktaba za data huitumia kuchagua vipimo vyote.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua nitaijaza_baadaye():
+    ...
+
+andika(Kadhalika)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">nitaijaza_baadaye</span>():
+    ...
+
+<span class="r-b">andika</span>(<span class="r-t">Kadhalika</span>)</code></pre></div>
+</section>
+<section class="neno" id="Haijatekelezwa"><h3><code>Haijatekelezwa</code><a class="nanga" href="#Haijatekelezwa" aria-label="Kiungo cha Haijatekelezwa">#</a></h3><p>Thamani maalum ambayo njia za ulinganisho na hesabu za darasa hurudisha kusema "sijui kufanya hivi na aina hii", ili lugha ijaribu njia nyingine.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Fedha:
+    fafanua __anzisha__(binafsi, kiasi):
+        binafsi.kiasi = kiasi
+
+    fafanua __sawa__(binafsi, nyingine):
+        kama si ni_aina(nyingine, Fedha):
+            rudisha Haijatekelezwa
+        rudisha binafsi.kiasi == nyingine.kiasi
+
+andika(Fedha(5) == Fedha(5))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Fedha</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, kiasi):
+        <span class="r-v">binafsi</span>.kiasi = kiasi
+
+    <span class="r-k">fafanua</span> <span class="r-f">__sawa__</span>(<span class="r-v">binafsi</span>, nyingine):
+        <span class="r-k">kama</span> <span class="r-k">si</span> <span class="r-b">ni_aina</span>(nyingine, Fedha):
+            <span class="r-k">rudisha</span> <span class="r-t">Haijatekelezwa</span>
+        <span class="r-k">rudisha</span> <span class="r-v">binafsi</span>.kiasi == nyingine.kiasi
+
+<span class="r-b">andika</span>(<span class="r-w">Fedha</span>(<span class="r-n">5</span>) == <span class="r-w">Fedha</span>(<span class="r-n">5</span>))</code></pre></div>
+</section>
+<h2>Sambamba</h2><p class="chipu"><a href="#rudia_sambamba"><code>rudia_sambamba</code></a><a href="#kifuatacho_sambamba"><code>kifuatacho_sambamba</code></a></p>
+<section class="neno" id="rudia_sambamba"><h3><code>rudia_sambamba</code><a class="nanga" href="#rudia_sambamba" aria-label="Kiungo cha rudia_sambamba">#</a></h3><p>Kama <code>rudia</code>, lakini kwa mikusanyiko ya sambamba: hurudisha kirudio cha sambamba.</p>
+</section>
+<section class="neno" id="kifuatacho_sambamba"><h3><code>kifuatacho_sambamba</code><a class="nanga" href="#kifuatacho_sambamba" aria-label="Kiungo cha kifuatacho_sambamba">#</a></h3><p>Kama <code>kifuatacho</code>, lakini kwa kirudio cha sambamba; hutumika pamoja na <code>subiri</code>.</p>
+</section>
+<h2>Taarifa za lugha</h2><p class="chipu"><a href="#hakimiliki"><code>hakimiliki</code></a><a href="#shukrani"><code>shukrani</code></a><a href="#leseni"><code>leseni</code></a></p>
+<section class="neno" id="hakimiliki"><h3><code>hakimiliki</code><a class="nanga" href="#hakimiliki" aria-label="Kiungo cha hakimiliki">#</a></h3><p>Huonyesha taarifa ya hakimiliki ya lugha.</p>
+</section>
+<section class="neno" id="shukrani"><h3><code>shukrani</code><a class="nanga" href="#shukrani" aria-label="Kiungo cha shukrani">#</a></h3><p>Huonyesha shukrani kwa waliochangia lugha.</p>
+</section>
+<section class="neno" id="leseni"><h3><code>leseni</code><a class="nanga" href="#leseni" aria-label="Kiungo cha leseni">#</a></h3><p>Huonyesha leseni ya lugha: masharti ya kuitumia na kuisambaza.</p>
+</section>
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

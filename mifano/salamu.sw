@@ -3,7 +3,7 @@
 fafanua salamu(jina):
     kama jina == "":
         rudisha "Habari, mgeni!"
-    vinginevyo:
+    sivyo:
         rudisha f"Habari, {jina}!"
 
 

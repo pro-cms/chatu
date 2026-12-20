@@ -6,7 +6,7 @@ Programu hufanya uamuzi kwa neno `kama`. Mistari iliyo chini yake, iliyosogezwa 
 umri = 17
 kama umri >= 18:
     andika("Unaweza kupiga kura")
-vinginevyo:
+sivyo:
     andika("Bado hujafikia umri wa kupiga kura")
 ```
 
@@ -20,7 +20,7 @@ au_kama alama >= 60:
     daraja = "B"
 au_kama alama >= 40:
     daraja = "C"
-vinginevyo:
+sivyo:
     daraja = "F"
 andika(f"Daraja lako ni {daraja}")
 ```

@@ -89,13 +89,13 @@ class MaktabaInafanyaKazi(unittest.TestCase):
             "m = json.kuwa_maandishi({'b': Kweli, 'a': Hakuna}, panga_funguo=Kweli)\n"
             "andika(m)\nandika(json.soma_maandishi(m))\n"
             "jaribu:\n    json.soma_maandishi('{')\n"
-            "isipokuwa json.KosaLaJSON iwe kosa:\n    andika(aina(kosa), kosa.mstari)\n"
+            "shika json.KosaLaJSON iwe kosa:\n    andika(aina(kosa), kosa.mstari)\n"
         ), '{"a": null, "b": true}\n{\'a\': Hakuna, \'b\': Kweli}\n<darasa \'KosaLaJSON\'> 1\n')
 
     def test_njia_na_mfumo(self):
         self.assertEqual(tekeleza(
             "kutoka njia leta Njia\nleta mfumo, faili_za_muda\n"
-            "pamoja faili_za_muda.SarakaYaMuda() iwe saraka:\n"
+            "tumia faili_za_muda.SarakaYaMuda() iwe saraka:\n"
             "    f = Njia(saraka) / 'a' / 'b.txt'\n"
             "    f.mzazi.unda_saraka(na_wazazi=Kweli, ikiwepo_sawa=Kweli)\n"
             "    f.andika_maandishi('habari')\n"

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amri · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<p class="njia-ya-ukurasa"><a href="marejeo.html">Marejeo</a></p><h1>Amri za Chatu</h1>
+<p>Amri hizi huandikwa kwenye dirisha la amri la kompyuta (Terminal kwenye macOS na Linux, PowerShell kwenye Windows). Kila amri huanza na kitenzi: endesha, eleza, onyesha, anzisha.</p>
+<h2>Kuandika na kuendesha</h2><div class="jedwali"><table><thead><tr><th>Amri</th><th>Inafanya nini</th></tr></thead><tbody><tr><td><code>chatu</code></td><td>Hufungua dirisha la maingiliano: unaandika mstari, unaona jibu papo hapo. Andika toka() kutoka.</td></tr><tr><td><code>chatu endesha programu.sw</code></td><td>Huendesha programu iliyo kwenye faili. Njia fupi: chatu programu.sw.</td></tr><tr><td><code>chatu tekeleza &quot;andika(2 + 2)&quot;</code></td><td>Huendesha msimbo ulioandikwa hapo hapo, bila faili.</td></tr><tr><td><code>chatu kagua programu.sw</code></td><td>Hukagua sintaksia ya programu bila kuiendesha.</td></tr></tbody></table></div>
+<h2>Msaada</h2><div class="jedwali"><table><thead><tr><th>Amri</th><th>Inafanya nini</th></tr></thead><tbody><tr><td><code>chatu eleza kwa</code></td><td>Hueleza neno lolote: neno la lugha, kijengwa, kosa, moduli au njia. Mfano mwingine: chatu eleza orodha.ongeza.</td></tr><tr><td><code>chatu onyesha masomo</code></td><td>Huorodhesha masomo yote.</td></tr><tr><td><code>chatu onyesha somo 1</code></td><td>Huonyesha somo la kwanza.</td></tr><tr><td><code>chatu onyesha maneno</code></td><td>Huonyesha maneno ya lugha na vijengwa.</td></tr><tr><td><code>chatu onyesha maneno yote</code></td><td>Huonyesha kamusi nzima.</td></tr><tr><td><code>chatu onyesha msaada</code></td><td>Huonyesha amri zote.</td></tr><tr><td><code>chatu onyesha toleo</code></td><td>Huonyesha toleo la Chatu lililosakinishwa.</td></tr><tr><td><code>chatu sakinisha kihariri</code></td><td>Huweka rangi na msaada wa Chatu kwenye VS Code.</td></tr></tbody></table></div>
+<h2>Tovuti</h2><div class="jedwali"><table><thead><tr><th>Amri</th><th>Inafanya nini</th></tr></thead><tbody><tr><td><code>chatu anzisha tovuti duka</code></td><td>Huanzisha tovuti mpya ndani ya saraka ya duka.</td></tr><tr><td><code>chatu anzisha programu vitabu</code></td><td>Huongeza programu (sehemu ya tovuti) ndani ya tovuti.</td></tr><tr><td><code>chatu andaa hifadhidata</code></td><td>Huhifadhi mabadiliko ya miundo kwenye hifadhidata.</td></tr><tr><td><code>chatu unda msimamizi</code></td><td>Huunda mtumiaji wa ukurasa wa usimamizi.</td></tr><tr><td><code>chatu endesha tovuti</code></td><td>Huendesha tovuti kwenye kompyuta yako, kwenye anwani 127.0.0.1:8000.</td></tr><tr><td><code>chatu kagua tovuti</code></td><td>Hukagua kama tovuti ina tatizo.</td></tr></tbody></table></div>
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

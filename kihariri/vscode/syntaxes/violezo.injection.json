@@ -1,0 +1,111 @@
+{
+ "scopeName": "chatu.violezo.injection",
+ "injectionSelector": "L:text.html -comment",
+ "patterns": [
+  {
+   "name": "comment.block.chatu",
+   "begin": "\\{#",
+   "end": "#\\}"
+  },
+  {
+   "name": "meta.tag.template.chatu",
+   "begin": "\\{%-?",
+   "end": "-?%\\}",
+   "beginCaptures": {
+    "0": {
+     "name": "punctuation.section.embedded.begin.chatu"
+    }
+   },
+   "endCaptures": {
+    "0": {
+     "name": "punctuation.section.embedded.end.chatu"
+    }
+   },
+   "patterns": [
+    {
+     "name": "keyword.control.flow.chatu",
+     "match": "\\b(tokeni_ya_csrf|mwisho_sehemu|mwisho_ghafi|mwisho_maoni|mwisho_tumia|mwisho_kama|mwisho_kwa|ubinadamu|jumuisha|zungusha|au_kama|kinyume|Hakuna|anwani|katika|sehemu|Kweli|Uongo|ghafi|maoni|pakia|panua|pekee|sivyo|tumia|kama|sasa|tuli|tupu|iwe|kwa|au|na|ni|si)\\b"
+    },
+    {
+     "name": "string.quoted.chatu",
+     "match": "\\\"[^\\\"]*\\\"|'[^']*'"
+    },
+    {
+     "name": "constant.numeric.dec.chatu",
+     "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    {
+     "match": "(\\|)\\s*(herufi_kubwa_mwanzo|namba_yenye_mikato|ondoa_vitambulisho|mikato_ya_mistari|andaa_kwa_anwani|umbo_la_desimali|idadi_ya_maneno|chaguo_msingi|mistari_mipya|herufi_kubwa|herufi_ndogo|ndiyo_hapana|kama_hakuna|kata_herufi|kata_maneno|cha_kwanza|cha_mwisho|panga_kwa|salimisha|kipande|kichwa|ongeza|salama|tarehe|tangu|urefu|wingi|hadi|unga|saa)\\b",
+     "captures": {
+      "1": {
+       "name": "keyword.operator.filter.chatu"
+      },
+      "2": {
+       "name": "support.function.builtin.chatu"
+      }
+     }
+    },
+    {
+     "name": "constant.language.chatu",
+     "match": "\\b(Kweli|Uongo|Hakuna)\\b"
+    },
+    {
+     "name": "keyword.operator.chatu",
+     "match": "==|!=|<=|>=|<|>|\\||:"
+    },
+    {
+     "name": "variable.other.chatu",
+     "match": "[[:alpha:]_][[:alnum:]_.]*"
+    }
+   ]
+  },
+  {
+   "name": "meta.tag.template.value.chatu",
+   "begin": "\\{\\{",
+   "end": "\\}\\}",
+   "beginCaptures": {
+    "0": {
+     "name": "punctuation.section.embedded.begin.chatu"
+    }
+   },
+   "endCaptures": {
+    "0": {
+     "name": "punctuation.section.embedded.end.chatu"
+    }
+   },
+   "patterns": [
+    {
+     "name": "string.quoted.chatu",
+     "match": "\\\"[^\\\"]*\\\"|'[^']*'"
+    },
+    {
+     "name": "constant.numeric.dec.chatu",
+     "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    {
+     "match": "(\\|)\\s*(herufi_kubwa_mwanzo|namba_yenye_mikato|ondoa_vitambulisho|mikato_ya_mistari|andaa_kwa_anwani|umbo_la_desimali|idadi_ya_maneno|chaguo_msingi|mistari_mipya|herufi_kubwa|herufi_ndogo|ndiyo_hapana|kama_hakuna|kata_herufi|kata_maneno|cha_kwanza|cha_mwisho|panga_kwa|salimisha|kipande|kichwa|ongeza|salama|tarehe|tangu|urefu|wingi|hadi|unga|saa)\\b",
+     "captures": {
+      "1": {
+       "name": "keyword.operator.filter.chatu"
+      },
+      "2": {
+       "name": "support.function.builtin.chatu"
+      }
+     }
+    },
+    {
+     "name": "constant.language.chatu",
+     "match": "\\b(Kweli|Uongo|Hakuna)\\b"
+    },
+    {
+     "name": "keyword.operator.chatu",
+     "match": "==|!=|<=|>=|<|>|\\||:"
+    },
+    {
+     "name": "variable.other.chatu",
+     "match": "[[:alpha:]_][[:alnum:]_.]*"
+    }
+   ]
+  }
+ ]
+}

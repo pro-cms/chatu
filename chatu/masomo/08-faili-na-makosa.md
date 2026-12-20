@@ -3,11 +3,11 @@
 ## Kuandika na kusoma faili
 
 ```chatu
-pamoja fungua("orodha.txt", "andika") iwe faili:
+tumia fungua("orodha.txt", "andika") iwe faili:
     faili.andika("mkate\n")
     faili.andika("maziwa\n")
 
-pamoja fungua("orodha.txt") iwe faili:
+tumia fungua("orodha.txt") iwe faili:
     kwa mstari katika faili:
         andika(mstari.nyoa())
 ```
@@ -33,7 +33,7 @@ Soma mstari wa mwisho kwanza: unasema nini kimeharibika.
 fafanua gawa_salama(a, b):
     jaribu:
         rudisha a / b
-    isipokuwa KosaLaKugawaKwaSifuri:
+    shika KosaLaKugawaKwaSifuri:
         andika("Huwezi kugawa kwa sifuri")
         rudisha Hakuna
 
@@ -44,7 +44,7 @@ andika(gawa_salama(10, 0))
 ```chatu
 jaribu:
     umri = namba("ishirini")
-isipokuwa KosaLaThamani iwe kosa:
+shika KosaLaThamani iwe kosa:
     andika("Hiyo si namba:", kosa)
 hatimaye:
     andika("Tumemaliza")

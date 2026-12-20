@@ -31,10 +31,10 @@ fafanua maswali(ombi):
     a = Kitu.vitu.chuja(jina__ina="CHATU").idadi()
     b = Kitu.vitu.chuja(tarehe__mwaka__kubwa_au_sawa=2020).bila(jina__inaanza_na="z").idadi()
     c = Kitu.vitu.chuja(miundo.Q(jina__ina_hasa="Chatu") | miundo.Q(kitambulisho=999)).wa_kwanza()
-    d = orodha(Kitu.vitu.orodha_ya_thamani("jina", bapa=Kweli))
+    d = orodha(Kitu.vitu.kama_orodha("jina", bapa=Kweli))
     jaribu:
         Kitu.vitu.pata(jina="hayupo")
-    isipokuwa Kitu.KosaLaKutokuwepo iwe kosa:
+    shika Kitu.KosaLaKutokuwepo iwe kosa:
         e = maandishi(kosa)
     rudisha Jibu(f"{a}|{b}|{c}|{d}|{e}")
 
@@ -53,7 +53,7 @@ mifumo_ya_anwani += [
 
 KIOLEZO = '''{% kwa kitu katika vitu %}[{{ kitanzi.namba }} {{ kitu.jina|herufi_kubwa }} \
 {{ kitu.ufunguo_mkuu }}{% kama kitanzi.cha_mwisho na si kitu.maelezo %} mwisho{% mwisho_kama %}]\
-{% tupu %}hakuna{% mwisho_kwa %} {% kama mtumiaji.ameingia %}ndani{% vinginevyo %}mgeni\
+{% tupu %}hakuna{% mwisho_kwa %} {% kama mtumiaji.ameingia %}ndani{% sivyo %}mgeni\
 {% mwisho_kama %} {{ vitu|urefu }} {% anwani 'vitabu:orodha' %} {{ ombi.njia }}'''
 
 MTEJA = '''

@@ -45,6 +45,23 @@ andika(2 ** 10)   # kipeo: 1024
 
 Maandishi yanayofuata alama `#` ni maelezo kwa msomaji. Kompyuta huyaruka.
 
+## Kupata msaada
+
+Kila neno la Chatu lina maelezo yake. Ndani ya dirisha la maingiliano, andika `msaada` na jina la kitu
+ndani ya mabano. Kwa neno la lugha, liweke ndani ya alama za nukuu:
+
+```chatu
+msaada(andika)
+msaada("kwa")
+```
+
+Kwenye dirisha la amri la kompyuta, amri ya `chatu eleza` hufanya kazi hiyo hiyo:
+
+```
+chatu eleza andika
+chatu eleza KosaLaJina
+```
+
 ## Zoezi
 
 Andika programu inayoandika jina lako, kisha umri wako ukizidishwa kwa 12 (miezi uliyoishi).

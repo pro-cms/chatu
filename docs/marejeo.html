@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marejeo · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main>
+<h1>Marejeo</h1><p>Maelezo ya kila neno la Chatu. Tafuta neno, au chagua kundi.</p><div class="tafuta"><label for="tafuta">Tafuta neno</label><input id="tafuta" type="search" placeholder="Mfano: kwa, ongeza, KosaLaJina, kipeuo" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="majibu" aria-live="polite"></ul></div><div class="safu"><a class="kadi kiungo" href="maneno.html"><h3>Maneno ya lugha</h3><p>Maneno 37 ya lugha: kama, kwa, fafanua, darasa na mengine.</p></a><a class="kadi kiungo" href="vijengwa.html"><h3>Vijengwa</h3><p>Kazi na aina 77 zilizo tayari: andika, urefu, orodha, masafa.</p></a><a class="kadi kiungo" href="makosa.html"><h3>Makosa</h3><p>Jinsi ya kusoma, kushika na kurusha makosa, na maana ya makosa yote 68.</p></a><a class="kadi kiungo" href="aina.html"><h3>Aina na njia zake</h3><p>Njia za maandishi, orodha, kamusi, seti, namba na faili.</p></a><a class="kadi kiungo" href="moduli.html"><h3>Moduli</h3><p>Hisabati, tarehe, nasibu, faili, JSON, ruwaza na nyinginezo.</p></a><a class="kadi kiungo" href="tovuti-marejeo.html"><h3>Tovuti</h3><p>Miundo, maswali, mitazamo, fomu, usimamizi na violezo.</p></a><a class="kadi kiungo" href="amri.html"><h3>Amri</h3><p>Amri za dirisha la amri: endesha, eleza, onyesha, anzisha.</p></a><a class="kadi kiungo" href="kamusi.html"><h3>Kamusi ya Chatu na Python</h3><p>Kila neno la Chatu na jina la Python linalolingana nalo.</p></a></div>
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+(function () {
+  var ingizo = document.getElementById("tafuta"), majibu = document.getElementById("majibu"), faharasa = null;
+  function onyesha() {
+    var swali = ingizo.value.trim().toLowerCase();
+    majibu.textContent = "";
+    if (!swali || !faharasa) return;
+    var yanayolingana = faharasa.filter(function (k) { return k.j.toLowerCase().indexOf(swali) !== -1; });
+    yanayolingana.sort(function (a, b) {
+      function alama(k) { var j = k.j.toLowerCase(), mwisho = j.split(".").pop();
+        return (j === swali || mwisho === swali ? 0 : j.indexOf(swali) === 0 || mwisho.indexOf(swali) === 0 ? 1 : 2); }
+      return alama(a) - alama(b) || a.j.length - b.j.length;
+    });
+    if (!yanayolingana.length) {
+      var li = document.createElement("li"); li.className = "tupu";
+      li.textContent = "Hakuna neno linalolingana na \"" + ingizo.value.trim() + "\".";
+      majibu.appendChild(li); return;
+    }
+    yanayolingana.slice(0, 30).forEach(function (k) {
+      var li = document.createElement("li"), a = document.createElement("a"), jina = document.createElement("code"),
+          kundi = document.createElement("span"), elezo = document.createElement("span");
+      a.href = k.u; jina.textContent = k.j; kundi.className = "kundi"; kundi.textContent = k.k;
+      elezo.className = "elezo"; elezo.textContent = k.m;
+      a.appendChild(jina); a.appendChild(kundi); a.appendChild(elezo); li.appendChild(a); majibu.appendChild(li);
+    });
+  }
+  fetch("faharasa.json").then(function (j) { return j.json(); }).then(function (d) {
+    faharasa = d;
+    if (location.hash.length > 1) { ingizo.value = decodeURIComponent(location.hash.slice(1)); }
+    onyesha();
+  });
+  ingizo.addEventListener("input", onyesha);
+})();
+</script>
+</body>
+</html>

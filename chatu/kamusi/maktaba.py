@@ -39,10 +39,10 @@ tanjenti_kinyume=atan tanjenti_kinyume_2=atan2 sini_haipa=sinh kosini_haipa=cosh
 tanjenti_haipa=tanh sini_haipa_kinyume=asinh kosini_haipa_kinyume=acosh
 tanjenti_haipa_kinyume=atanh
 logi=log logi2=log2 logi10=log10 logi_ya_1_jumlisha=log1p
-nyuzi=degrees radiani=radians ni_si_namba=isnan haina_mwisho=isinf ina_mwisho=isfinite
-zinakaribiana=isclose kiegama=hypot umbali=dist zidisho=prod jumla_kamili=fsum
+kuwa_nyuzi=degrees kuwa_radiani=radians ni_si_namba=isnan haina_mwisho=isinf ina_mwisho=isfinite
+zinakaribiana=isclose kiegama=hypot umbali=dist zidisho=prod jumla_sahihi=fsum
 jumla_ya_zidisho=sumprod michanganyiko=comb mipangilio=perm nakili_alama=copysign
-baki=remainder baki_ya_desimali=fmod tenga_sehemu=modf tenga_kipeo=frexp
+baki_ya_karibu=remainder baki_ya_desimali=fmod tenga_sehemu=modf tenga_kipeo=frexp
 unga_kipeo=ldexp zidisha_jumlisha=fma? gama=gamma logi_ya_gama=lgamma
 kazi_ya_kosa=erf kazi_ya_kosa_kamilishi=erfc inayofuata=nextafter hatua_ndogo=ulp
 """)
@@ -170,15 +170,15 @@ chaguo_msingi=default
 MAJINA["posixpath ntpath os.path"] = m("""
 unga=join ipo=exists ni_faili=isfile ni_saraka=isdir ni_kiungo=islink ni_kamili=isabs
 jina_la_faili=basename jina_la_saraka=dirname njia_kamili=abspath njia_halisi=realpath
-njia_husiani=relpath gawa=split gawa_kiendelezi=splitext ukubwa=getsize
+njia_kutoka=relpath gawa=split gawa_kiendelezi=splitext ukubwa=getsize
 muda_wa_kubadilishwa=getmtime muda_wa_kuundwa=getctime muda_wa_kufikiwa=getatime
 panua_nyumbani=expanduser panua_vigeu=expandvars sawazisha=normpath
-ni_faili_moja=samefile njia_ya_pamoja=commonpath kitenganishi=sep
+ni_faili_ileile=samefile njia_ya_pamoja=commonpath kitenganishi=sep
 """)
 HOJA["posixpath.* ntpath.* genericpath.*"] = m("mwanzo=start")
 
 # -------------------------------------------------------------------- njia
-MAJINA["pathlib"] = m("Njia=Path NjiaTupu=PurePath")
+MAJINA["pathlib"] = m("Njia=Path NjiaYaJina=PurePath")
 _NJIA_TUPU = m("""
 jina=name shina=stem kiendelezi=suffix viendelezi=suffixes mzazi=parent wazazi=parents
 sehemu=parts mzizi=root kiendeshi=drive nanga=anchor ni_kamili=is_absolute
@@ -194,7 +194,7 @@ soma_baiti=read_bytes andika_baiti=write_bytes fungua=open
 orodhesha=iterdir tafuta=glob tafuta_kwa_kina=rglob tembea=walk
 njia_halisi=resolve njia_kamili=absolute taarifa=stat badili_ruhusa=chmod
 mmiliki=owner kikundi=group nyumbani=home saraka_ya_sasa=cwd
-panua_nyumbani=expanduser ni_faili_moja=samefile unda_kiungo=symlink_to
+panua_nyumbani=expanduser ni_faili_ileile=samefile unda_kiungo=symlink_to
 soma_kiungo=readlink nakili=copy? nakili_ndani_ya=copy_into? hamisha=move?
 hamisha_ndani_ya=move_into?
 """)}
@@ -232,7 +232,7 @@ tafuta=search linganisha_mwanzo=match linganisha_yote=fullmatch tafuta_zote=find
 rudia_zote=finditer badilisha=sub badilisha_na_hesabu=subn gawa=split
 """)
 MAJINA["re"] = {**_RUWAZA, **m("""
-andaa=compile epusha=escape safisha=purge Ruwaza=Pattern Linganisho=Match
+andaa=compile kinga_alama=escape safisha=purge Ruwaza=Pattern Linganisho=Match
 KosaLaRuwaza=error PUUZA_HERUFI_KUBWA=IGNORECASE MISTARI_MINGI=MULTILINE
 NUKTA_YOTE=DOTALL YENYE_MAELEZO=VERBOSE ASCII=ASCII
 """)}
@@ -240,7 +240,7 @@ MADARASA["re.Pattern"] = {**_RUWAZA, **m(
     "ruwaza=pattern bendera=flags idadi_ya_makundi=groups faharasa_ya_makundi=groupindex")}
 MADARASA["re.Match"] = m("""
 kundi=group makundi=groups kamusi_ya_makundi=groupdict mwanzo=start mwisho=end
-masafa=span maandishi=string ruwaza=re panua=expand kundi_la_mwisho=lastgroup
+masafa=span maandishi=string ruwaza=re panua=expand jina_la_kundi_la_mwisho=lastgroup
 faharasa_ya_mwisho=lastindex
 """)
 HOJA["re.*"] = m("bendera=flags idadi=count idadi_ya_juu=maxsplit chaguo_msingi=default")
@@ -281,7 +281,7 @@ hesabu=count zungusha=cycle rudia=repeat unganisha=chain limbikiza=accumulate
 michanganyiko=combinations michanganyiko_na_marudio=combinations_with_replacement
 mipangilio=permutations zidisho=product unganisha_ndefu=zip_longest kata=islice
 chukua_wakati=takewhile acha_wakati=dropwhile panga_kwa_makundi=groupby
-tumia_kwa_vifungu=starmap chuja_uongo=filterfalse bana=compress
+tumia_kwa_vifungu=starmap chuja_uongo=filterfalse chuja_kwa_alama=compress
 wawili_wawili=pairwise mafungu=batched nakili_marudio=tee
 """)
 MADARASA["itertools.chain"] = m("kutoka_marudio=from_iterable")
@@ -290,7 +290,7 @@ HOJA["itertools.*"] = m(
 
 # ----------------------------------------------------------- zana_za_kazi
 MAJINA["functools"] = m("""
-punguza=reduce sehemu_ya_kazi=partial akiba=lru_cache akiba_yote=cache fuata=wraps
+kunja_kwa_kazi=reduce sehemu_ya_kazi=partial akiba=lru_cache akiba_yote=cache iga_kazi=wraps
 sifa_ya_akiba=cached_property mpangilio_kamili=total_ordering
 linganisho_kuwa_ufunguo=cmp_to_key tuma_kwa_aina=singledispatch
 """)
@@ -305,7 +305,7 @@ wastani=mean wastani_wa_desimali=fmean kati=median kati_ya_chini=median_low
 kati_ya_juu=median_high inayojirudia=mode zinazojirudia=multimode
 mkengeuko_sanifu=stdev mkengeuko_sanifu_wa_wote=pstdev achano=variance
 achano_la_wote=pvariance wastani_wa_kijiometri=geometric_mean
-wastani_wa_harmoniki=harmonic_mean vigawe=quantiles uhusiano=correlation
+wastani_wa_harmoniki=harmonic_mean kwantili=quantiles uhusiano=correlation
 achano_shirikishi=covariance mstari_wa_mwelekeo=linear_regression
 KosaLaTakwimu=StatisticsError
 """)
@@ -317,7 +317,7 @@ MAJINA["decimal"] = m("""
 DesimaliKamili=Decimal pata_muktadha=getcontext weka_muktadha=setcontext
 muktadha_wa_hapa=localcontext KADIRIA_NUSU_JUU=ROUND_HALF_UP
 KADIRIA_NUSU_SHUFWA=ROUND_HALF_EVEN KADIRIA_NUSU_CHINI=ROUND_HALF_DOWN
-KADIRIA_CHINI=ROUND_DOWN KADIRIA_JUU=ROUND_UP KADIRIA_SAKAFU=ROUND_FLOOR
+KADIRIA_KUELEKEA_SIFURI=ROUND_DOWN KADIRIA_MBALI_NA_SIFURI=ROUND_UP KADIRIA_SAKAFU=ROUND_FLOOR
 KADIRIA_DARI=ROUND_CEILING KosaLaOperesheni=InvalidOperation
 KosaLaKugawaKwaSifuri=DivisionByZero
 """)
@@ -374,8 +374,8 @@ MADARASA["email.message.Message"] = m("pata=get funguo=keys vipengele=items tham
 HOJA["urllib.request.*"] = m("vichwa=headers mbinu=method muda_wa_kusubiri=timeout")
 
 MAJINA["urllib.parse"] = m("""
-changanua=urlparse simba_hoja=urlencode soma_hoja=parse_qs nukuu=quote
-ondoa_nukuu=unquote unga=urljoin
+changanua=urlparse simba_hoja=urlencode soma_hoja=parse_qs simba_anwani=quote
+simbua_anwani=unquote unga=urljoin
 """)
 MADARASA["urllib.parse.ParseResult"] = m("""
 itifaki=scheme mwenyeji_na_kituo=netloc njia=path hoja=query kipande=fragment
@@ -384,7 +384,7 @@ mwenyeji=hostname kituo=port
 HOJA["urllib.parse.*"] = m("salama=safe usimbaji=encoding")
 
 # ------------------------------------------------------- moduli ndogo ndogo
-MAJINA["glob"] = m("tafuta=glob rudia_tafuta=iglob epusha=escape")
+MAJINA["glob"] = m("tafuta=glob rudia_tafuta=iglob kinga_alama=escape")
 HOJA["glob.*"] = m("kwa_kina=recursive saraka_ya_mwanzo=root_dir")
 
 MAJINA["secrets"] = m("""
@@ -417,7 +417,7 @@ HOJA["tempfile.*"] = m(
     "kiambishi_tamati=suffix kiambishi_awali=prefix saraka=dir ifutwe=delete")
 
 MAJINA["zipfile"] = m("""
-FailiLaZipu=ZipFile ni_zipu=is_zipfile KosaLaZipu=BadZipFile
+FailiYaZipu=ZipFile ni_zipu=is_zipfile KosaLaZipu=BadZipFile
 ZIPU_ILIYOBANWA=ZIP_DEFLATED ZIPU_BILA_KUBANA=ZIP_STORED
 """)
 MADARASA["zipfile.ZipFile"] = m("""

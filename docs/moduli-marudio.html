@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moduli ya marudio · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<p class="njia-ya-ukurasa"><a href="marejeo.html">Marejeo</a> › <a href="moduli.html">Moduli</a></p>
+<h1>Moduli ya <code>marudio</code></h1>
+<p>Zana za kupitia vitu kimoja kimoja: kuunganisha mifuatano, kuikata, na kutoa michanganyiko na mipangilio.</p>
+<div class="msimbo"><pre><code><span class="r-k">leta</span> marudio</code></pre></div>
+<h2>Yaliyomo</h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="marudio-acha_wakati"><td><code>acha_wakati</code></td><td>Huruka vitu maadamu sharti ni Kweli, kisha hutoa vyote vinavyobaki kuanzia pale sharti linapokuwa Uongo.</td></tr><tr id="marudio-chuja_kwa_alama"><td><code>chuja_kwa_alama</code></td><td>Hutoa vitu ambavyo alama yake kwenye mkusanyiko wa pili ni ya kweli. Mfano: chuja_kwa_alama("abc", [1, 0, 1]) hutoa a, c.</td></tr><tr id="marudio-chuja_uongo"><td><code>chuja_uongo</code></td><td>Hutoa vitu ambavyo kazi ya sharti inarudisha Uongo kwavyo, kinyume cha kuchuja kwa kawaida.</td></tr><tr id="marudio-chukua_wakati"><td><code>chukua_wakati</code></td><td>Hutoa vitu maadamu sharti ni Kweli, kisha husimama kabisa pale sharti linapokuwa Uongo mara ya kwanza.</td></tr><tr id="marudio-hesabu"><td><code>hesabu</code></td><td>Hutoa namba zinazofuatana bila mwisho kuanzia namba uliyotoa. Mfano: hesabu(5) hutoa 5, 6, 7 na kuendelea.</td></tr><tr id="marudio-kata"><td><code>kata</code></td><td>Hutoa sehemu tu ya mfuatano kwa mwanzo, mwisho na hatua. Mfano: kata("abcdef", 2) hutoa a, b.</td></tr><tr id="marudio-limbikiza"><td><code>limbikiza</code></td><td>Hutoa jumla zinazoendelea kukua hatua kwa hatua. Mfano: limbikiza([1, 2, 3]) hutoa 1, 3, 6.</td></tr><tr id="marudio-mafungu"><td><code>mafungu</code></td><td>Hugawa vitu katika vifungu vya ukubwa uliotaja; cha mwisho kinaweza kuwa kifupi. Mfano: mafungu("abcde", 2) hutoa ab, cd, e.</td></tr><tr id="marudio-michanganyiko"><td><code>michanganyiko</code></td><td>Hutoa makundi yote ya vitu vya urefu uliotaja bila kujali mpangilio. Mfano: michanganyiko("abc", 2) hutoa ab, ac, bc.</td></tr><tr id="marudio-michanganyiko_na_marudio"><td><code>michanganyiko_na_marudio</code></td><td>Kama michanganyiko, lakini kitu kimoja kinaweza kurudiwa. Mfano: michanganyiko_na_marudio("ab", 2) hutoa aa, ab, bb.</td></tr><tr id="marudio-mipangilio"><td><code>mipangilio</code></td><td>Hutoa mipangilio yote inayowezekana ya vitu, ukijali mpangilio. Mfano: mipangilio("ab") hutoa ab, ba.</td></tr><tr id="marudio-nakili_marudio"><td><code>nakili_marudio</code></td><td>Hugawa mfuatano mmoja kuwa mifuatano kadhaa huru yenye vitu vilevile. Mfano: nakili_marudio(data, 2) hurudisha miwili.</td></tr><tr id="marudio-panga_kwa_makundi"><td><code>panga_kwa_makundi</code></td><td>Hukusanya vitu vinavyofuatana vyenye ufunguo sawa na kutoa kila ufunguo pamoja na kundi lake.</td></tr><tr id="marudio-rudia"><td><code>rudia</code></td><td>Hutoa kitu kilekile tena na tena, bila mwisho au mara ulizotaja. Mfano: rudia("x", 3) hutoa x, x, x.</td></tr><tr id="marudio-tumia_kwa_vifungu"><td><code>tumia_kwa_vifungu</code></td><td>Huita kazi kwa kila kifungu, vitu vya kifungu vikiwa hoja zake. Mfano: kazi ya kujumlisha na [(1, 2), (3, 4)] hutoa 3, 7.</td></tr><tr id="marudio-unganisha"><td><code>unganisha</code></td><td>Hutoa vitu vya mkusanyiko wa kwanza, kisha wa pili, kama mfuatano mmoja. Mfano: unganisha([1, 2], [3]) hutoa 1, 2, 3.</td></tr><tr id="marudio-unganisha_ndefu"><td><code>unganisha_ndefu</code></td><td>Huoanisha vitu vya mikusanyiko nafasi kwa nafasi hadi mrefu zaidi uishe; mapengo hujazwa Hakuna au kijazo ulichotoa.</td></tr><tr id="marudio-wawili_wawili"><td><code>wawili_wawili</code></td><td>Hutoa jozi za vitu vinavyofuatana. Mfano: wawili_wawili("abcd") hutoa ab, bc, cd.</td></tr><tr id="marudio-zidisho"><td><code>zidisho</code></td><td>Hutoa kila jozi ya kitu cha mkusanyiko wa kwanza na cha pili. Mfano: zidisho("ab", "12") hutoa a1, a2, b1, b2.</td></tr><tr id="marudio-zungusha"><td><code>zungusha</code></td><td>Hutoa vitu vya mkusanyiko kimoja kimoja na kuanza upya bila mwisho. Mfano: zungusha("ab") hutoa a, b, a, b na kuendelea.</td></tr></tbody></table></div>
+<h2 id="unganisha">Sifa na njia za <code>unganisha</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="unganisha-kutoka_marudio"><td><code>kutoka_marudio</code></td><td>Kama unganisha, lakini hupokea mkusanyiko mmoja wenye mikusanyiko ndani. Mfano: kutoka_marudio([[1, 2], [3]]) hutoa 1, 2, 3.</td></tr></tbody></table></div>
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+
+</body>
+</html>

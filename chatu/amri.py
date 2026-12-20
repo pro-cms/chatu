@@ -9,6 +9,7 @@ import types
 from . import __version__ as TOLEO
 from .kamusi import MADARASA, MAJINA, MAJINA_MAALUM, MANENO_MSINGI, MANENO_YA_MUKTADHA, MODULI
 from .kiletaji import weka_kiletaji
+from .injini import jina_la_darasa
 from .makosa import chapisha_kosa
 from .mtafsiri import andaa, imekamilika
 from .vijengwa import VIJENGWA_VYA_CHATU, onyesha_jibu
@@ -21,6 +22,7 @@ Matumizi:
   chatu endesha programu.sw [hoja]  endesha programu
   chatu programu.sw [hoja]          njia fupi ya kuendesha programu
   chatu tekeleza "msimbo"           endesha msimbo ulioandikwa hapo hapo
+  chatu kagua programu.sw           kagua sintaksia bila kuendesha
 
 Tovuti:
   chatu anzisha tovuti jina         anzisha tovuti mpya kwenye saraka `jina`
@@ -29,6 +31,10 @@ Tovuti:
   chatu unda msimamizi              unda mtumiaji wa ukurasa wa usimamizi
   chatu endesha tovuti [anwani]     endesha tovuti (kawaida 127.0.0.1:8000)
   chatu kagua tovuti                kagua kama tovuti ina tatizo
+
+Msaada:
+  chatu eleza neno                  eleza neno lolote: chatu eleza kwa
+  chatu sakinisha kihariri          weka rangi na msaada wa Chatu kwenye VS Code
 
 Taarifa:
   chatu onyesha maneno              onyesha maneno ya lugha na vijengwa
@@ -175,6 +181,98 @@ def _kosa_la_amri(ujumbe):
     return 2
 
 
+def kagua_faili(jina_la_faili, mashine=False):
+    """Kagua sintaksia ya programu bila kuiendesha."""
+    import json
+
+    from .ujumbe import tafsiri_ujumbe
+
+    try:
+        with open(jina_la_faili, encoding="utf-8") as faili:
+            chanzo = faili.read()
+    except OSError:
+        if mashine:
+            print("[]")
+            return 1
+        return _kosa_la_amri(f"faili '{jina_la_faili}' halisomeki")
+    makosa = []
+    try:
+        andaa(chanzo, jina_la_faili)
+    except SyntaxError as kosa:
+        makosa.append({
+            "mstari": kosa.lineno or 1, "nafasi": kosa.offset or 1,
+            "mstari_wa_mwisho": kosa.end_lineno or kosa.lineno or 1,
+            "nafasi_ya_mwisho": kosa.end_offset or (kosa.offset or 1) + 1,
+            "ujumbe": f"{jina_la_darasa(type(kosa))}: {tafsiri_ujumbe(kosa.msg)}",
+        })
+    if mashine:
+        print(json.dumps(makosa, ensure_ascii=False))
+        return 1 if makosa else 0
+    if not makosa:
+        print(f"{jina_la_faili}: hakuna kosa la sintaksia.")
+        return 0
+    for kosa in makosa:
+        print(f'{jina_la_faili}, mstari {kosa["mstari"]}: {kosa["ujumbe"]}', file=sys.stderr)
+    return 1
+
+
+def _vihariri():
+    """Rudisha [(jina, amri)] ya vihariri vinavyokubali viendelezi vya VS Code."""
+    import shutil
+
+    wagombea = [("VS Code", shutil.which("code")), ("Cursor", shutil.which("cursor")),
+                ("VSCodium", shutil.which("codium"))]
+    if sys.platform == "darwin":
+        wagombea += [
+            ("VS Code", "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"),
+            ("Cursor", "/Applications/Cursor.app/Contents/Resources/app/bin/cursor"),
+            ("VSCodium", "/Applications/VSCodium.app/Contents/Resources/app/bin/codium"),
+        ]
+    vilivyopatikana, njia_zilizoonekana = [], set()
+    for jina, amri in wagombea:
+        if not amri or not os.path.exists(amri):
+            continue
+        halisi = os.path.realpath(amri)
+        if halisi in njia_zilizoonekana:
+            continue
+        njia_zilizoonekana.add(halisi)
+        for alama, jina_halisi in (("Cursor", "Cursor"), ("VSCodium", "VSCodium"),
+                                   ("Visual Studio Code", "VS Code")):
+            if alama in halisi:
+                jina = jina_halisi
+        vilivyopatikana.append((jina, amri))
+    return vilivyopatikana
+
+
+def sakinisha_kihariri():
+    """Sakinisha kiendelezi cha Chatu kwenye VS Code na vihariri vinavyofanana nayo."""
+    import subprocess
+
+    kiendelezi = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kihariri", "chatu.vsix")
+    vihariri = _vihariri()
+    if not vihariri:
+        print("VS Code haijapatikana kwenye kompyuta hii.\n"
+              "Ipakue kutoka https://code.visualstudio.com kisha jaribu tena, au fungua VS Code,\n"
+              "nenda Extensions, bonyeza nukta tatu (...), chagua 'Install from VSIX...' na\n"
+              f"uchague faili hili:\n  {kiendelezi}")
+        return 1
+    vilivyofanikiwa = []
+    for jina, amri in vihariri:
+        matokeo = subprocess.run([amri, "--install-extension", kiendelezi, "--force"],
+                                 capture_output=True, text=True)
+        if matokeo.returncode == 0:
+            if jina not in vilivyofanikiwa:
+                vilivyofanikiwa.append(jina)
+        else:
+            print(f"Kusakinisha kwenye {jina} kumeshindikana:\n"
+                  + (matokeo.stderr or matokeo.stdout).strip())
+    if not vilivyofanikiwa:
+        return 1
+    print(f"Kiendelezi cha Chatu kimesakinishwa kwenye {' na '.join(vilivyofanikiwa)}.\n"
+          "Fungua faili lolote la .sw uone rangi; bonyeza F5 kuliendesha.")
+    return 0
+
+
 def kuu(hoja=None):
     hoja = list(sys.argv[1:] if hoja is None else hoja)
     if not hoja:
@@ -205,6 +303,12 @@ def kuu(hoja=None):
         from .tovuti import amri as tovuti
 
         return tovuti.endesha_tovuti(*zaidi[1:2])
+    if amri == "kagua" and zaidi and zaidi[0] != "tovuti":
+        return kagua_faili(zaidi[0], mashine="--mashine" in zaidi)
+    if amri == "sakinisha" and zaidi == ["kihariri"]:
+        return sakinisha_kihariri()
+    if amri == "sakinisha":
+        return _kosa_la_amri("taja cha kusakinisha. Mfano: chatu sakinisha kihariri")
     if amri in ("andaa", "unda", "kagua"):
         return _kosa_la_amri(f"amri '{amri}' haijakamilika. Mfano: chatu andaa hifadhidata, "
                              "chatu unda msimamizi, chatu kagua tovuti")
@@ -217,6 +321,14 @@ def kuu(hoja=None):
             return _kosa_la_amri('andika msimbo. Mfano: chatu tekeleza "andika(2 + 2)"')
         sys.path.insert(0, "")
         return endesha_msimbo(zaidi[0], "<amri>", zaidi[1:])
+    if amri == "eleza":
+        if not zaidi:
+            return _kosa_la_amri("taja neno la kueleza. Mfano: chatu eleza kwa, "
+                                 "chatu eleza orodha.ongeza, chatu eleza KosaLaJina")
+        from .msaada import eleza_neno
+
+        print(eleza_neno(zaidi[0]))
+        return 0
     if amri == "onyesha":
         if zaidi == ["maneno"]:
             return onyesha_maneno()

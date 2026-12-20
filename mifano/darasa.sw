@@ -7,12 +7,12 @@ darasa Akaunti:
 
     fafanua weka_pesa(binafsi, kiasi):
         kama kiasi <= 0:
-            inua KosaLaThamani("kiasi lazima kiwe zaidi ya sifuri")
+            rusha KosaLaThamani("kiasi lazima kiwe zaidi ya sifuri")
         binafsi.salio += kiasi
 
     fafanua toa_pesa(binafsi, kiasi):
         kama kiasi > binafsi.salio:
-            inua KosaLaThamani("salio halitoshi")
+            rusha KosaLaThamani("salio halitoshi")
         binafsi.salio -= kiasi
 
     fafanua __maandishi__(binafsi):
@@ -25,7 +25,7 @@ andika(akaunti)
 
 jaribu:
     akaunti.toa_pesa(50000)
-isipokuwa KosaLaThamani iwe kosa:
+shika KosaLaThamani iwe kosa:
     andika("Imeshindikana:", kosa)
 hatimaye:
     andika(akaunti)

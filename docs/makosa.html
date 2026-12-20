@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makosa · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<p class="njia-ya-ukurasa"><a href="marejeo.html">Marejeo</a></p>
+<h1>Makosa</h1>
+<p>Programu ikikutana na jambo isiloweza kulifanya, husimama na kukuonyesha <strong>kosa</strong>.
+Kosa si jambo baya: ni ujumbe unaokuambia nini kimeharibika na wapi. Ukurasa huu unaeleza jinsi ya
+kusoma kosa, jinsi ya kulishika, na maana ya kila kosa la Chatu.</p>
+
+<h2 id="kusoma">Jinsi ya kusoma kosa</h2>
+<p>Tuseme programu hii iko kwenye faili la <code>bei.sw</code>:</p>
+<div class="msimbo"><pre><code>bei = <span class="r-n">500</span>
+<span class="r-b">andika</span>(be * <span class="r-n">2</span>)</code></pre></div>
+<p>Ukiliendesha, Chatu huonyesha:</p>
+<div class="msimbo"><pre><code>Ufuatiliaji wa kosa (hatua ya mwisho iko chini):
+  Faili "bei.sw", mstari 2, katika &lt;moduli&gt;
+    andika(be * 2)
+KosaLaJina: jina 'be' halijafafanuliwa. Je, ulimaanisha 'bei'?</code></pre></div>
+<ul>
+<li><strong>Mstari wa mwisho</strong> ndio muhimu zaidi: una aina ya kosa (<code>KosaLaJina</code>) na ujumbe wake.</li>
+<li><strong>Faili na mstari</strong> hukuonyesha mahali kosa lilipotokea, pamoja na mstari wenyewe wa msimbo.</li>
+<li>Kazi moja ikiita nyingine, utaona hatua kadhaa. Soma kuanzia chini kwenda juu.</li>
+<li>Pale inapowezekana, Chatu hupendekeza jina sahihi.</li>
+</ul>
+
+<h2 id="kushika">Kushika kosa: jaribu na shika</h2>
+<p>Weka msimbo unaoweza kuleta kosa ndani ya <code>jaribu</code>. Kosa likitokea, mistari ya
+<code>shika</code> huendeshwa badala ya programu kusimama.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua soma_umri(maandishi_ya_umri):
+    jaribu:
+        umri = namba(maandishi_ya_umri)
+    shika KosaLaThamani:
+        andika(&quot;Hiyo si namba:&quot;, maandishi_ya_umri)
+        rudisha Hakuna
+    sivyo:
+        andika(&quot;Umri umesomwa&quot;)
+        rudisha umri
+    hatimaye:
+        andika(&quot;Nimemaliza kusoma&quot;)
+
+soma_umri(&quot;25&quot;)
+soma_umri(&quot;ishirini&quot;)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">soma_umri</span>(maandishi_ya_umri):
+    <span class="r-k">jaribu</span>:
+        umri = <span class="r-b">namba</span>(maandishi_ya_umri)
+    <span class="r-k">shika</span> <span class="r-e">KosaLaThamani</span>:
+        <span class="r-b">andika</span>(<span class="r-s">"Hiyo si namba:"</span>, maandishi_ya_umri)
+        <span class="r-k">rudisha</span> <span class="r-t">Hakuna</span>
+    <span class="r-k">sivyo</span>:
+        <span class="r-b">andika</span>(<span class="r-s">"Umri umesomwa"</span>)
+        <span class="r-k">rudisha</span> umri
+    <span class="r-k">hatimaye</span>:
+        <span class="r-b">andika</span>(<span class="r-s">"Nimemaliza kusoma"</span>)
+
+<span class="r-w">soma_umri</span>(<span class="r-s">"25"</span>)
+<span class="r-w">soma_umri</span>(<span class="r-s">"ishirini"</span>)</code></pre></div>
+<table class="muhtasari"><tbody>
+<tr><td><code>jaribu:</code></td><td>Msimbo unaoweza kuleta kosa.</td></tr>
+<tr><td><code>shika AinaYaKosa iwe kosa:</code></td><td>Huendeshwa kosa la aina hiyo likitokea. <code>kosa</code> ni kosa lenyewe.</td></tr>
+<tr><td><code>sivyo:</code></td><td>Huendeshwa pale ambapo hakuna kosa lililotokea.</td></tr>
+<tr><td><code>hatimaye:</code></td><td>Huendeshwa kila mara mwishoni, kosa liwepo au lisiwepo.</td></tr>
+</tbody></table>
+<p>Shika kosa mahususi unalolitarajia. Ukishika <code>Kosa</code> kila mahali, utaficha makosa ya
+kweli ya programu yako.</p>
+
+<h2 id="kurusha">Kurusha kosa: rusha</h2>
+<p>Kazi yako ikipewa thamani isiyofaa, rusha kosa ili anayeiita ajue mara moja.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua toa_fedha(salio, kiasi):
+    kama kiasi &lt;= 0:
+        rusha KosaLaThamani(&quot;kiasi lazima kiwe zaidi ya sifuri&quot;)
+    kama kiasi &gt; salio:
+        rusha KosaLaThamani(&quot;salio halitoshi&quot;)
+    rudisha salio - kiasi
+
+jaribu:
+    toa_fedha(1000, 5000)
+shika KosaLaThamani iwe kosa:
+    andika(&quot;Imeshindikana:&quot;, kosa)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">toa_fedha</span>(salio, kiasi):
+    <span class="r-k">kama</span> kiasi &lt;= <span class="r-n">0</span>:
+        <span class="r-k">rusha</span> <span class="r-e">KosaLaThamani</span>(<span class="r-s">"kiasi lazima kiwe zaidi ya sifuri"</span>)
+    <span class="r-k">kama</span> kiasi &gt; salio:
+        <span class="r-k">rusha</span> <span class="r-e">KosaLaThamani</span>(<span class="r-s">"salio halitoshi"</span>)
+    <span class="r-k">rudisha</span> salio - kiasi
+
+<span class="r-k">jaribu</span>:
+    <span class="r-w">toa_fedha</span>(<span class="r-n">1000</span>, <span class="r-n">5000</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaThamani</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(<span class="r-s">"Imeshindikana:"</span>, kosa)</code></pre></div>
+
+<h2 id="yako">Makosa yako mwenyewe</h2>
+<p>Tengeneza aina yako ya kosa kwa darasa linalorithi <code>Kosa</code>. Hivyo wanaotumia msimbo wako
+wanaweza kulishika kwa jina lake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa KosaLaSalio(Kosa):
+    &quot;&quot;&quot;Hurushwa salio lisipotosha.&quot;&quot;&quot;
+
+    fafanua __anzisha__(binafsi, salio, kiasi):
+        mzazi().__anzisha__(f&quot;unahitaji {kiasi}, una {salio}&quot;)
+        binafsi.pungufu = kiasi - salio
+
+jaribu:
+    rusha KosaLaSalio(1000, 5000)
+shika KosaLaSalio iwe kosa:
+    andika(kosa)
+    andika(&quot;Pungufu:&quot;, kosa.pungufu)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">KosaLaSalio</span>(<span class="r-e">Kosa</span>):
+    <span class="r-s">"""Hurushwa salio lisipotosha."""</span>
+
+    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, salio, kiasi):
+        <span class="r-b">mzazi</span>().<span class="r-w">__anzisha__</span>(<span class="r-s">f"unahitaji {kiasi}, una {salio}"</span>)
+        <span class="r-v">binafsi</span>.pungufu = kiasi - salio
+
+<span class="r-k">jaribu</span>:
+    <span class="r-k">rusha</span> <span class="r-w">KosaLaSalio</span>(<span class="r-n">1000</span>, <span class="r-n">5000</span>)
+<span class="r-k">shika</span> KosaLaSalio <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa)
+    <span class="r-b">andika</span>(<span class="r-s">"Pungufu:"</span>, kosa.pungufu)</code></pre></div>
+
+<h2 id="chanzo">Kosa lililosababishwa na kosa jingine</h2>
+<p><code>rusha ... kutoka kosa</code> huunganisha kosa jipya na lile lililolisababisha, ili yote mawili yaonekane.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua soma_bei(maandishi_ya_bei):
+    jaribu:
+        rudisha namba(maandishi_ya_bei)
+    shika KosaLaThamani iwe kosa:
+        rusha KosaLaUtekelezaji(&quot;bei si sahihi&quot;) kutoka kosa
+
+jaribu:
+    soma_bei(&quot;mia&quot;)
+shika KosaLaUtekelezaji iwe kosa:
+    andika(kosa, &quot;- chanzo:&quot;, kosa.__chanzo__)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">soma_bei</span>(maandishi_ya_bei):
+    <span class="r-k">jaribu</span>:
+        <span class="r-k">rudisha</span> <span class="r-b">namba</span>(maandishi_ya_bei)
+    <span class="r-k">shika</span> <span class="r-e">KosaLaThamani</span> <span class="r-k">iwe</span> kosa:
+        <span class="r-k">rusha</span> <span class="r-e">KosaLaUtekelezaji</span>(<span class="r-s">"bei si sahihi"</span>) <span class="r-k">kutoka</span> kosa
+
+<span class="r-k">jaribu</span>:
+    <span class="r-w">soma_bei</span>(<span class="r-s">"mia"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaUtekelezaji</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa, <span class="r-s">"- chanzo:"</span>, kosa.__chanzo__)</code></pre></div>
+
+<h2 id="ukoo">Ukoo wa makosa</h2>
+<p>Makosa yamepangwa kama ukoo. Ukishika kosa la juu, unashika pia makosa yote yaliyo chini yake:
+kwa mfano <code>shika KosaLaUtafutaji</code> hushika <code>KosaLaFaharasa</code> na <code>KosaLaUfunguo</code>.</p>
+<ul class="ukoo"><li><a href="#KosaLaMsingi"><code>KosaLaMsingi</code></a><ul><li><a href="#KatizoLaKibodi"><code>KatizoLaKibodi</code></a></li><li><a href="#Kosa"><code>Kosa</code></a><ul><li><a href="#KosaLaAina"><code>KosaLaAina</code></a></li><li><a href="#KosaLaHesabu"><code>KosaLaHesabu</code></a><ul><li><a href="#KosaLaDesimali"><code>KosaLaDesimali</code></a></li><li><a href="#KosaLaKufurika"><code>KosaLaKufurika</code></a></li><li><a href="#KosaLaKugawaKwaSifuri"><code>KosaLaKugawaKwaSifuri</code></a></li></ul></li><li><a href="#KosaLaHifadhiYaMuda"><code>KosaLaHifadhiYaMuda</code></a></li><li><a href="#KosaLaJina"><code>KosaLaJina</code></a><ul><li><a href="#KosaLaKigeuHakijawekwa"><code>KosaLaKigeuHakijawekwa</code></a></li></ul></li><li><a href="#KosaLaKuleta"><code>KosaLaKuleta</code></a><ul><li><a href="#KosaLaModuliHaipo"><code>KosaLaModuliHaipo</code></a></li></ul></li><li><a href="#KosaLaKumbukumbu"><code>KosaLaKumbukumbu</code></a></li><li><a href="#KosaLaMfumo"><code>KosaLaMfumo</code></a><ul><li><a href="#KosaLaFailiHalipo"><code>KosaLaFailiHalipo</code></a></li><li><a href="#KosaLaFailiLipo"><code>KosaLaFailiLipo</code></a></li><li><a href="#KosaLaKukatizwa"><code>KosaLaKukatizwa</code></a></li><li><a href="#KosaLaKuzuiwa"><code>KosaLaKuzuiwa</code></a></li><li><a href="#KosaLaMchakatoHaupo"><code>KosaLaMchakatoHaupo</code></a></li><li><a href="#KosaLaMchakatoMtoto"><code>KosaLaMchakatoMtoto</code></a></li><li><a href="#KosaLaMudaKwisha"><code>KosaLaMudaKwisha</code></a></li><li><a href="#KosaLaMuunganisho"><code>KosaLaMuunganisho</code></a><ul><li><a href="#KosaLaBombaLililovunjika"><code>KosaLaBombaLililovunjika</code></a></li><li><a href="#KosaLaMuunganishoKuanzaUpya"><code>KosaLaMuunganishoKuanzaUpya</code></a></li><li><a href="#KosaLaMuunganishoKukataliwa"><code>KosaLaMuunganishoKukataliwa</code></a></li><li><a href="#KosaLaMuunganishoKusitishwa"><code>KosaLaMuunganishoKusitishwa</code></a></li></ul></li><li><a href="#KosaLaNiSaraka"><code>KosaLaNiSaraka</code></a></li><li><a href="#KosaLaRuhusa"><code>KosaLaRuhusa</code></a></li><li><a href="#KosaLaSiSaraka"><code>KosaLaSiSaraka</code></a></li></ul></li><li><a href="#KosaLaMwishoWaFaili"><code>KosaLaMwishoWaFaili</code></a></li><li><a href="#KosaLaNdaniYaMfumo"><code>KosaLaNdaniYaMfumo</code></a></li><li><a href="#KosaLaRejeo"><code>KosaLaRejeo</code></a></li><li><a href="#KosaLaSifa"><code>KosaLaSifa</code></a></li><li><a href="#KosaLaSintaksia"><code>KosaLaSintaksia</code></a><ul><li><a href="#KosaLaNafasi"><code>KosaLaNafasi</code></a><ul><li><a href="#KosaLaTabo"><code>KosaLaTabo</code></a></li></ul></li></ul></li><li><a href="#KosaLaThamani"><code>KosaLaThamani</code></a><ul><li><a href="#KosaLaUnicode"><code>KosaLaUnicode</code></a><ul><li><a href="#KosaLaKusimbaUnicode"><code>KosaLaKusimbaUnicode</code></a></li><li><a href="#KosaLaKusimbuaUnicode"><code>KosaLaKusimbuaUnicode</code></a></li><li><a href="#KosaLaKutafsiriUnicode"><code>KosaLaKutafsiriUnicode</code></a></li></ul></li></ul></li><li><a href="#KosaLaUtafutaji"><code>KosaLaUtafutaji</code></a><ul><li><a href="#KosaLaFaharasa"><code>KosaLaFaharasa</code></a></li><li><a href="#KosaLaUfunguo"><code>KosaLaUfunguo</code></a></li></ul></li><li><a href="#KosaLaUtekelezaji"><code>KosaLaUtekelezaji</code></a><ul><li><a href="#KosaLaHaijatekelezwa"><code>KosaLaHaijatekelezwa</code></a></li><li><a href="#KosaLaKufungaChatu"><code>KosaLaKufungaChatu</code></a></li><li><a href="#KosaLaKujirudia"><code>KosaLaKujirudia</code></a></li></ul></li><li><a href="#KosaLaUthibitisho"><code>KosaLaUthibitisho</code></a></li><li><a href="#KundiLaMakosa"><code>KundiLaMakosa</code></a></li><li><a href="#MwishoWaRudio"><code>MwishoWaRudio</code></a></li><li><a href="#MwishoWaRudioSambamba"><code>MwishoWaRudioSambamba</code></a></li><li><a href="#Onyo"><code>Onyo</code></a><ul><li><a href="#OnyoLaBaadaye"><code>OnyoLaBaadaye</code></a></li><li><a href="#OnyoLaBaiti"><code>OnyoLaBaiti</code></a></li><li><a href="#OnyoLaKuachwa"><code>OnyoLaKuachwa</code></a></li><li><a href="#OnyoLaKuachwaBaadaye"><code>OnyoLaKuachwaBaadaye</code></a></li><li><a href="#OnyoLaKuleta"><code>OnyoLaKuleta</code></a></li><li><a href="#OnyoLaMtumiaji"><code>OnyoLaMtumiaji</code></a></li><li><a href="#OnyoLaRasilimali"><code>OnyoLaRasilimali</code></a></li><li><a href="#OnyoLaSintaksia"><code>OnyoLaSintaksia</code></a></li><li><a href="#OnyoLaUnicode"><code>OnyoLaUnicode</code></a></li><li><a href="#OnyoLaUsimbaji"><code>OnyoLaUsimbaji</code></a></li><li><a href="#OnyoLaUtekelezaji"><code>OnyoLaUtekelezaji</code></a></li></ul></li></ul></li><li><a href="#KufungwaKwaKizalishi"><code>KufungwaKwaKizalishi</code></a></li><li><a href="#KundiLaMakosaYaMsingi"><code>KundiLaMakosaYaMsingi</code></a><ul><li><a href="#KundiLaMakosa"><code>KundiLaMakosa</code></a></li></ul></li><li><a href="#KutokaKwaMfumo"><code>KutokaKwaMfumo</code></a></li></ul></li></ul>
+
+<h2 id="orodha">Kila kosa na maana yake</h2>
+
+<h3>Makosa utakayokutana nayo mara nyingi</h3><p class="chipu"><a href="#KosaLaJina"><code>KosaLaJina</code></a><a href="#KosaLaAina"><code>KosaLaAina</code></a><a href="#KosaLaThamani"><code>KosaLaThamani</code></a><a href="#KosaLaFaharasa"><code>KosaLaFaharasa</code></a><a href="#KosaLaUfunguo"><code>KosaLaUfunguo</code></a><a href="#KosaLaSifa"><code>KosaLaSifa</code></a><a href="#KosaLaKugawaKwaSifuri"><code>KosaLaKugawaKwaSifuri</code></a><a href="#KosaLaSintaksia"><code>KosaLaSintaksia</code></a><a href="#KosaLaNafasi"><code>KosaLaNafasi</code></a><a href="#KosaLaFailiHalipo"><code>KosaLaFailiHalipo</code></a><a href="#KosaLaModuliHaipo"><code>KosaLaModuliHaipo</code></a><a href="#KosaLaKuleta"><code>KosaLaKuleta</code></a></p>
+<section class="neno" id="KosaLaJina"><h3><code>KosaLaJina</code><a class="nanga" href="#KosaLaJina" aria-label="Kiungo cha KosaLaJina">#</a></h3><p>Umetumia jina ambalo halijafafanuliwa. Mara nyingi ni kosa la tahajia, au kigeu kimetumika kabla ya kupewa thamani, au umesahau alama za nukuu kwenye maandishi. Kagua tahajia ya jina na uhakikishe limepewa thamani kabla ya kutumika.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    andika(jna)
+shika KosaLaJina iwe kosa:
+    andika(kosa)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">andika</span>(jna)
+<span class="r-k">shika</span> <span class="r-e">KosaLaJina</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaAina"><h3><code>KosaLaAina</code><a class="nanga" href="#KosaLaAina" aria-label="Kiungo cha KosaLaAina">#</a></h3><p>Umetumia kitu cha aina isiyofaa kwa kitendo hicho: kwa mfano kujumlisha maandishi na namba, au kuita kitu kisicho kazi. Geuza aina kwanza kwa <code>namba()</code> au <code>maandishi()</code>, au kagua kwamba umetoa hoja sahihi.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    andika(&quot;Umri: &quot; + 25)
+shika KosaLaAina iwe kosa:
+    andika(kosa)
+andika(&quot;Umri: &quot; + maandishi(25))">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Umri: "</span> + <span class="r-n">25</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaAina</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa)
+<span class="r-b">andika</span>(<span class="r-s">"Umri: "</span> + <span class="r-b">maandishi</span>(<span class="r-n">25</span>))</code></pre></div>
+</section>
+<section class="neno" id="KosaLaThamani"><h3><code>KosaLaThamani</code><a class="nanga" href="#KosaLaThamani" aria-label="Kiungo cha KosaLaThamani">#</a></h3><p>Aina ya kitu ni sahihi lakini thamani yake haifai: kwa mfano <code>namba(&quot;abc&quot;)</code>. Kagua thamani kabla ya kuitumia, au shika kosa hili unaposoma majibu ya mtumiaji.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    namba(&quot;kumi&quot;)
+shika KosaLaThamani:
+    andika(&quot;Tafadhali andika namba kwa tarakimu&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">namba</span>(<span class="r-s">"kumi"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaThamani</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Tafadhali andika namba kwa tarakimu"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaFaharasa"><h3><code>KosaLaFaharasa</code><a class="nanga" href="#KosaLaFaharasa" aria-label="Kiungo cha KosaLaFaharasa">#</a></h3><p>Umeomba nafasi ambayo haipo kwenye orodha, kifungu au maandishi. Nafasi huanzia 0, kwa hiyo orodha ya vitu vitatu ina nafasi 0, 1 na 2 tu. Kagua <code>urefu()</code> kabla ya kuomba.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="matunda = [&quot;embe&quot;, &quot;ndizi&quot;]
+jaribu:
+    andika(matunda[2])
+shika KosaLaFaharasa:
+    andika(&quot;Kuna matunda&quot;, urefu(matunda), &quot;tu&quot;)">Jaribu</button><pre><code>matunda = [<span class="r-s">"embe"</span>, <span class="r-s">"ndizi"</span>]
+<span class="r-k">jaribu</span>:
+    <span class="r-b">andika</span>(matunda[<span class="r-n">2</span>])
+<span class="r-k">shika</span> <span class="r-e">KosaLaFaharasa</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Kuna matunda"</span>, <span class="r-b">urefu</span>(matunda), <span class="r-s">"tu"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaUfunguo"><h3><code>KosaLaUfunguo</code><a class="nanga" href="#KosaLaUfunguo" aria-label="Kiungo cha KosaLaUfunguo">#</a></h3><p>Umeomba ufunguo ambao haumo kwenye kamusi. Tumia <code>kamusi.pata(ufunguo)</code> kupata Hakuna badala ya kosa, au uliza kwanza kwa <code>ufunguo katika kamusi</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="bei = {&quot;embe&quot;: 500}
+jaribu:
+    andika(bei[&quot;papai&quot;])
+shika KosaLaUfunguo:
+    andika(&quot;Papai halipo; bei ya kawaida ni&quot;, bei.pata(&quot;papai&quot;, 0))">Jaribu</button><pre><code>bei = {<span class="r-s">"embe"</span>: <span class="r-n">500</span>}
+<span class="r-k">jaribu</span>:
+    <span class="r-b">andika</span>(bei[<span class="r-s">"papai"</span>])
+<span class="r-k">shika</span> <span class="r-e">KosaLaUfunguo</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Papai halipo; bei ya kawaida ni"</span>, bei.<span class="r-w">pata</span>(<span class="r-s">"papai"</span>, <span class="r-n">0</span>))</code></pre></div>
+</section>
+<section class="neno" id="KosaLaSifa"><h3><code>KosaLaSifa</code><a class="nanga" href="#KosaLaSifa" aria-label="Kiungo cha KosaLaSifa">#</a></h3><p>Umeomba sifa au njia ambayo kitu hicho hakina. Mara nyingi ni kosa la tahajia, au kigeu kina aina tofauti na unayodhani (kwa mfano ni Hakuna). Tumia <code>msaada(kitu)</code> kuona sifa zake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    &quot;neno&quot;.ongeza(&quot;x&quot;)
+shika KosaLaSifa iwe kosa:
+    andika(kosa)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-s">"neno"</span>.<span class="r-w">ongeza</span>(<span class="r-s">"x"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaSifa</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaKugawaKwaSifuri"><h3><code>KosaLaKugawaKwaSifuri</code><a class="nanga" href="#KosaLaKugawaKwaSifuri" aria-label="Kiungo cha KosaLaKugawaKwaSifuri">#</a></h3><p>Umegawa namba kwa sifuri, jambo lisilowezekana kihisabati. Kagua kwamba kigawanyo si sifuri kabla ya kugawa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="watu = 0
+jaribu:
+    andika(1000 / watu)
+shika KosaLaKugawaKwaSifuri:
+    andika(&quot;Hakuna watu wa kugawia&quot;)">Jaribu</button><pre><code>watu = <span class="r-n">0</span>
+<span class="r-k">jaribu</span>:
+    <span class="r-b">andika</span>(<span class="r-n">1000</span> / watu)
+<span class="r-k">shika</span> <span class="r-e">KosaLaKugawaKwaSifuri</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Hakuna watu wa kugawia"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaSintaksia"><h3><code>KosaLaSintaksia</code><a class="nanga" href="#KosaLaSintaksia" aria-label="Kiungo cha KosaLaSintaksia">#</a></h3><p>Msimbo haujaandikwa kwa kufuata kanuni za lugha, kwa hiyo hauwezi kuendeshwa kabisa: kwa mfano umesahau nukta-pacha <code>:</code> mwishoni mwa <code>kama</code>, mabano hayajafungwa, au alama za nukuu hazijafungwa. Angalia mstari uliotajwa na ule ulio juu yake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    tekeleza(&quot;kama 5 &gt; 3\n    andika(1)&quot;)
+shika KosaLaSintaksia iwe kosa:
+    andika(&quot;Kosa la sintaksia limeshikwa&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">tekeleza</span>(<span class="r-s">"kama 5 &gt; 3\n    andika(1)"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaSintaksia</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(<span class="r-s">"Kosa la sintaksia limeshikwa"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaNafasi"><h3><code>KosaLaNafasi</code><a class="nanga" href="#KosaLaNafasi" aria-label="Kiungo cha KosaLaNafasi">#</a></h3><p>Mistari haijasogezwa ndani ipasavyo. Mistari iliyo chini ya <code>kama</code>, <code>kwa</code>, <code>wakati</code>, <code>fafanua</code> au <code>darasa</code> lazima isogezwe ndani kwa nafasi sawa (kawaida nafasi nne).</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    tekeleza(&quot;kama Kweli:\nandika(1)&quot;)
+shika KosaLaNafasi:
+    andika(&quot;Mstari wa pili ulipaswa kusogezwa ndani&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">tekeleza</span>(<span class="r-s">"kama Kweli:\nandika(1)"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaNafasi</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Mstari wa pili ulipaswa kusogezwa ndani"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaFailiHalipo"><h3><code>KosaLaFailiHalipo</code><a class="nanga" href="#KosaLaFailiHalipo" aria-label="Kiungo cha KosaLaFailiHalipo">#</a></h3><p>Faili au saraka uliyotaja haipo. Kagua tahajia ya jina na mahali faili lilipo, au unda faili kwanza.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    fungua(&quot;halipo.txt&quot;)
+shika KosaLaFailiHalipo:
+    andika(&quot;Faili hilo halipo&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">fungua</span>(<span class="r-s">"halipo.txt"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaFailiHalipo</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Faili hilo halipo"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaModuliHaipo"><h3><code>KosaLaModuliHaipo</code><a class="nanga" href="#KosaLaModuliHaipo" aria-label="Kiungo cha KosaLaModuliHaipo">#</a></h3><p>Moduli uliyotaka kuleta haipatikani. Kagua tahajia ya jina lake, hakikisha faili lake la <code>.sw</code> liko kwenye saraka ileile, au sakinisha maktaba hiyo kwanza.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    leta moduli_isiyopo
+shika KosaLaModuliHaipo:
+    andika(&quot;Moduli hiyo haipo&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-k">leta</span> moduli_isiyopo
+<span class="r-k">shika</span> <span class="r-e">KosaLaModuliHaipo</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Moduli hiyo haipo"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaKuleta"><h3><code>KosaLaKuleta</code><a class="nanga" href="#KosaLaKuleta" aria-label="Kiungo cha KosaLaKuleta">#</a></h3><p>Kuleta moduli au jina kumeshindikana: jina uliloomba halimo kwenye moduli hiyo, au moduli ina kosa ndani yake. Kagua tahajia ya jina unaloleta.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    kutoka hisabati leta halipo
+shika KosaLaKuleta:
+    andika(&quot;Jina hilo halimo kwenye hisabati&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-k">kutoka</span> hisabati <span class="r-k">leta</span> halipo
+<span class="r-k">shika</span> <span class="r-e">KosaLaKuleta</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Jina hilo halimo kwenye hisabati"</span>)</code></pre></div>
+</section>
+<h3>Makosa mengine</h3><p class="chipu"><a href="#Kosa"><code>Kosa</code></a><a href="#KosaLaMsingi"><code>KosaLaMsingi</code></a><a href="#KosaLaTabo"><code>KosaLaTabo</code></a><a href="#KosaLaFailiLipo"><code>KosaLaFailiLipo</code></a><a href="#KosaLaRuhusa"><code>KosaLaRuhusa</code></a><a href="#KosaLaNiSaraka"><code>KosaLaNiSaraka</code></a><a href="#KosaLaSiSaraka"><code>KosaLaSiSaraka</code></a><a href="#KosaLaMfumo"><code>KosaLaMfumo</code></a><a href="#KosaLaUthibitisho"><code>KosaLaUthibitisho</code></a><a href="#KosaLaHaijatekelezwa"><code>KosaLaHaijatekelezwa</code></a><a href="#KosaLaKujirudia"><code>KosaLaKujirudia</code></a><a href="#KosaLaKigeuHakijawekwa"><code>KosaLaKigeuHakijawekwa</code></a><a href="#KosaLaUtekelezaji"><code>KosaLaUtekelezaji</code></a><a href="#KosaLaHesabu"><code>KosaLaHesabu</code></a><a href="#KosaLaKufurika"><code>KosaLaKufurika</code></a><a href="#KosaLaDesimali"><code>KosaLaDesimali</code></a><a href="#KosaLaUtafutaji"><code>KosaLaUtafutaji</code></a><a href="#KosaLaMwishoWaFaili"><code>KosaLaMwishoWaFaili</code></a><a href="#KosaLaKumbukumbu"><code>KosaLaKumbukumbu</code></a><a href="#KosaLaMudaKwisha"><code>KosaLaMudaKwisha</code></a><a href="#KosaLaMuunganisho"><code>KosaLaMuunganisho</code></a><a href="#KosaLaMuunganishoKukataliwa"><code>KosaLaMuunganishoKukataliwa</code></a><a href="#KosaLaMuunganishoKusitishwa"><code>KosaLaMuunganishoKusitishwa</code></a><a href="#KosaLaMuunganishoKuanzaUpya"><code>KosaLaMuunganishoKuanzaUpya</code></a><a href="#KosaLaBombaLililovunjika"><code>KosaLaBombaLililovunjika</code></a><a href="#KosaLaKuzuiwa"><code>KosaLaKuzuiwa</code></a><a href="#KosaLaKukatizwa"><code>KosaLaKukatizwa</code></a><a href="#KosaLaMchakatoMtoto"><code>KosaLaMchakatoMtoto</code></a><a href="#KosaLaMchakatoHaupo"><code>KosaLaMchakatoHaupo</code></a><a href="#KosaLaHifadhiYaMuda"><code>KosaLaHifadhiYaMuda</code></a><a href="#KosaLaRejeo"><code>KosaLaRejeo</code></a><a href="#KosaLaNdaniYaMfumo"><code>KosaLaNdaniYaMfumo</code></a><a href="#KosaLaKufungaChatu"><code>KosaLaKufungaChatu</code></a><a href="#KosaLaUnicode"><code>KosaLaUnicode</code></a><a href="#KosaLaKusimbuaUnicode"><code>KosaLaKusimbuaUnicode</code></a><a href="#KosaLaKusimbaUnicode"><code>KosaLaKusimbaUnicode</code></a><a href="#KosaLaKutafsiriUnicode"><code>KosaLaKutafsiriUnicode</code></a><a href="#KundiLaMakosa"><code>KundiLaMakosa</code></a><a href="#KundiLaMakosaYaMsingi"><code>KundiLaMakosaYaMsingi</code></a><a href="#MwishoWaRudio"><code>MwishoWaRudio</code></a><a href="#MwishoWaRudioSambamba"><code>MwishoWaRudioSambamba</code></a><a href="#KufungwaKwaKizalishi"><code>KufungwaKwaKizalishi</code></a><a href="#KatizoLaKibodi"><code>KatizoLaKibodi</code></a><a href="#KutokaKwaMfumo"><code>KutokaKwaMfumo</code></a></p>
+<section class="neno" id="Kosa"><h3><code>Kosa</code><a class="nanga" href="#Kosa" aria-label="Kiungo cha Kosa">#</a></h3><p>Mzazi wa makosa yote ya kawaida. Ukiandika <code>shika Kosa:</code> unashika karibu kosa lolote linaloweza kutokea kwenye programu. Makosa yako mwenyewe yarithi kutoka hapa.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa KosaLaSalio(Kosa):
+    pita
+
+jaribu:
+    rusha KosaLaSalio(&quot;salio halitoshi&quot;)
+shika Kosa iwe kosa:
+    andika(&quot;Limeshikwa:&quot;, kosa)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">KosaLaSalio</span>(<span class="r-e">Kosa</span>):
+    <span class="r-k">pita</span>
+
+<span class="r-k">jaribu</span>:
+    <span class="r-k">rusha</span> <span class="r-w">KosaLaSalio</span>(<span class="r-s">"salio halitoshi"</span>)
+<span class="r-k">shika</span> <span class="r-e">Kosa</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(<span class="r-s">"Limeshikwa:"</span>, kosa)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaMsingi"><h3><code>KosaLaMsingi</code><a class="nanga" href="#KosaLaMsingi" aria-label="Kiungo cha KosaLaMsingi">#</a></h3><p>Mzazi wa makosa yote kabisa, yakiwemo yale ya kusimamisha programu (KutokaKwaMfumo na KatizoLaKibodi). Kwa kawaida usilishike hili; shika <code>Kosa</code> badala yake.</p>
+</section>
+<section class="neno" id="KosaLaTabo"><h3><code>KosaLaTabo</code><a class="nanga" href="#KosaLaTabo" aria-label="Kiungo cha KosaLaTabo">#</a></h3><p>Umechanganya tabo na nafasi katika kusogeza mistari ndani. Tumia nafasi tu (nne kwa kila ngazi) katika faili zima.</p>
+</section>
+<section class="neno" id="KosaLaFailiLipo"><h3><code>KosaLaFailiLipo</code><a class="nanga" href="#KosaLaFailiLipo" aria-label="Kiungo cha KosaLaFailiLipo">#</a></h3><p>Umejaribu kuunda faili au saraka ambayo tayari ipo, kwa mfano kwa hali ya "unda". Chagua jina jingine au tumia hali ya "andika" kama unataka kuliandika upya.</p>
+</section>
+<section class="neno" id="KosaLaRuhusa"><h3><code>KosaLaRuhusa</code><a class="nanga" href="#KosaLaRuhusa" aria-label="Kiungo cha KosaLaRuhusa">#</a></h3><p>Huna ruhusa ya kusoma, kuandika au kufuta faili au saraka hiyo. Kagua ruhusa zake au chagua mahali pengine.</p>
+</section>
+<section class="neno" id="KosaLaNiSaraka"><h3><code>KosaLaNiSaraka</code><a class="nanga" href="#KosaLaNiSaraka" aria-label="Kiungo cha KosaLaNiSaraka">#</a></h3><p>Umejaribu kufungua saraka kana kwamba ni faili. Taja faili lililo ndani ya saraka hiyo.</p>
+</section>
+<section class="neno" id="KosaLaSiSaraka"><h3><code>KosaLaSiSaraka</code><a class="nanga" href="#KosaLaSiSaraka" aria-label="Kiungo cha KosaLaSiSaraka">#</a></h3><p>Umetumia faili mahali panapohitaji saraka, kwa mfano kuorodhesha vilivyomo ndani yake.</p>
+</section>
+<section class="neno" id="KosaLaMfumo"><h3><code>KosaLaMfumo</code><a class="nanga" href="#KosaLaMfumo" aria-label="Kiungo cha KosaLaMfumo">#</a></h3><p>Mzazi wa makosa yanayotoka kwenye mfumo wa kompyuta: faili, saraka, mtandao na ruhusa. Ukilishika hili unashika pia KosaLaFailiHalipo, KosaLaRuhusa na ndugu zake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    fungua(&quot;halipo.txt&quot;)
+shika KosaLaMfumo:
+    andika(&quot;Tatizo la faili au mfumo&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">fungua</span>(<span class="r-s">"halipo.txt"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaMfumo</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Tatizo la faili au mfumo"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaUthibitisho"><h3><code>KosaLaUthibitisho</code><a class="nanga" href="#KosaLaUthibitisho" aria-label="Kiungo cha KosaLaUthibitisho">#</a></h3><p>Sharti la <code>thibitisha</code> halikuwa kweli. Maana yake msimbo haufanyi ulivyotarajia; soma ujumbe wa kosa na ukague thamani zilizohusika.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    thibitisha 2 + 2 == 5, &quot;hesabu si sahihi&quot;
+shika KosaLaUthibitisho iwe kosa:
+    andika(kosa)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-k">thibitisha</span> <span class="r-n">2</span> + <span class="r-n">2</span> == <span class="r-n">5</span>, <span class="r-s">"hesabu si sahihi"</span>
+<span class="r-k">shika</span> <span class="r-e">KosaLaUthibitisho</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaHaijatekelezwa"><h3><code>KosaLaHaijatekelezwa</code><a class="nanga" href="#KosaLaHaijatekelezwa" aria-label="Kiungo cha KosaLaHaijatekelezwa">#</a></h3><p>Njia hii bado haijaandikwa. Madarasa mama huirusha kwenye njia ambazo madarasa yanayorithi yanatakiwa kuziandika wenyewe.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Umbo:
+    fafanua eneo(binafsi):
+        rusha KosaLaHaijatekelezwa(&quot;kila umbo liandike eneo lake&quot;)
+
+jaribu:
+    Umbo().eneo()
+shika KosaLaHaijatekelezwa iwe kosa:
+    andika(kosa)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Umbo</span>:
+    <span class="r-k">fafanua</span> <span class="r-f">eneo</span>(<span class="r-v">binafsi</span>):
+        <span class="r-k">rusha</span> <span class="r-e">KosaLaHaijatekelezwa</span>(<span class="r-s">"kila umbo liandike eneo lake"</span>)
+
+<span class="r-k">jaribu</span>:
+    <span class="r-w">Umbo</span>().<span class="r-w">eneo</span>()
+<span class="r-k">shika</span> <span class="r-e">KosaLaHaijatekelezwa</span> <span class="r-k">iwe</span> kosa:
+    <span class="r-b">andika</span>(kosa)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaKujirudia"><h3><code>KosaLaKujirudia</code><a class="nanga" href="#KosaLaKujirudia" aria-label="Kiungo cha KosaLaKujirudia">#</a></h3><p>Kazi imejiita yenyewe mara nyingi mno bila kufika mwisho. Hakikisha kazi inayojiita ina sharti la kusimama, na kila wito unalikaribia sharti hilo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua shuka(n):
+    rudisha shuka(n + 1)
+
+jaribu:
+    shuka(1)
+shika KosaLaKujirudia:
+    andika(&quot;Kazi ilijiita bila kikomo&quot;)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">shuka</span>(n):
+    <span class="r-k">rudisha</span> <span class="r-w">shuka</span>(n + <span class="r-n">1</span>)
+
+<span class="r-k">jaribu</span>:
+    <span class="r-w">shuka</span>(<span class="r-n">1</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaKujirudia</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Kazi ilijiita bila kikomo"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaKigeuHakijawekwa"><h3><code>KosaLaKigeuHakijawekwa</code><a class="nanga" href="#KosaLaKigeuHakijawekwa" aria-label="Kiungo cha KosaLaKigeuHakijawekwa">#</a></h3><p>Ndani ya kazi, umetumia kigeu cha ndani kabla ya kukipa thamani. Mara nyingi hutokea unapobadilisha kigeu cha nje ndani ya kazi bila kutangaza <code>kiulimwengu</code> au <code>ya_nje</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="idadi = 0
+
+fafanua ongeza():
+    idadi = idadi + 1
+
+jaribu:
+    ongeza()
+shika KosaLaKigeuHakijawekwa:
+    andika(&quot;Tangaza: kiulimwengu idadi&quot;)">Jaribu</button><pre><code>idadi = <span class="r-n">0</span>
+
+<span class="r-k">fafanua</span> <span class="r-f">ongeza</span>():
+    idadi = idadi + <span class="r-n">1</span>
+
+<span class="r-k">jaribu</span>:
+    <span class="r-w">ongeza</span>()
+<span class="r-k">shika</span> <span class="r-e">KosaLaKigeuHakijawekwa</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Tangaza: kiulimwengu idadi"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaUtekelezaji"><h3><code>KosaLaUtekelezaji</code><a class="nanga" href="#KosaLaUtekelezaji" aria-label="Kiungo cha KosaLaUtekelezaji">#</a></h3><p>Kosa lililotokea wakati programu inaendeshwa ambalo halimo katika makundi mengine. Soma ujumbe wake kujua kilichotokea.</p>
+</section>
+<section class="neno" id="KosaLaHesabu"><h3><code>KosaLaHesabu</code><a class="nanga" href="#KosaLaHesabu" aria-label="Kiungo cha KosaLaHesabu">#</a></h3><p>Mzazi wa makosa ya hesabu: KosaLaKugawaKwaSifuri, KosaLaKufurika na KosaLaDesimali.</p>
+</section>
+<section class="neno" id="KosaLaKufurika"><h3><code>KosaLaKufurika</code><a class="nanga" href="#KosaLaKufurika" aria-label="Kiungo cha KosaLaKufurika">#</a></h3><p>Jibu la hesabu ni kubwa mno kuweza kuhifadhiwa kama namba ya desimali.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    andika(10.0 ** 1000)
+shika KosaLaKufurika:
+    andika(&quot;Namba ni kubwa mno&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-b">andika</span>(<span class="r-n">10.0</span> ** <span class="r-n">1000</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaKufurika</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Namba ni kubwa mno"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaDesimali"><h3><code>KosaLaDesimali</code><a class="nanga" href="#KosaLaDesimali" aria-label="Kiungo cha KosaLaDesimali">#</a></h3><p>Kosa la hesabu za namba za desimali. Hutokea kwa nadra sana.</p>
+</section>
+<section class="neno" id="KosaLaUtafutaji"><h3><code>KosaLaUtafutaji</code><a class="nanga" href="#KosaLaUtafutaji" aria-label="Kiungo cha KosaLaUtafutaji">#</a></h3><p>Mzazi wa KosaLaFaharasa na KosaLaUfunguo: kitu ulichotafuta kwenye mkusanyiko hakimo.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    [1, 2][5]
+shika KosaLaUtafutaji:
+    andika(&quot;Hakimo&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    [<span class="r-n">1</span>, <span class="r-n">2</span>][<span class="r-n">5</span>]
+<span class="r-k">shika</span> <span class="r-e">KosaLaUtafutaji</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Hakimo"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaMwishoWaFaili"><h3><code>KosaLaMwishoWaFaili</code><a class="nanga" href="#KosaLaMwishoWaFaili" aria-label="Kiungo cha KosaLaMwishoWaFaili">#</a></h3><p><code>ingiza()</code> imefika mwisho wa maingizo bila kupata chochote cha kusoma, kwa mfano mtumiaji amefunga maingizo.</p>
+</section>
+<section class="neno" id="KosaLaKumbukumbu"><h3><code>KosaLaKumbukumbu</code><a class="nanga" href="#KosaLaKumbukumbu" aria-label="Kiungo cha KosaLaKumbukumbu">#</a></h3><p>Kumbukumbu ya kompyuta imeisha. Programu inajaribu kuhifadhi data nyingi mno kwa pamoja; ichakate kidogo kidogo.</p>
+</section>
+<section class="neno" id="KosaLaMudaKwisha"><h3><code>KosaLaMudaKwisha</code><a class="nanga" href="#KosaLaMudaKwisha" aria-label="Kiungo cha KosaLaMudaKwisha">#</a></h3><p>Kitendo kimechukua muda mrefu kuliko uliowekwa, kwa mfano kusubiri jibu la mtandao. Jaribu tena au ongeza muda wa kusubiri.</p>
+</section>
+<section class="neno" id="KosaLaMuunganisho"><h3><code>KosaLaMuunganisho</code><a class="nanga" href="#KosaLaMuunganisho" aria-label="Kiungo cha KosaLaMuunganisho">#</a></h3><p>Mzazi wa makosa ya muunganisho wa mtandao. Kagua kwamba mtandao upo na anwani ni sahihi.</p>
+</section>
+<section class="neno" id="KosaLaMuunganishoKukataliwa"><h3><code>KosaLaMuunganishoKukataliwa</code><a class="nanga" href="#KosaLaMuunganishoKukataliwa" aria-label="Kiungo cha KosaLaMuunganishoKukataliwa">#</a></h3><p>Kompyuta ya upande wa pili imekataa muunganisho. Mara nyingi huduma haijawashwa au namba ya mlango si sahihi.</p>
+</section>
+<section class="neno" id="KosaLaMuunganishoKusitishwa"><h3><code>KosaLaMuunganishoKusitishwa</code><a class="nanga" href="#KosaLaMuunganishoKusitishwa" aria-label="Kiungo cha KosaLaMuunganishoKusitishwa">#</a></h3><p>Muunganisho umesitishwa na upande wako kabla ya kazi kukamilika.</p>
+</section>
+<section class="neno" id="KosaLaMuunganishoKuanzaUpya"><h3><code>KosaLaMuunganishoKuanzaUpya</code><a class="nanga" href="#KosaLaMuunganishoKuanzaUpya" aria-label="Kiungo cha KosaLaMuunganishoKuanzaUpya">#</a></h3><p>Upande wa pili umekata muunganisho ghafla. Jaribu kuunganisha tena.</p>
+</section>
+<section class="neno" id="KosaLaBombaLililovunjika"><h3><code>KosaLaBombaLililovunjika</code><a class="nanga" href="#KosaLaBombaLililovunjika" aria-label="Kiungo cha KosaLaBombaLililovunjika">#</a></h3><p>Umejaribu kuandika kwenye muunganisho ambao upande wa pili umeshaufunga.</p>
+</section>
+<section class="neno" id="KosaLaKuzuiwa"><h3><code>KosaLaKuzuiwa</code><a class="nanga" href="#KosaLaKuzuiwa" aria-label="Kiungo cha KosaLaKuzuiwa">#</a></h3><p>Kitendo kingelazimika kusubiri, lakini kitu hicho kimewekwa kisisubiri.</p>
+</section>
+<section class="neno" id="KosaLaKukatizwa"><h3><code>KosaLaKukatizwa</code><a class="nanga" href="#KosaLaKukatizwa" aria-label="Kiungo cha KosaLaKukatizwa">#</a></h3><p>Wito wa mfumo umekatizwa na ishara kutoka nje kabla ya kukamilika.</p>
+</section>
+<section class="neno" id="KosaLaMchakatoMtoto"><h3><code>KosaLaMchakatoMtoto</code><a class="nanga" href="#KosaLaMchakatoMtoto" aria-label="Kiungo cha KosaLaMchakatoMtoto">#</a></h3><p>Kitendo juu ya programu nyingine iliyoanzishwa na programu yako kimeshindikana.</p>
+</section>
+<section class="neno" id="KosaLaMchakatoHaupo"><h3><code>KosaLaMchakatoHaupo</code><a class="nanga" href="#KosaLaMchakatoHaupo" aria-label="Kiungo cha KosaLaMchakatoHaupo">#</a></h3><p>Programu (mchakato) uliyoitaja haipo au imeshamalizika.</p>
+</section>
+<section class="neno" id="KosaLaHifadhiYaMuda"><h3><code>KosaLaHifadhiYaMuda</code><a class="nanga" href="#KosaLaHifadhiYaMuda" aria-label="Kiungo cha KosaLaHifadhiYaMuda">#</a></h3><p>Kitendo juu ya hifadhi ya muda ya baiti hakikuwezekana, kwa mfano kubadilisha ukubwa wake wakati bado inatumika.</p>
+</section>
+<section class="neno" id="KosaLaRejeo"><h3><code>KosaLaRejeo</code><a class="nanga" href="#KosaLaRejeo" aria-label="Kiungo cha KosaLaRejeo">#</a></h3><p>Umetumia rejeo dhaifu la kitu ambacho kimeshaondolewa kwenye kumbukumbu.</p>
+</section>
+<section class="neno" id="KosaLaNdaniYaMfumo"><h3><code>KosaLaNdaniYaMfumo</code><a class="nanga" href="#KosaLaNdaniYaMfumo" aria-label="Kiungo cha KosaLaNdaniYaMfumo">#</a></h3><p>Kosa la ndani la injini ya lugha yenyewe, si la programu yako. Likitokea, toa taarifa kwa watengenezaji wa Chatu.</p>
+</section>
+<section class="neno" id="KosaLaKufungaChatu"><h3><code>KosaLaKufungaChatu</code><a class="nanga" href="#KosaLaKufungaChatu" aria-label="Kiungo cha KosaLaKufungaChatu">#</a></h3><p>Kitendo kimejaribiwa wakati injini ya lugha inajifunga, kwa hiyo hakikuwezekana.</p>
+</section>
+<section class="neno" id="KosaLaUnicode"><h3><code>KosaLaUnicode</code><a class="nanga" href="#KosaLaUnicode" aria-label="Kiungo cha KosaLaUnicode">#</a></h3><p>Mzazi wa makosa ya kusimba na kusimbua maandishi ya Unicode.</p>
+</section>
+<section class="neno" id="KosaLaKusimbuaUnicode"><h3><code>KosaLaKusimbuaUnicode</code><a class="nanga" href="#KosaLaKusimbuaUnicode" aria-label="Kiungo cha KosaLaKusimbuaUnicode">#</a></h3><p>Baiti hazikuweza kugeuzwa kuwa maandishi kwa usimbaji uliotajwa. Mara nyingi faili limehifadhiwa kwa usimbaji tofauti; taja <code>usimbaji=</code> sahihi unapolifungua.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    b&quot;\xff&quot;.simbua(&quot;utf-8&quot;)
+shika KosaLaKusimbuaUnicode:
+    andika(&quot;Baiti hizi si za UTF-8&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-s">b"\xff"</span>.<span class="r-w">simbua</span>(<span class="r-s">"utf-8"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaKusimbuaUnicode</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Baiti hizi si za UTF-8"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaKusimbaUnicode"><h3><code>KosaLaKusimbaUnicode</code><a class="nanga" href="#KosaLaKusimbaUnicode" aria-label="Kiungo cha KosaLaKusimbaUnicode">#</a></h3><p>Maandishi hayakuweza kugeuzwa kuwa baiti kwa usimbaji uliotajwa, kwa sababu yana herufi ambazo usimbaji huo hauna.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    &quot;café&quot;.simba(&quot;ascii&quot;)
+shika KosaLaKusimbaUnicode:
+    andika(&quot;ASCII haina herufi é&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-s">"café"</span>.<span class="r-w">simba</span>(<span class="r-s">"ascii"</span>)
+<span class="r-k">shika</span> <span class="r-e">KosaLaKusimbaUnicode</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"ASCII haina herufi é"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KosaLaKutafsiriUnicode"><h3><code>KosaLaKutafsiriUnicode</code><a class="nanga" href="#KosaLaKutafsiriUnicode" aria-label="Kiungo cha KosaLaKutafsiriUnicode">#</a></h3><p>Kosa la Unicode lililotokea wakati wa kubadilisha herufi kwa jedwali la tafsiri.</p>
+</section>
+<section class="neno" id="KundiLaMakosa"><h3><code>KundiLaMakosa</code><a class="nanga" href="#KundiLaMakosa" aria-label="Kiungo cha KundiLaMakosa">#</a></h3><p>Hubeba makosa kadhaa yaliyotokea kwa pamoja, kwa mfano kutoka kazi nyingi za sambamba. Hushikwa kwa <code>shika*</code>.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="jaribu:
+    rusha KundiLaMakosa(&quot;mengi&quot;, [KosaLaThamani(&quot;a&quot;), KosaLaAina(&quot;b&quot;)])
+shika* KosaLaThamani iwe kundi:
+    andika(&quot;Makosa ya thamani:&quot;, urefu(kundi.makosa))
+shika* KosaLaAina:
+    andika(&quot;Kuna kosa la aina pia&quot;)">Jaribu</button><pre><code><span class="r-k">jaribu</span>:
+    <span class="r-k">rusha</span> <span class="r-e">KundiLaMakosa</span>(<span class="r-s">"mengi"</span>, [<span class="r-e">KosaLaThamani</span>(<span class="r-s">"a"</span>), <span class="r-e">KosaLaAina</span>(<span class="r-s">"b"</span>)])
+<span class="r-k">shika</span>* <span class="r-e">KosaLaThamani</span> <span class="r-k">iwe</span> kundi:
+    <span class="r-b">andika</span>(<span class="r-s">"Makosa ya thamani:"</span>, <span class="r-b">urefu</span>(kundi.makosa))
+<span class="r-k">shika</span>* <span class="r-e">KosaLaAina</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Kuna kosa la aina pia"</span>)</code></pre></div>
+</section>
+<section class="neno" id="KundiLaMakosaYaMsingi"><h3><code>KundiLaMakosaYaMsingi</code><a class="nanga" href="#KundiLaMakosaYaMsingi" aria-label="Kiungo cha KundiLaMakosaYaMsingi">#</a></h3><p>Kama KundiLaMakosa, lakini linaweza kubeba pia makosa ya msingi kama KatizoLaKibodi.</p>
+</section>
+<section class="neno" id="MwishoWaRudio"><h3><code>MwishoWaRudio</code><a class="nanga" href="#MwishoWaRudio" aria-label="Kiungo cha MwishoWaRudio">#</a></h3><p>Kirudio hakina kitu kingine cha kutoa. Kitanzi cha <code>kwa</code> hulishika lenyewe; utaliona tu ukitumia <code>kifuatacho()</code> moja kwa moja.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="kirudio = rudia([])
+jaribu:
+    kifuatacho(kirudio)
+shika MwishoWaRudio:
+    andika(&quot;Vitu vimeisha&quot;)">Jaribu</button><pre><code>kirudio = <span class="r-b">rudia</span>([])
+<span class="r-k">jaribu</span>:
+    <span class="r-b">kifuatacho</span>(kirudio)
+<span class="r-k">shika</span> <span class="r-e">MwishoWaRudio</span>:
+    <span class="r-b">andika</span>(<span class="r-s">"Vitu vimeisha"</span>)</code></pre></div>
+</section>
+<section class="neno" id="MwishoWaRudioSambamba"><h3><code>MwishoWaRudioSambamba</code><a class="nanga" href="#MwishoWaRudioSambamba" aria-label="Kiungo cha MwishoWaRudioSambamba">#</a></h3><p>Kama MwishoWaRudio, lakini kwa kirudio cha sambamba.</p>
+</section>
+<section class="neno" id="KufungwaKwaKizalishi"><h3><code>KufungwaKwaKizalishi</code><a class="nanga" href="#KufungwaKwaKizalishi" aria-label="Kiungo cha KufungwaKwaKizalishi">#</a></h3><p>Hurushwa ndani ya kizalishi kinapofungwa kabla ya kumaliza, ili kipate nafasi ya kusafisha.</p>
+</section>
+<section class="neno" id="KatizoLaKibodi"><h3><code>KatizoLaKibodi</code><a class="nanga" href="#KatizoLaKibodi" aria-label="Kiungo cha KatizoLaKibodi">#</a></h3><p>Mtumiaji amebonyeza Ctrl+C kusimamisha programu. Unaweza kulishika ili kuaga vizuri au kuhifadhi kazi kabla ya kutoka.</p>
+</section>
+<section class="neno" id="KutokaKwaMfumo"><h3><code>KutokaKwaMfumo</code><a class="nanga" href="#KutokaKwaMfumo" aria-label="Kiungo cha KutokaKwaMfumo">#</a></h3><p>Hurushwa na <code>toka()</code> kumaliza programu. Si kosa halisi; kwa kawaida halishikwi.</p>
+</section>
+<h3 id="maonyo">Maonyo</h3><p class="chipu"><a href="#Onyo"><code>Onyo</code></a><a href="#OnyoLaMtumiaji"><code>OnyoLaMtumiaji</code></a><a href="#OnyoLaKuachwa"><code>OnyoLaKuachwa</code></a><a href="#OnyoLaKuachwaBaadaye"><code>OnyoLaKuachwaBaadaye</code></a><a href="#OnyoLaBaadaye"><code>OnyoLaBaadaye</code></a><a href="#OnyoLaSintaksia"><code>OnyoLaSintaksia</code></a><a href="#OnyoLaUtekelezaji"><code>OnyoLaUtekelezaji</code></a><a href="#OnyoLaRasilimali"><code>OnyoLaRasilimali</code></a><a href="#OnyoLaKuleta"><code>OnyoLaKuleta</code></a><a href="#OnyoLaUnicode"><code>OnyoLaUnicode</code></a><a href="#OnyoLaBaiti"><code>OnyoLaBaiti</code></a><a href="#OnyoLaUsimbaji"><code>OnyoLaUsimbaji</code></a></p>
+<section class="neno" id="Onyo"><h3><code>Onyo</code><a class="nanga" href="#Onyo" aria-label="Kiungo cha Onyo">#</a></h3><p>Mzazi wa maonyo yote. Onyo si kosa: programu huendelea, lakini unajulishwa jambo linalostahili kuangaliwa.</p>
+</section>
+<section class="neno" id="OnyoLaMtumiaji"><h3><code>OnyoLaMtumiaji</code><a class="nanga" href="#OnyoLaMtumiaji" aria-label="Kiungo cha OnyoLaMtumiaji">#</a></h3><p>Onyo la kawaida linalotolewa na msimbo wa mtumiaji mwenyewe.</p>
+</section>
+<section class="neno" id="OnyoLaKuachwa"><h3><code>OnyoLaKuachwa</code><a class="nanga" href="#OnyoLaKuachwa" aria-label="Kiungo cha OnyoLaKuachwa">#</a></h3><p>Kipengele unachotumia kimepitwa na wakati na kitaondolewa katika toleo lijalo. Tumia kipengele kipya kilichopendekezwa.</p>
+</section>
+<section class="neno" id="OnyoLaKuachwaBaadaye"><h3><code>OnyoLaKuachwaBaadaye</code><a class="nanga" href="#OnyoLaKuachwaBaadaye" aria-label="Kiungo cha OnyoLaKuachwaBaadaye">#</a></h3><p>Kipengele unachotumia kitaanza kuhesabiwa kuwa kimepitwa na wakati siku zijazo.</p>
+</section>
+<section class="neno" id="OnyoLaBaadaye"><h3><code>OnyoLaBaadaye</code><a class="nanga" href="#OnyoLaBaadaye" aria-label="Kiungo cha OnyoLaBaadaye">#</a></h3><p>Tabia ya kipengele hiki itabadilika katika toleo lijalo.</p>
+</section>
+<section class="neno" id="OnyoLaSintaksia"><h3><code>OnyoLaSintaksia</code><a class="nanga" href="#OnyoLaSintaksia" aria-label="Kiungo cha OnyoLaSintaksia">#</a></h3><p>Msimbo umeandikwa kwa namna yenye shaka ingawa unakubalika, kwa mfano <code>ni</code> ikilinganisha na namba.</p>
+</section>
+<section class="neno" id="OnyoLaUtekelezaji"><h3><code>OnyoLaUtekelezaji</code><a class="nanga" href="#OnyoLaUtekelezaji" aria-label="Kiungo cha OnyoLaUtekelezaji">#</a></h3><p>Tabia yenye shaka imeonekana wakati programu inaendeshwa.</p>
+</section>
+<section class="neno" id="OnyoLaRasilimali"><h3><code>OnyoLaRasilimali</code><a class="nanga" href="#OnyoLaRasilimali" aria-label="Kiungo cha OnyoLaRasilimali">#</a></h3><p>Rasilimali, kama faili, haikufungwa ipasavyo. Tumia <code>tumia</code> ili ifungwe yenyewe.</p>
+</section>
+<section class="neno" id="OnyoLaKuleta"><h3><code>OnyoLaKuleta</code><a class="nanga" href="#OnyoLaKuleta" aria-label="Kiungo cha OnyoLaKuleta">#</a></h3><p>Jambo lenye shaka limeonekana wakati wa kuleta moduli.</p>
+</section>
+<section class="neno" id="OnyoLaUnicode"><h3><code>OnyoLaUnicode</code><a class="nanga" href="#OnyoLaUnicode" aria-label="Kiungo cha OnyoLaUnicode">#</a></h3><p>Jambo lenye shaka kuhusu maandishi ya Unicode.</p>
+</section>
+<section class="neno" id="OnyoLaBaiti"><h3><code>OnyoLaBaiti</code><a class="nanga" href="#OnyoLaBaiti" aria-label="Kiungo cha OnyoLaBaiti">#</a></h3><p>Jambo lenye shaka kuhusu baiti, kwa mfano kulinganisha baiti na maandishi.</p>
+</section>
+<section class="neno" id="OnyoLaUsimbaji"><h3><code>OnyoLaUsimbaji</code><a class="nanga" href="#OnyoLaUsimbaji" aria-label="Kiungo cha OnyoLaUsimbaji">#</a></h3><p>Faili limefunguliwa bila kutaja usimbaji mahali ambapo ungepaswa kutajwa.</p>
+</section>
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+<script>
+document.querySelectorAll("button.jaribu").forEach(function (kitufe) {
+  kitufe.addEventListener("click", function () {
+    location.href = "jaribu.html#" + encodeURIComponent(kitufe.dataset.msimbo);
+  });
+});
+</script>
+</body>
+</html>

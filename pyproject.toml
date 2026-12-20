@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chatu"
-version = "0.1.0"
+version = "0.2.0"
 description = "Chatu: lugha ya programu kwa Kiswahili"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -17,7 +17,7 @@ tovuti = ["django>=5.2"]
 chatu = "chatu.amri:kuu"
 
 [tool.setuptools]
-packages = ["chatu", "chatu.kamusi", "chatu.maktaba", "chatu.tovuti"]
+packages = ["chatu", "chatu.kamusi", "chatu.kihariri", "chatu.maelezo", "chatu.maktaba", "chatu.masomo", "chatu.tovuti"]
 
 [tool.setuptools.package-data]
-chatu = ["masomo/*.md"]
+chatu = ["masomo/*.md", "kihariri/*.vsix"]

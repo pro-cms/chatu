@@ -1,0 +1,23 @@
+{
+ "kama": {"prefix": "kama", "description": "Uamuzi: kama", "body": ["kama ${1:sharti}:", "\t${0:pita}"]},
+ "kama sivyo": {"prefix": "kamasivyo", "description": "Uamuzi: kama ... sivyo", "body": ["kama ${1:sharti}:", "\t${2:pita}", "sivyo:", "\t${0:pita}"]},
+ "kama au_kama sivyo": {"prefix": "kamaau", "description": "Uamuzi wenye masharti kadhaa", "body": ["kama ${1:sharti}:", "\t${2:pita}", "au_kama ${3:sharti_la_pili}:", "\t${4:pita}", "sivyo:", "\t${0:pita}"]},
+ "kwa": {"prefix": "kwa", "description": "Kitanzi cha kwa", "body": ["kwa ${1:kitu} katika ${2:mkusanyiko}:", "\t${0:pita}"]},
+ "kwa masafa": {"prefix": "kwamasafa", "description": "Kitanzi cha kuhesabu", "body": ["kwa ${1:i} katika masafa(${2:10}):", "\t${0:pita}"]},
+ "wakati": {"prefix": "wakati", "description": "Kitanzi cha wakati", "body": ["wakati ${1:sharti}:", "\t${0:pita}"]},
+ "fafanua": {"prefix": "fafanua", "description": "Kazi mpya", "body": ["fafanua ${1:jina}(${2:hoja}):", "\t\"\"\"${3:Eleza kazi hii inafanya nini.}\"\"\"", "\t${0:pita}"]},
+ "darasa": {"prefix": "darasa", "description": "Darasa jipya", "body": ["darasa ${1:Jina}:", "\tfafanua __anzisha__(binafsi, ${2:hoja}):", "\t\tbinafsi.${2:hoja} = ${2:hoja}", "", "\tfafanua ${3:njia}(binafsi):", "\t\t${0:pita}"]},
+ "njia": {"prefix": "njia", "description": "Njia ya darasa", "body": ["fafanua ${1:jina}(binafsi${2:, hoja}):", "\t${0:pita}"]},
+ "jaribu": {"prefix": "jaribu", "description": "Shika kosa", "body": ["jaribu:", "\t${1:pita}", "shika ${2:Kosa} iwe kosa:", "\t${0:andika(kosa)}"]},
+ "jaribu hatimaye": {"prefix": "jaribuhatimaye", "description": "Shika kosa, kisha maliza", "body": ["jaribu:", "\t${1:pita}", "shika ${2:Kosa} iwe kosa:", "\t${3:andika(kosa)}", "hatimaye:", "\t${0:pita}"]},
+ "tumia fungua": {"prefix": "tumia", "description": "Fungua faili", "body": ["tumia fungua(${1:\"faili.txt\"}${2:, \"andika\"}) iwe faili:", "\t${0:pita}"]},
+ "linganisha": {"prefix": "linganisha", "description": "Linganisha thamani na maumbo", "body": ["linganisha ${1:thamani}:", "\tikiwa ${2:umbo}:", "\t\t${3:pita}", "\tikiwa _:", "\t\t${0:pita}"]},
+ "kuu": {"prefix": "kuu", "description": "Sehemu inayoendeshwa faili likiendeshwa moja kwa moja", "body": ["kama __jina__ == \"__kuu__\":", "\t${0:kuu()}"]},
+ "andika": {"prefix": "andika", "description": "Onyesha kwenye skrini", "body": ["andika(${0})"]},
+ "ingiza": {"prefix": "ingiza", "description": "Muulize mtumiaji", "body": ["${1:jibu} = ingiza(\"${2:Swali? }\")"]},
+ "leta": {"prefix": "leta", "description": "Leta moduli", "body": ["leta ${0:hisabati}"]},
+ "kutoka leta": {"prefix": "kutoka", "description": "Leta majina kutoka kwenye moduli", "body": ["kutoka ${1:hisabati} leta ${0:kipeuo}"]},
+ "lamda": {"prefix": "lamda", "description": "Kazi fupi isiyo na jina", "body": ["lamda ${1:x}: ${0:x}"]},
+ "muundo": {"prefix": "muundo", "description": "Muundo wa hifadhidata (tovuti)", "body": ["darasa ${1:Kitu}(miundo.Muundo):", "\tjina = miundo.UgaWaMaandishi(urefu_wa_juu=${2:100})", "", "\tfafanua __maandishi__(binafsi):", "\t\trudisha binafsi.jina"]},
+ "mtazamo": {"prefix": "mtazamo", "description": "Mtazamo wa tovuti", "body": ["fafanua ${1:jina}(ombi):", "\t${0:rudisha onyesha(ombi, \"${2:kiolezo.html}\", {})}"]}
+}

@@ -162,25 +162,25 @@ def andaa(chanzo, jina_la_faili="<maandishi>", hali="tekeleza"):
     return _andaa(chanzo, jina_la_faili, _HALI_ZA_KUANDAA.get(hali, hali))
 
 
-def _maeneo(za_kimataifa, za_ndani):
-    if za_kimataifa is None:
+def _maeneo(za_kiulimwengu, za_ndani):
+    if za_kiulimwengu is None:
         fremu = sys._getframe(2)
         return fremu.f_globals, fremu.f_locals if za_ndani is None else za_ndani
-    return za_kimataifa, za_kimataifa if za_ndani is None else za_ndani
+    return za_kiulimwengu, za_kiulimwengu if za_ndani is None else za_ndani
 
 
-def tathmini(chanzo, za_kimataifa=None, za_ndani=None):
+def tathmini(chanzo, za_kiulimwengu=None, za_ndani=None):
     """Hesabu thamani ya usemi wa Chatu ulio kwenye maandishi."""
     if isinstance(chanzo, str):
         chanzo = _andaa(chanzo.strip(), "<tathmini>", "eval")
-    return eval(chanzo, *_maeneo(za_kimataifa, za_ndani))
+    return eval(chanzo, *_maeneo(za_kiulimwengu, za_ndani))
 
 
-def tekeleza(chanzo, za_kimataifa=None, za_ndani=None):
+def tekeleza(chanzo, za_kiulimwengu=None, za_ndani=None):
     """Endesha msimbo wa Chatu ulio kwenye maandishi."""
     if isinstance(chanzo, str):
         chanzo = _andaa(chanzo, "<tekeleza>", "exec")
-    exec(chanzo, *_maeneo(za_kimataifa, za_ndani))
+    exec(chanzo, *_maeneo(za_kiulimwengu, za_ndani))
 
 
 def toka(namba=0):
@@ -189,16 +189,18 @@ def toka(namba=0):
 
 
 def msaada(*kitu):
-    """Onyesha sifa na njia za kitu."""
+    """Onyesha maelezo ya kitu: neno la lugha, kijengwa, kosa, moduli au aina."""
+    from .msaada import eleza
+
     if not kitu:
-        builtins.print("Andika msaada(kitu) kuona sifa na njia zake. "
-                       "Mfano: msaada(orodha)")
+        builtins.print(
+            "Andika msaada(kitu) kupata maelezo yake. Mifano:\n"
+            "  msaada(andika)      kijengwa\n"
+            '  msaada("kwa")       neno la lugha, ndani ya alama za nukuu\n'
+            "  msaada(orodha)      aina na njia zake zote\n"
+            "  msaada(KosaLaJina)  kosa: maana yake na jinsi ya kulirekebisha")
         return
-    lengo = kitu[0]
-    majina = [j for j in injini.majina_ya_kiswahili(lengo) if not j.startswith("_")]
-    darasa = lengo if isinstance(lengo, (type, types.ModuleType)) else type(lengo)
-    builtins.print(f"Sifa na njia za {onyesha(darasa)}:")
-    builtins.print("  " + (", ".join(majina) if majina else "(hakuna)"))
+    builtins.print(eleza(kitu[0]))
 
 
 def onyesha_jibu(thamani):

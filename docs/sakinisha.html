@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kusakinisha · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+
+<h1>Kusakinisha Chatu</h1>
+<p>Kusakinisha huchukua dakika moja au mbili. Unahitaji mtandao mara hii moja tu.</p>
+
+<h2 id="mac">macOS na Linux</h2>
+<ol class="hatua">
+<li>Fungua programu ya <strong>Terminal</strong> (kwenye macOS: bonyeza Command na Nafasi, andika Terminal, bonyeza Enter).</li>
+<li>Nakili mstari huu, ubandike kwenye Terminal, kisha bonyeza Enter:
+<div class="msimbo"><pre><code>curl -fsSL https://pro-cms.github.io/chatu/sakinisha.sh | sh</code></pre></div></li>
+<li>Subiri hadi uone neno <strong>Tayari!</strong></li>
+<li>Funga Terminal, ifungue upya, kisha andika <code>chatu</code> na ubonyeze Enter.</li>
+</ol>
+
+<h2 id="windows">Windows</h2>
+<ol class="hatua">
+<li>Bonyeza kitufe cha Windows, andika <strong>PowerShell</strong>, bonyeza Enter.</li>
+<li>Nakili mstari huu, ubandike kwenye PowerShell, kisha bonyeza Enter:
+<div class="msimbo"><pre><code>irm https://pro-cms.github.io/chatu/sakinisha.ps1 | iex</code></pre></div></li>
+<li>Subiri hadi uone neno <strong>Tayari!</strong></li>
+<li>Funga PowerShell, ifungue upya, kisha andika <code>chatu</code> na ubonyeze Enter.</li>
+</ol>
+
+<h2 id="simu">Simu au kompyuta ya mtu mwingine</h2>
+<p>Huhitaji kusakinisha chochote: fungua <a href="jaribu.html">ukurasa wa Jaribu</a> kwenye kivinjari na uandike programu hapo hapo.</p>
+
+<h2 id="kagua">Kagua kama imefanikiwa</h2>
+<p>Ukiandika <code>chatu</code> utaona dirisha la maingiliano. Andika mstari huu na ubonyeze Enter:</p>
+<div class="msimbo"><pre><code><span class="r-b">andika</span>(<span class="r-s">"Habari, dunia!"</span>)</code></pre></div>
+<p>Ukiona <code>Habari, dunia!</code>, kila kitu kiko sawa. Andika <code>toka()</code> kutoka.</p>
+
+<h2 id="kwanza">Programu yako ya kwanza kwenye faili</h2>
+<ol class="hatua">
+<li>Fungua kihariri chochote cha maandishi (au <a href="kihariri.html">VS Code</a>) na uandike:
+<div class="msimbo"><pre><code>jina = <span class="r-b">ingiza</span>(<span class="r-s">"Jina lako ni nani? "</span>)
+<span class="r-b">andika</span>(<span class="r-s">"Karibu,"</span>, jina)</code></pre></div></li>
+<li>Hifadhi faili kwa jina la <code>salamu.sw</code>.</li>
+<li>Kwenye dirisha la amri, nenda kwenye saraka ya faili hilo kisha andika:
+<div class="msimbo"><pre><code>chatu endesha salamu.sw</code></pre></div></li>
+</ol>
+
+<h2 id="kinachotokea">Kisakinishi kinafanya nini</h2>
+<ul>
+<li>Huweka Chatu ndani ya saraka ya <code>.chatu</code> kwenye saraka yako ya nyumbani. Hakigusi programu nyingine.</li>
+<li>Huweka amri ya <code>chatu</code> mahali ambapo dirisha la amri huiona.</li>
+<li>Chatu huhitaji Python 3.12 au mpya zaidi. Isipokuwepo, kisakinishi huileta chenyewe.</li>
+<li>VS Code ikiwepo, huweka kiendelezi cha Chatu.</li>
+</ul>
+
+<h2 id="njia-nyingine">Njia nyingine</h2>
+<p>Kama tayari unatumia Python 3.12 au mpya zaidi na <code>pip</code>:</p>
+<div class="msimbo"><pre><code>pip install "chatu[tovuti] @ https://github.com/pro-cms/chatu/archive/refs/heads/main.zip"</code></pre></div>
+
+<h2 id="sasisha">Kusasisha na kuondoa</h2>
+<p><strong>Kusasisha:</strong> endesha amri ya kusakinisha tena; toleo jipya huchukua nafasi ya la zamani.</p>
+<p><strong>Kuondoa</strong> kwenye macOS na Linux:</p>
+<div class="msimbo"><pre><code>rm -rf ~/.chatu ~/.local/bin/chatu</code></pre></div>
+<p>Kwenye Windows, futa saraka ya <code>.chatu</code> iliyo ndani ya saraka yako ya mtumiaji.</p>
+
+<h2 id="matatizo">Matatizo ya kawaida</h2>
+<div class="jedwali"><table><thead><tr><th>Unachoona</th><th>Cha kufanya</th></tr></thead><tbody>
+<tr><td><code>chatu: command not found</code>, au kwenye Windows ujumbe kwamba <code>chatu</code> haitambuliki</td><td>Funga dirisha la amri na ufungue jipya. Ikiendelea, endesha amri ya kusakinisha tena.</td></tr>
+<tr><td>Kusakinisha kunasimama katikati</td><td>Kagua mtandao wako, kisha endesha amri tena. Ni salama kuirudia.</td></tr>
+<tr><td>PowerShell inakataa kuendesha hati</td><td>Endesha kwanza <code>Set-ExecutionPolicy -Scope Process Bypass</code>, kisha bandika amri ya kusakinisha tena.</td></tr>
+</tbody></table></div>
+
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+
+</body>
+</html>

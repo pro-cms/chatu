@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moduli ya mtandao · Chatu</title>
+<meta name="description" content="Chatu ni lugha ya programu kwa Kiswahili: jifunze kuandika programu na kutengeneza tovuti bila Kiingereza.">
+<link rel="stylesheet" href="mtindo.css">
+</head>
+<body>
+<header class="juu"><div>
+<a class="nembo" href="index.html">Chatu</a>
+<nav><a href="index.html#masomo">Masomo</a><a href="marejeo.html">Marejeo</a><a href="jaribu.html">Jaribu</a><a href="sakinisha.html">Sakinisha</a><a href="https://github.com/pro-cms/chatu">GitHub</a></nav>
+</div></header>
+<main class="somo">
+<p class="njia-ya-ukurasa"><a href="marejeo.html">Marejeo</a> › <a href="moduli.html">Moduli</a></p>
+<h1>Moduli ya <code>mtandao</code></h1>
+<p>Hufungua anwani za mtandao, hupakua kurasa na faili, na hutuma maombi ya HTTP.</p>
+<div class="msimbo"><pre><code><span class="r-k">leta</span> mtandao</code></pre></div>
+<h2>Yaliyomo</h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="mtandao-fungua_anwani"><td><code>fungua_anwani</code></td><td>Hufungua anwani ya mtandao na kurudisha jibu linaloweza kusomwa. Mfano: fungua_anwani("https://mfano.tz").</td></tr><tr id="mtandao-KosaLaAnwani"><td><code>KosaLaAnwani</code></td><td>Kosa linalotokea pale anwani haifikiki, kwa mfano hakuna mtandao au jina la seva halipo.</td></tr><tr id="mtandao-KosaLaHTTP"><td><code>KosaLaHTTP</code></td><td>Kosa linalotokea pale seva inapojibu kwa namba ya hali ya kushindwa, kama 404 au 500.</td></tr><tr id="mtandao-Ombi"><td><code>Ombi</code></td><td>Darasa la ombi la mtandao lenye anwani, data, vichwa na mbinu. Mfano: Ombi("https://mfano.tz").</td></tr><tr id="mtandao-pakua"><td><code>pakua</code></td><td>Hupakua kilichopo kwenye anwani ya mtandao na kukihifadhi kwenye faili. Mfano: pakua(anwani, "picha.png").</td></tr></tbody></table></div>
+<h2 id="jibu-la-mtandao">Sifa na njia za <code>jibu la mtandao</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="jibu-la-mtandao-anwani"><td><code>anwani</code></td><td>Anwani halisi ambayo jibu limetoka, baada ya seva kuelekeza ombi kwingine ikiwa ilifanya hivyo.</td></tr><tr id="jibu-la-mtandao-hali"><td><code>hali</code></td><td>Namba ya hali ya jibu la seva; 200 humaanisha ombi limefanikiwa.</td></tr><tr id="jibu-la-mtandao-pata_kichwa"><td><code>pata_kichwa</code></td><td>Hurudisha thamani ya kichwa chenye jina ulilotoa, au Hakuna kisipokuwepo. Mfano: pata_kichwa("Content-Type").</td></tr><tr id="jibu-la-mtandao-sababu"><td><code>sababu</code></td><td>Maelezo mafupi ya seva yanayoambatana na namba ya hali, kwa mfano "OK".</td></tr><tr id="jibu-la-mtandao-vichwa"><td><code>vichwa</code></td><td>Vichwa vya jibu, yaani taarifa za ziada kutoka kwa seva kama aina ya maudhui.</td></tr></tbody></table></div>
+<h2 id="Ombi">Sifa na njia za <code>Ombi</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="Ombi-anwani"><td><code>anwani</code></td><td>Anwani kamili ya mtandao ambayo ombi hili litatumwa kwake.</td></tr><tr id="Ombi-data"><td><code>data</code></td><td>Baiti zitakazotumwa pamoja na ombi, au Hakuna ikiwa ombi halibebi data.</td></tr><tr id="Ombi-mbinu"><td><code>mbinu</code></td><td>Mbinu ya HTTP ya ombi kama maandishi, kwa mfano "GET" ya kupata au "POST" ya kutuma.</td></tr><tr id="Ombi-ongeza_kichwa"><td><code>ongeza_kichwa</code></td><td>Huongeza kichwa kimoja kwenye ombi. Mfano: ongeza_kichwa("Accept", "application/json").</td></tr><tr id="Ombi-vichwa"><td><code>vichwa</code></td><td>Kamusi ya vichwa vitakavyotumwa pamoja na ombi, kama aina ya maudhui.</td></tr></tbody></table></div>
+<h2 id="KosaLaAnwani">Sifa na njia za <code>KosaLaAnwani</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="KosaLaAnwani-sababu"><td><code>sababu</code></td><td>Chanzo cha kosa, kama maandishi au kosa jingine, kinachoeleza kwa nini anwani haikufikiwa.</td></tr></tbody></table></div>
+<h2 id="KosaLaHTTP">Sifa na njia za <code>KosaLaHTTP</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="KosaLaHTTP-namba_ya_hali"><td><code>namba_ya_hali</code></td><td>Namba ya hali ambayo seva ilijibu nayo, kwa mfano 404 ukurasa usipopatikana.</td></tr><tr id="KosaLaHTTP-sababu"><td><code>sababu</code></td><td>Maelezo mafupi ya seva kuhusu kosa, kwa mfano "Not Found" kwa namba ya hali 404.</td></tr><tr id="KosaLaHTTP-vichwa"><td><code>vichwa</code></td><td>Vichwa vya jibu la kosa, yaani taarifa za ziada zilizotumwa na seva.</td></tr></tbody></table></div>
+<h2 id="vichwa-vya-jibu-la-mtandao">Sifa na njia za <code>vichwa vya jibu la mtandao</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="vichwa-vya-jibu-la-mtandao-funguo"><td><code>funguo</code></td><td>Hurudisha orodha ya majina ya vichwa vyote vilivyomo kwenye jibu.</td></tr><tr id="vichwa-vya-jibu-la-mtandao-pata"><td><code>pata</code></td><td>Hurudisha thamani ya kichwa chenye jina ulilotoa, au thamani mbadala kisipokuwepo.</td></tr><tr id="vichwa-vya-jibu-la-mtandao-thamani"><td><code>thamani</code></td><td>Hurudisha orodha ya thamani za vichwa vyote vilivyomo kwenye jibu.</td></tr><tr id="vichwa-vya-jibu-la-mtandao-vipengele"><td><code>vipengele</code></td><td>Hurudisha orodha ya vifungu vya (jina, thamani) kwa kila kichwa kilichomo.</td></tr></tbody></table></div>
+<h2 id="anwani-iliyochanganuliwa">Sifa na njia za <code>anwani iliyochanganuliwa</code></h2>
+<div class="jedwali"><table><thead><tr><th>Jina</th><th>Maelezo</th></tr></thead><tbody><tr id="anwani-iliyochanganuliwa-hoja"><td><code>hoja</code></td><td>Sehemu ya anwani inayofuata alama "?", yenye majina na thamani, kwa mfano "ukurasa=2".</td></tr><tr id="anwani-iliyochanganuliwa-itifaki"><td><code>itifaki</code></td><td>Sehemu ya mwanzo ya anwani inayotaja itifaki, kwa mfano "https".</td></tr><tr id="anwani-iliyochanganuliwa-kipande"><td><code>kipande</code></td><td>Sehemu ya anwani inayofuata alama "#", inayotaja mahali maalum ndani ya ukurasa.</td></tr><tr id="anwani-iliyochanganuliwa-kituo"><td><code>kituo</code></td><td>Namba ya kituo iliyotajwa kwenye anwani kama namba kamili, au Hakuna isipotajwa.</td></tr><tr id="anwani-iliyochanganuliwa-mwenyeji"><td><code>mwenyeji</code></td><td>Jina la kompyuta ya seva lililomo kwenye anwani, kwa herufi ndogo, kwa mfano "mfano.tz".</td></tr><tr id="anwani-iliyochanganuliwa-mwenyeji_na_kituo"><td><code>mwenyeji_na_kituo</code></td><td>Jina la mwenyeji pamoja na namba ya kituo ikiwepo, kwa mfano "mfano.tz:8080".</td></tr><tr id="anwani-iliyochanganuliwa-njia"><td><code>njia</code></td><td>Sehemu ya anwani inayofuata jina la mwenyeji na kutaja ukurasa, kwa mfano "/habari/leo".</td></tr></tbody></table></div>
+</main>
+<footer><div>Chatu 0.2.0 · Lugha ya programu kwa Kiswahili · <a href="https://github.com/pro-cms/chatu">Msimbo wa chanzo</a></div></footer>
+
+</body>
+</html>

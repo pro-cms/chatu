@@ -154,7 +154,7 @@ class Lugha(unittest.TestCase):
         self.assertEqual(tekeleza(msimbo), "12.0 3.0 Kweli <moduli 'hisabati'>\n")
 
     def test_linganisha(self):
-        msimbo = "linganisha 4:\n    hali 4:\n        andika('nne')\n    hali _:\n        andika('la')\n"
+        msimbo = "linganisha 4:\n    ikiwa 4:\n        andika('nne')\n    ikiwa _:\n        andika('la')\n"
         self.assertEqual(tekeleza(msimbo), "nne\n")
 
     def test_tathmini_na_tekeleza(self):
@@ -174,7 +174,7 @@ class Maonyesho(unittest.TestCase):
         self.assertEqual(tekeleza(msimbo), "Kweli Hakuna [Uongo] 2.5 Kweli 7\n")
 
     def test_ujumbe_wa_kosa_lililokamatwa(self):
-        msimbo = "jaribu:\n    1 / 0\nisipokuwa KosaLaKugawaKwaSifuri iwe k:\n    andika(k, wakilisha(k))\n"
+        msimbo = "jaribu:\n    1 / 0\nshika KosaLaKugawaKwaSifuri iwe k:\n    andika(k, wakilisha(k))\n"
         self.assertEqual(tekeleza(msimbo),
                          "kugawa kwa sifuri KosaLaKugawaKwaSifuri('kugawa kwa sifuri')\n")
 
