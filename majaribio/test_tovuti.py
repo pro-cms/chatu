@@ -162,7 +162,7 @@ class Vipengele(unittest.TestCase):
             u.ongeza(Kichwa("Karibu <b>"), Aya("Ipo:", Kweli), Jedwali(["Jina"], [["Chatu"]]),
                      Fomu(Ingizo("jina", "Jina lako")))
             h = u.html()
-            chapa("<h1>Karibu &lt;b&gt;</h1>" katika h, "<p>Ipo: Kweli</p>" katika h,
+            andika("<h1>Karibu &lt;b&gt;</h1>" katika h, "<p>Ipo: Kweli</p>" katika h,
                   "<td>Chatu</td>" katika h, 'name="jina"' katika h)
             ''')), "Kweli Kweli Kweli Kweli\n")
 

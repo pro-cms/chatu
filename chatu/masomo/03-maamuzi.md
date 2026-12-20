@@ -5,9 +5,9 @@ Programu hufanya uamuzi kwa neno `kama`. Mistari iliyo chini yake, iliyosogezwa 
 ```chatu
 umri = 17
 kama umri >= 18:
-    chapa("Unaweza kupiga kura")
+    andika("Unaweza kupiga kura")
 vinginevyo:
-    chapa("Bado hujafikia umri wa kupiga kura")
+    andika("Bado hujafikia umri wa kupiga kura")
 ```
 
 ## Masharti kadhaa
@@ -22,7 +22,7 @@ au_kama alama >= 40:
     daraja = "C"
 vinginevyo:
     daraja = "F"
-chapa(f"Daraja lako ni {daraja}")
+andika(f"Daraja lako ni {daraja}")
 ```
 
 ## Alama za kulinganisha
@@ -42,11 +42,11 @@ Kumbuka: `=` moja huweka thamani, `==` mbili hulinganisha.
 umri = 25
 ana_kitambulisho = Kweli
 kama umri >= 18 na ana_kitambulisho:
-    chapa("Karibu ndani")
+    andika("Karibu ndani")
 kama umri < 13 au umri > 65:
-    chapa("Unapata punguzo")
+    andika("Unapata punguzo")
 kama si ana_kitambulisho:
-    chapa("Lete kitambulisho")
+    andika("Lete kitambulisho")
 ```
 
 ## Zoezi

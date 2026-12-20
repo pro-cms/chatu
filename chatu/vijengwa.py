@@ -100,8 +100,8 @@ def umbo(kitu):
     return kitu if maalum is None else maalum
 
 
-def chapa(*vitu, kitenganishi=" ", mwisho="\n", faili=None, safisha=False):
-    """Chapa vitu kwenye skrini (au kwenye `faili`)."""
+def andika(*vitu, kitenganishi=" ", mwisho="\n", faili=None, safisha=False):
+    """Andika vitu kwenye skrini (au kwenye `faili`)."""
     builtins.print(*map(kwa_maandishi, vitu), sep=kitenganishi, end=mwisho,
                    file=faili, flush=safisha)
 
@@ -217,7 +217,7 @@ def vijengwa_vya_chatu():
         if hasattr(builtins, python):
             vijengwa[chatu] = getattr(builtins, python)
     vijengwa.update(
-        chapa=chapa, ingiza=ingiza, fungua=fungua, wakilisha=onyesha,
+        andika=andika, ingiza=ingiza, fungua=fungua, wakilisha=onyesha,
         pata_sifa=pata_sifa, ina_sifa=ina_sifa, weka_sifa=weka_sifa, futa_sifa=futa_sifa,
         orodhesha=orodhesha, andaa=andaa, tathmini=tathmini, tekeleza=tekeleza,
         toka=toka, ondoka=toka, msaada=msaada,

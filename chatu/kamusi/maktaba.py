@@ -423,7 +423,7 @@ ZIPU_ILIYOBANWA=ZIP_DEFLATED ZIPU_BILA_KUBANA=ZIP_STORED
 MADARASA["zipfile.ZipFile"] = m("""
 majina=namelist taarifa_zote=infolist pata_taarifa=getinfo dondoa=extract
 dondoa_zote=extractall andika=write andika_maandishi=writestr soma=read
-fungua=open funga=close kagua=testzip chapa_orodha=printdir
+fungua=open funga=close kagua=testzip andika_orodha=printdir
 """)
 MADARASA["zipfile.ZipInfo"] = m("""
 jina_la_faili=filename? ukubwa=file_size? ukubwa_uliobanwa=compress_size?

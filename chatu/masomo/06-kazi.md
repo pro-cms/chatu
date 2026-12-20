@@ -4,7 +4,7 @@ Kazi ni kipande cha programu chenye jina. Unakiandika mara moja na kukiita mara 
 
 ```chatu
 fafanua salimu(jina):
-    chapa(f"Habari, {jina}!")
+    andika(f"Habari, {jina}!")
 
 salimu("Asha")
 salimu("Juma")
@@ -19,7 +19,7 @@ fafanua eneo_la_mstatili(urefu_wake, upana):
     rudisha urefu_wake * upana
 
 shamba = eneo_la_mstatili(20, 15)
-chapa("Eneo ni", shamba)
+andika("Eneo ni", shamba)
 ```
 
 ## Thamani za kuanzia
@@ -28,8 +28,8 @@ chapa("Eneo ni", shamba)
 fafanua bei_na_kodi(bei, kodi=18):
     rudisha bei + bei * kodi / 100
 
-chapa(bei_na_kodi(1000))
-chapa(bei_na_kodi(1000, kodi=10))
+andika(bei_na_kodi(1000))
+andika(bei_na_kodi(1000, kodi=10))
 ```
 
 ## Kazi inayoita kazi nyingine
@@ -45,7 +45,7 @@ fafanua hesabu_shufwa(namba_zote):
             idadi = idadi + 1
     rudisha idadi
 
-chapa(hesabu_shufwa([3, 8, 12, 7, 20]))
+andika(hesabu_shufwa([3, 8, 12, 7, 20]))
 ```
 
 ## Zoezi

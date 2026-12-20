@@ -5,9 +5,9 @@ Moduli ni mkusanyiko wa kazi zilizokwisha andikwa. Unaileta kwa neno `leta`.
 ```chatu
 leta hisabati
 
-chapa(hisabati.kipeuo(144))
-chapa(hisabati.pai)
-chapa(hisabati.dari(4.2), hisabati.sakafu(4.8))
+andika(hisabati.kipeuo(144))
+andika(hisabati.pai)
+andika(hisabati.dari(4.2), hisabati.sakafu(4.8))
 ```
 
 ## Bahati nasibu
@@ -15,8 +15,8 @@ chapa(hisabati.dari(4.2), hisabati.sakafu(4.8))
 ```
 leta nasibu
 
-chapa(nasibu.namba_nasibu(1, 6))
-chapa(nasibu.chagua(["mwamba", "karatasi", "mkasi"]))
+andika(nasibu.namba_nasibu(1, 6))
+andika(nasibu.chagua(["mwamba", "karatasi", "mkasi"]))
 ```
 
 ## Tarehe
@@ -25,8 +25,8 @@ chapa(nasibu.chagua(["mwamba", "karatasi", "mkasi"]))
 kutoka tarehe leta Tarehe, Kipindi, jina_la_siku, jina_la_mwezi
 
 uhuru = Tarehe(1961, 12, 9)
-chapa(jina_la_siku(uhuru), uhuru.siku, jina_la_mwezi(uhuru), uhuru.mwaka)
-chapa(uhuru + Kipindi(siku=100))
+andika(jina_la_siku(uhuru), uhuru.siku, jina_la_mwezi(uhuru), uhuru.mwaka)
+andika(uhuru + Kipindi(siku=100))
 ```
 
 `Tarehe.leo()` hutoa tarehe ya leo.

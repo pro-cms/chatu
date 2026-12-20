@@ -13,7 +13,7 @@ fafanua salamu(jina):
         rudisha f"Habari, {jina}!"
 
 kwa jina katika ["Asha", "Juma", ""]:
-    chapa(salamu(jina))
+    andika(salamu(jina))
 ```
 
 ## Kusakinisha
@@ -38,7 +38,7 @@ Amri hufuata mpangilio wa Kiswahili: kitenzi kwanza.
 | --- | --- |
 | `chatu` | fungua dirisha la maingiliano |
 | `chatu endesha programu.sw` | endesha programu |
-| `chatu tekeleza "chapa(2 + 2)"` | endesha msimbo ulioandikwa hapo hapo |
+| `chatu tekeleza "andika(2 + 2)"` | endesha msimbo ulioandikwa hapo hapo |
 | `chatu onyesha masomo` | orodhesha masomo |
 | `chatu onyesha somo 1` | onyesha somo |
 | `chatu onyesha maneno` | onyesha maneno ya lugha |

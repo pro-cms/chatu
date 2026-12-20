@@ -6,7 +6,7 @@ Kitanzi hurudia maagizo mara nyingi.
 
 ```chatu
 kwa namba_ya_sasa katika masafa(5):
-    chapa("Mzunguko wa", namba_ya_sasa)
+    andika("Mzunguko wa", namba_ya_sasa)
 ```
 
 `masafa(5)` hutoa namba 0 hadi 4. `masafa(1, 6)` hutoa 1 hadi 5.
@@ -15,14 +15,14 @@ kwa namba_ya_sasa katika masafa(5):
 jumla_yote = 0
 kwa i katika masafa(1, 11):
     jumla_yote = jumla_yote + i
-chapa("Jumla ya 1 hadi 10 ni", jumla_yote)
+andika("Jumla ya 1 hadi 10 ni", jumla_yote)
 ```
 
 Kitanzi hiki hupitia pia herufi za maandishi na vitu vya orodha:
 
 ```chatu
 kwa tunda katika ["embe", "chungwa", "ndizi"]:
-    chapa("Napenda", tunda)
+    andika("Napenda", tunda)
 ```
 
 ## Kitanzi cha `wakati`
@@ -32,9 +32,9 @@ Hurudia muda wote sharti likiwa `Kweli`:
 ```chatu
 salio = 1000
 wakati salio > 0:
-    chapa("Salio:", salio)
+    andika("Salio:", salio)
     salio = salio - 400
-chapa("Salio limeisha")
+andika("Salio limeisha")
 ```
 
 ## `vunja` na `endelea`
@@ -47,9 +47,9 @@ kwa i katika masafa(1, 10):
         endelea
     kama i == 6:
         vunja
-    chapa(i)
+    andika(i)
 ```
 
 ## Zoezi
 
-Chapa jedwali la kuzidisha la 7, kuanzia 7 x 1 hadi 7 x 12.
+Andika jedwali la kuzidisha la 7, kuanzia 7 x 1 hadi 7 x 12.

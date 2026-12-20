@@ -225,7 +225,7 @@ VIJENGWA = {
     "fungua": "open",
     "namba_ya_herufi": "ord",
     "kipeo": "pow",
-    "chapa": "print",
+    "andika": "print",
     "sifa": "property",
     "ondoka": "quit",
     "masafa": "range",

@@ -26,10 +26,10 @@ def endesha(*hoja, ingizo=None):
 
 
 def tekeleza(msimbo):
-    """Endesha msimbo wa Chatu; rudisha kilichochapwa."""
+    """Endesha msimbo wa Chatu; rudisha kilichoandikwa."""
     matokeo = io.StringIO()
     eneo = {"__builtins__": VIJENGWA_VYA_CHATU, "__name__": "jaribio", "_matokeo": matokeo}
-    kichwa = "fafanua chapa(*v, **h):\n    __builtins__['chapa'](*v, faili=_matokeo, **h)\n"
+    kichwa = "fafanua andika(*v, **h):\n    __builtins__['andika'](*v, faili=_matokeo, **h)\n"
     exec(andaa(kichwa + msimbo, "<jaribio>"), eneo)
     return matokeo.getvalue()
 
@@ -99,7 +99,7 @@ class MajinaYaMtumiaji(unittest.TestCase):
     """Majina ya mtumiaji hayabadilishwi, hata yakifanana na maneno ya kamusi."""
 
     def test_vigeu_vyenye_majina_ya_vijengwa(self):
-        self.assertEqual(tekeleza("jumla = 2\nhali = 'nzuri'\nchapa(jumla, hali)\n"),
+        self.assertEqual(tekeleza("jumla = 2\nhali = 'nzuri'\nandika(jumla, hali)\n"),
                          "2 nzuri\n")
 
     def test_sifa_za_darasa_la_mtumiaji(self):
@@ -109,12 +109,12 @@ class MajinaYaMtumiaji(unittest.TestCase):
             "        binafsi.gawa = 'yangu'\n"
             "        binafsi.jina = 'mkate'\n"
             "b = Bidhaa()\n"
-            "chapa(b.gawa, b.jina, vigeu(b))\n"
+            "andika(b.gawa, b.jina, vigeu(b))\n"
         )
         self.assertEqual(tekeleza(msimbo), "yangu mkate {'gawa': 'yangu', 'jina': 'mkate'}\n")
 
     def test_hoja_za_kazi_ya_mtumiaji(self):
-        msimbo = "fafanua f(ufunguo, kinyume=1):\n    rudisha ufunguo + kinyume\nchapa(f(ufunguo=1, kinyume=2))\n"
+        msimbo = "fafanua f(ufunguo, kinyume=1):\n    rudisha ufunguo + kinyume\nandika(f(ufunguo=1, kinyume=2))\n"
         self.assertEqual(tekeleza(msimbo), "3\n")
 
 
@@ -122,14 +122,14 @@ class Lugha(unittest.TestCase):
     def test_njia_hutafsiriwa_kwa_aina(self):
         msimbo = (
             "x = [3, 1, 2]\nx.ongeza(9)\nx.panga(kinyume=Kweli)\n"
-            "chapa(x, 'a,b,c'.gawa(',', idadi_ya_juu=1), {'a': 1}.pata('z', 0))\n"
+            "andika(x, 'a,b,c'.gawa(',', idadi_ya_juu=1), {'a': 1}.pata('z', 0))\n"
         )
         self.assertEqual(tekeleza(msimbo), "[9, 3, 2, 1] ['a', 'b,c'] 0\n")
 
     def test_kuweka_na_kufuta_sifa(self):
         msimbo = (
             "darasa KosaLangu(Kosa):\n    pita\n"
-            "k = KosaLangu('a')\nk.hoja = ('b',)\nchapa(k.args, k.hoja)\n"
+            "k = KosaLangu('a')\nk.hoja = ('b',)\nandika(k.args, k.hoja)\n"
         )
         self.assertEqual(tekeleza(msimbo), "('b',) ('b',)\n")
 
@@ -138,27 +138,27 @@ class Lugha(unittest.TestCase):
             "darasa Mara2(orodha):\n"
             "    fafanua ongeza(binafsi, kitu):\n"
             "        mzazi().ongeza(kitu * 2)\n"
-            "y = Mara2()\ny.ongeza(5)\ny.append(1)\nchapa(y)\n"
+            "y = Mara2()\ny.ongeza(5)\ny.append(1)\nandika(y)\n"
         )
         self.assertEqual(tekeleza(msimbo), "[10, 2]\n")
 
     def test_sifa_kwa_jina(self):
-        msimbo = "chapa(pata_sifa('x', 'herufi_kubwa')(), ina_sifa([], 'ongeza'), ina_sifa([], 'haipo'))\n"
+        msimbo = "andika(pata_sifa('x', 'herufi_kubwa')(), ina_sifa([], 'ongeza'), ina_sifa([], 'haipo'))\n"
         self.assertEqual(tekeleza(msimbo), "X Kweli Uongo\n")
 
     def test_moduli(self):
         msimbo = (
             "leta hisabati\nkutoka hisabati leta kipeuo, pai iwe p\n"
-            "chapa(hisabati.kipeuo(144), kipeuo(9), p == hisabati.pai, hisabati)\n"
+            "andika(hisabati.kipeuo(144), kipeuo(9), p == hisabati.pai, hisabati)\n"
         )
         self.assertEqual(tekeleza(msimbo), "12.0 3.0 Kweli <moduli 'hisabati'>\n")
 
     def test_linganisha(self):
-        msimbo = "linganisha 4:\n    hali 4:\n        chapa('nne')\n    hali _:\n        chapa('la')\n"
+        msimbo = "linganisha 4:\n    hali 4:\n        andika('nne')\n    hali _:\n        andika('la')\n"
         self.assertEqual(tekeleza(msimbo), "nne\n")
 
     def test_tathmini_na_tekeleza(self):
-        self.assertEqual(tekeleza("x = [1, 2]\ntekeleza('y = urefu(x)')\nchapa(tathmini('y + 1'))\n"), "3\n")
+        self.assertEqual(tekeleza("x = [1, 2]\ntekeleza('y = urefu(x)')\nandika(tathmini('y + 1'))\n"), "3\n")
 
 
 class Maonyesho(unittest.TestCase):
@@ -170,20 +170,20 @@ class Maonyesho(unittest.TestCase):
         self.assertEqual(onyesha([].append), "<njia ongeza ya orodha>")
 
     def test_maandishi_ya_f_na_maandishi(self):
-        msimbo = "chapa(f'{Kweli} {Hakuna} {[Uongo]!r} {2.5:.1f}', maandishi(Kweli), maandishi(7))\n"
+        msimbo = "andika(f'{Kweli} {Hakuna} {[Uongo]!r} {2.5:.1f}', maandishi(Kweli), maandishi(7))\n"
         self.assertEqual(tekeleza(msimbo), "Kweli Hakuna [Uongo] 2.5 Kweli 7\n")
 
     def test_ujumbe_wa_kosa_lililokamatwa(self):
-        msimbo = "jaribu:\n    1 / 0\nisipokuwa KosaLaKugawaKwaSifuri iwe k:\n    chapa(k, wakilisha(k))\n"
+        msimbo = "jaribu:\n    1 / 0\nisipokuwa KosaLaKugawaKwaSifuri iwe k:\n    andika(k, wakilisha(k))\n"
         self.assertEqual(tekeleza(msimbo),
                          "kugawa kwa sifuri KosaLaKugawaKwaSifuri('kugawa kwa sifuri')\n")
 
 
 class Makosa(unittest.TestCase):
     def test_jina_na_pendekezo(self):
-        kosa = kosa_la('chapaa("x")\n')
-        self.assertIn("KosaLaJina: jina 'chapaa' halijafafanuliwa", kosa)
-        self.assertIn("Je, ulimaanisha 'chapa'?", kosa)
+        kosa = kosa_la('andikaa("x")\n')
+        self.assertIn("KosaLaJina: jina 'andikaa' halijafafanuliwa", kosa)
+        self.assertIn("Je, ulimaanisha 'andika'?", kosa)
 
     def test_kugawa_kwa_sifuri(self):
         kosa = kosa_la("x = 1\ny = x / 0\n")
@@ -192,7 +192,7 @@ class Makosa(unittest.TestCase):
         self.assertIn("KosaLaKugawaKwaSifuri: kugawa kwa sifuri", kosa)
 
     def test_sintaksia(self):
-        kosa = kosa_la("kama 3 > 2\n    chapa(1)\n")
+        kosa = kosa_la("kama 3 > 2\n    andika(1)\n")
         self.assertIn("kama 3 > 2\n              ^", kosa)
         self.assertIn("KosaLaSintaksia: ilitarajiwa ':'", kosa)
         self.assertNotIn("ast.py", kosa)
@@ -227,7 +227,7 @@ class Amri(unittest.TestCase):
         self.assertEqual(matokeo.stdout, "Eneo la duara: 78.54\nMzingo: 31.42\n")
 
     def test_kosa_hurudisha_namba_moja(self):
-        matokeo = endesha("tekeleza", "chapa(1/0)")
+        matokeo = endesha("tekeleza", "andika(1/0)")
         self.assertEqual(matokeo.returncode, 1)
         self.assertIn("KosaLaKugawaKwaSifuri", matokeo.stderr)
 

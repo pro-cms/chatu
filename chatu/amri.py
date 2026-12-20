@@ -214,7 +214,7 @@ def kuu(hoja=None):
         return endesha_faili(zaidi[0], zaidi[1:])
     if amri == "tekeleza":
         if not zaidi:
-            return _kosa_la_amri('andika msimbo. Mfano: chatu tekeleza "chapa(2 + 2)"')
+            return _kosa_la_amri('andika msimbo. Mfano: chatu tekeleza "andika(2 + 2)"')
         sys.path.insert(0, "")
         return endesha_msimbo(zaidi[0], "<amri>", zaidi[1:])
     if amri == "onyesha":

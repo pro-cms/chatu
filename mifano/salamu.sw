@@ -8,6 +8,6 @@ fafanua salamu(jina):
 
 
 kwa jina katika ["Asha", "Juma", ""]:
-    chapa(salamu(jina))
+    andika(salamu(jina))
 
-chapa("Je, 5 ni kubwa kuliko 3?", 5 > 3)
+andika("Je, 5 ni kubwa kuliko 3?", 5 > 3)

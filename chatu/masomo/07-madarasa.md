@@ -13,7 +13,7 @@ darasa Akaunti:
 
     fafanua chukua(binafsi, kiasi):
         kama kiasi > binafsi.salio:
-            chapa("Salio halitoshi")
+            andika("Salio halitoshi")
             rudisha
         binafsi.salio = binafsi.salio - kiasi
 
@@ -23,12 +23,12 @@ darasa Akaunti:
 akaunti = Akaunti("Asha", 5000)
 akaunti.weka(2500)
 akaunti.chukua(10000)
-chapa(akaunti)
+andika(akaunti)
 ```
 
 - `__anzisha__` huitwa kitu kinapoundwa.
 - `binafsi` ni kitu chenyewe.
-- `__maandishi__` huamua kitu kinavyoonekana kikichapwa.
+- `__maandishi__` huamua kitu kinavyoonekana kikiandikwa.
 
 ## Kurithi
 
@@ -43,7 +43,7 @@ darasa Mnyama:
         rudisha "..."
 
     fafanua jitambulishe(binafsi):
-        chapa(f"{binafsi.jina} husema {binafsi.sauti()}")
+        andika(f"{binafsi.jina} husema {binafsi.sauti()}")
 
 darasa Mbwa(Mnyama):
     fafanua sauti(binafsi):

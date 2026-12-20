@@ -9,7 +9,7 @@ pamoja fungua("orodha.txt", "andika") iwe faili:
 
 pamoja fungua("orodha.txt") iwe faili:
     kwa mstari katika faili:
-        chapa(mstari.nyoa())
+        andika(mstari.nyoa())
 ```
 
 Hali za kufungua faili ni `"soma"` (kawaida), `"andika"` (hufuta yaliyokuwepo) na `"ongeza"` (huandika mwishoni). `pamoja` hufunga faili lenyewe ukimaliza.
@@ -21,7 +21,7 @@ Programu ikikutana na tatizo, Chatu hueleza kosa na mstari lilipotokea:
 ```
 Ufuatiliaji wa kosa (hatua ya mwisho iko chini):
   Faili "hesabu.sw", mstari 2, katika <moduli>
-    chapa(10 / idadi)
+    andika(10 / idadi)
 KosaLaKugawaKwaSifuri: kugawa kwa sifuri
 ```
 
@@ -34,20 +34,20 @@ fafanua gawa_salama(a, b):
     jaribu:
         rudisha a / b
     isipokuwa KosaLaKugawaKwaSifuri:
-        chapa("Huwezi kugawa kwa sifuri")
+        andika("Huwezi kugawa kwa sifuri")
         rudisha Hakuna
 
-chapa(gawa_salama(10, 2))
-chapa(gawa_salama(10, 0))
+andika(gawa_salama(10, 2))
+andika(gawa_salama(10, 0))
 ```
 
 ```chatu
 jaribu:
     umri = namba("ishirini")
 isipokuwa KosaLaThamani iwe kosa:
-    chapa("Hiyo si namba:", kosa)
+    andika("Hiyo si namba:", kosa)
 hatimaye:
-    chapa("Tumemaliza")
+    andika("Tumemaliza")
 ```
 
 Makosa yanayotokea zaidi:

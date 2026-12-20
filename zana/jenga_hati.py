@@ -149,7 +149,7 @@ MFANO = '''fafanua salamu(jina):
         rudisha f"Habari, {jina}!"
 
 kwa jina katika ["Asha", "Juma", ""]:
-    chapa(salamu(jina))'''
+    andika(salamu(jina))'''
 
 
 def nyumbani(orodha_ya_masomo):
@@ -239,10 +239,10 @@ JARIBU = """
 HATI_YA_UWANJA = """<script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
 <script>
 const MFANO = `jina = "dunia"
-chapa(f"Habari, {jina}!")
+andika(f"Habari, {jina}!")
 
 kwa i katika masafa(1, 6):
-    chapa(i, "x 7 =", i * 7)
+    andika(i, "x 7 =", i * 7)
 `;
 const msimbo = document.getElementById("msimbo");
 const matokeo = document.getElementById("matokeo");
