@@ -93,8 +93,8 @@ faharasa=indexes dhahania=abstract jina_la_programu=app_label
 ya_karibuni_kwa=get_latest_by ruhusa=permissions
 """)
 _MASWALI = m("""
-zote=all chuja=filter bila=exclude pata=get unda=create pata_au_unda=get_or_create
-sasisha_au_unda=update_or_create panga_kwa=order_by idadi=count ipo=exists
+zote=all chuja=filter bila=exclude pata=get tengeneza=create pata_au_tengeneza=get_or_create
+sasisha_au_tengeneza=update_or_create panga_kwa=order_by idadi=count ipo=exists
 wa_kwanza=first wa_mwisho=last kama_kamusi=values kama_orodha=values_list
 sasisha=update tofauti=distinct pindua=reverse bila_kitu=none jumlisha=aggregate
 kokotoa=annotate leta_husiani=select_related

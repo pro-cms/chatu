@@ -29,7 +29,7 @@ def tekeleza(msimbo):
     """Endesha msimbo wa Chatu; rudisha kilichoandikwa."""
     matokeo = io.StringIO()
     eneo = {"__builtins__": VIJENGWA_VYA_CHATU, "__name__": "jaribio", "_matokeo": matokeo}
-    kichwa = "fafanua andika(*v, **h):\n    __builtins__['andika'](*v, faili=_matokeo, **h)\n"
+    kichwa = "unda andika(*v, **h):\n    __builtins__['andika'](*v, faili=_matokeo, **h)\n"
     exec(andaa(kichwa + msimbo, "<jaribio>"), eneo)
     return matokeo.getvalue()
 
@@ -105,7 +105,7 @@ class MajinaYaMtumiaji(unittest.TestCase):
     def test_sifa_za_darasa_la_mtumiaji(self):
         msimbo = (
             "darasa Bidhaa:\n"
-            "    fafanua __anzisha__(binafsi):\n"
+            "    unda __anzisha__(binafsi):\n"
             "        binafsi.gawa = 'yangu'\n"
             "        binafsi.jina = 'mkate'\n"
             "b = Bidhaa()\n"
@@ -114,7 +114,7 @@ class MajinaYaMtumiaji(unittest.TestCase):
         self.assertEqual(tekeleza(msimbo), "yangu mkate {'gawa': 'yangu', 'jina': 'mkate'}\n")
 
     def test_hoja_za_kazi_ya_mtumiaji(self):
-        msimbo = "fafanua f(ufunguo, kinyume=1):\n    rudisha ufunguo + kinyume\nandika(f(ufunguo=1, kinyume=2))\n"
+        msimbo = "unda f(ufunguo, kinyume=1):\n    rudisha ufunguo + kinyume\nandika(f(ufunguo=1, kinyume=2))\n"
         self.assertEqual(tekeleza(msimbo), "3\n")
 
 
@@ -136,7 +136,7 @@ class Lugha(unittest.TestCase):
     def test_kubadilisha_njia_ya_mzazi(self):
         msimbo = (
             "darasa Mara2(orodha):\n"
-            "    fafanua ongeza(binafsi, kitu):\n"
+            "    unda ongeza(binafsi, kitu):\n"
             "        mzazi().ongeza(kitu * 2)\n"
             "y = Mara2()\ny.ongeza(5)\ny.append(1)\nandika(y)\n"
         )
@@ -233,7 +233,7 @@ class Amri(unittest.TestCase):
 
     def test_onyesha(self):
         self.assertIn("Chatu", endesha("onyesha", "toleo").stdout)
-        self.assertIn("fafanua", endesha("onyesha", "maneno").stdout)
+        self.assertIn("unda", endesha("onyesha", "maneno").stdout)
         self.assertEqual(endesha("haipo").returncode, 2)
 
     def test_dirisha_la_maingiliano(self):

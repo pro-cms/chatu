@@ -8,7 +8,7 @@ Kiendelezi hiki huifanya VS Code ielewe faili za Chatu (`.sw`), lugha ya program
   namba, maandishi na thamani zilizo ndani ya `f"..."` hupata rangi zake.
 - **Maelezo:** weka kishale juu ya neno lolote upate maana yake na mfano, kwa Kiswahili.
 - **Ukamilishaji:** unapoandika, hupendekezwa maneno ya lugha, vijengwa, makosa, moduli na njia.
-- **Vifupisho:** andika `kama`, `kwa`, `fafanua`, `darasa`, `jaribu` au `tumia`, kisha bonyeza Tab.
+- **Vifupisho:** andika `kama`, `kwa`, `unda`, `darasa`, `jaribu` au `tumia`, kisha bonyeza Tab.
 - **Kuendesha:** bonyeza kitufe cha kuendesha juu kulia, au F5.
 - **Makosa:** kila unapohifadhi, kosa la sintaksia hupigiwa mstari na kuelezwa kwa Kiswahili.
 - **Muhtasari:** kazi na madarasa ya faili huonekana kwenye sehemu ya Outline.

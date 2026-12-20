@@ -12,7 +12,7 @@
  "wordPattern": "[\\p{L}_][\\p{L}\\p{N}_]*",
  "folding": {"offSide": true, "markers": {"start": "^\\s*#\\s*eneo\\b", "end": "^\\s*#\\s*mwisho_eneo\\b"}},
  "indentationRules": {
-  "increaseIndentPattern": "^\\s*(kama|au_kama|sivyo|kwa|wakati|fafanua|darasa|jaribu|shika|hatimaye|tumia|linganisha|ikiwa|sambamba)\\b.*:\\s*(#.*)?$",
+  "increaseIndentPattern": "^\\s*(kama|au_kama|sivyo|kwa|wakati|unda|darasa|jaribu|shika|hatimaye|tumia|linganisha|ikiwa|sambamba)\\b.*:\\s*(#.*)?$",
   "decreaseIndentPattern": "^\\s*(au_kama|sivyo|shika|hatimaye)\\b.*:\\s*(#.*)?$"
  },
  "onEnterRules": [

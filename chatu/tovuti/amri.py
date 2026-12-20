@@ -42,7 +42,7 @@ kutoka tovuti.vipengele leta Ukurasa, Kichwa, Aya, Kiungo, Kadi, Safu
 MENYU = [("Nyumbani", "/"), ("Usimamizi", "/usimamizi/")]
 
 
-fafanua nyumbani(ombi):
+unda nyumbani(ombi):
     ukurasa = Ukurasa("{jina}", menyu=MENYU)
     ukurasa.ongeza(
         Kichwa("Karibu kwenye {jina}!"),
@@ -74,7 +74,7 @@ darasa {Kitu}(miundo.Muundo):
         jina_la_kuonyesha = "{kitu}"
         jina_la_wingi = "{programu}"
 
-    fafanua __maandishi__(binafsi):
+    unda __maandishi__(binafsi):
         rudisha binafsi.jina
 '''
 
@@ -100,7 +100,7 @@ kutoka .miundo leta {Kitu}
 MENYU = [("Nyumbani", "/"), ("{Programu}", "/{programu}/"), ("Usimamizi", "/usimamizi/")]
 
 
-fafanua orodha_ya_vitu(ombi):
+unda orodha_ya_vitu(ombi):
     vitu = {Kitu}.vitu.zote()
     ukurasa = Ukurasa("{Programu}", menyu=MENYU)
     ukurasa.ongeza(Kichwa("{Programu}"))
@@ -115,9 +115,9 @@ fafanua orodha_ya_vitu(ombi):
     rudisha ukurasa.jibu(ombi)
 
 
-fafanua ongeza_kitu(ombi):
+unda ongeza_kitu(ombi):
     kama ombi.imetumwa:
-        {Kitu}.vitu.unda(jina=ombi.TUMA["jina"], maelezo=ombi.TUMA.pata("maelezo", ""))
+        {Kitu}.vitu.tengeneza(jina=ombi.TUMA["jina"], maelezo=ombi.TUMA.pata("maelezo", ""))
         rudisha elekeza("/{programu}/")
     ukurasa = Ukurasa("Ongeza", menyu=MENYU)
     ukurasa.ongeza(

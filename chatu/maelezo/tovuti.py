@@ -107,9 +107,9 @@ zote: Hurudisha vitu vyote vya muundo vilivyomo kwenye hifadhidata. Mfano: Kitab
 chuja: Hurudisha vitu vinavyotimiza masharti yote yaliyotolewa. Mfano: Kitabu.vitu.chuja(mwaka=2024, jina__ina="chatu").
 bila: Hurudisha vitu visivyotimiza masharti; ni kinyume cha chuja. Mfano: Kitabu.vitu.bila(mwaka=2024).
 pata: Hurudisha kitu kimoja tu kinachotimiza masharti. Hutoa KosaLaKutokuwepo kisipopatikana, na KosaLaVingi vikipatikana zaidi ya kimoja.
-unda: Hutengeneza kitu kipya, hukihifadhi kwenye hifadhidata na kukirudisha. Mfano: Bidhaa.vitu.unda(jina="Sukari", bei=3200).
-pata_au_unda: Hutafuta kitu chenye masharti hayo; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa.
-sasisha_au_unda: Husasisha kitu kinachotimiza masharti kwa thamani za chaguo_msingi_za; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa.
+tengeneza: Hutengeneza kitu kipya, hukihifadhi kwenye hifadhidata na kukirudisha. Mfano: Bidhaa.vitu.tengeneza(jina="Sukari", bei=3200).
+pata_au_tengeneza: Hutafuta kitu chenye masharti hayo; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa.
+sasisha_au_tengeneza: Husasisha kitu kinachotimiza masharti kwa thamani za chaguo_msingi_za; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa.
 panga_kwa: Hupanga vitu kwa uga uliotajwa; kistari mbele ya jina hupanga kwa kushuka. Mfano: Bidhaa.vitu.panga_kwa("-bei").
 idadi: Hurudisha namba ya vitu vilivyomo, kwa kuihesabu ndani ya hifadhidata. Mfano: Kitabu.vitu.chuja(mwaka=2024).idadi().
 ipo: Hurudisha Kweli kama kuna angalau kitu kimoja, la sivyo Uongo. Mfano: kama vitabu.ipo().
@@ -394,7 +394,7 @@ FomuYaKuingia: Fomu iliyotayarishwa ya kuingia: hupokea jina la mtumiaji na nywi
 """)
 
 MAJINA["django.contrib.auth.decorators"] = mistari("""
-lazima_aingie: Kipambo cha mtazamo: mtumiaji ambaye hajaingia hupelekwa kwenye ukurasa wa kuingia. Mfano: @lazima_aingie juu ya fafanua.
+lazima_aingie: Kipambo cha mtazamo: mtumiaji ambaye hajaingia hupelekwa kwenye ukurasa wa kuingia. Mfano: @lazima_aingie juu ya unda.
 """)
 
 MAJINA["django.contrib.auth.views"] = mistari("""

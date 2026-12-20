@@ -158,10 +158,10 @@ MIFANO_RAHISI = [
     ("Orodha", "Hifadhi vitu vingi pamoja.",
      'matunda = ["embe", "ndizi", "papai"]\nmatunda.ongeza("nanasi")\nkwa tunda katika matunda:\n    andika("Napenda", tunda)'),
     ("Kazi", "Ipe kazi jina, kisha itumie tena na tena.",
-     'fafanua salimia(jina):\n    andika("Habari,", jina + "!")\n\nsalimia("Asha")\nsalimia("Juma")'),
+     'unda salimia(jina):\n    andika("Habari,", jina + "!")\n\nsalimia("Asha")\nsalimia("Juma")'),
 ]
 
-MFANO = '''fafanua salamu(jina):
+MFANO = '''unda salamu(jina):
     kama jina == "":
         rudisha "Habari, mgeni!"
     sivyo:
@@ -309,7 +309,7 @@ KIHARIRI = f"""
 <tr><td>Rangi za msimbo</td><td>Maneno ya lugha, vijengwa, makosa, majina ya kazi na madarasa, hoja, namba, maandishi, maoni na thamani zilizo ndani ya <code>f"..."</code> hupata rangi tofauti.</td></tr>
 <tr><td>Maelezo ya neno</td><td>Weka kishale juu ya neno lolote upate maana yake na mfano, kwa Kiswahili.</td></tr>
 <tr><td>Ukamilishaji</td><td>Unapoandika, hupendekezwa maneno ya lugha, vijengwa, makosa, moduli baada ya <code>leta</code>, na njia baada ya nukta.</td></tr>
-<tr><td>Vifupisho</td><td>Andika <code>kama</code>, <code>kwa</code>, <code>fafanua</code>, <code>darasa</code>, <code>jaribu</code> au <code>tumia</code>, kisha bonyeza Tab kupata umbo zima.</td></tr>
+<tr><td>Vifupisho</td><td>Andika <code>kama</code>, <code>kwa</code>, <code>unda</code>, <code>darasa</code>, <code>jaribu</code> au <code>tumia</code>, kisha bonyeza Tab kupata umbo zima.</td></tr>
 <tr><td>Kuendesha</td><td>Bonyeza kitufe cha kuendesha kilicho juu kulia, au F5.</td></tr>
 <tr><td>Makosa</td><td>Kila unapohifadhi, kosa la sintaksia hupigiwa mstari mwekundu na kuelezwa kwa Kiswahili.</td></tr>
 <tr><td>Kusogeza ndani</td><td>Ukibonyeza Enter baada ya mstari unaoishia na nukta-pacha, mstari mpya husogezwa ndani wenyewe.</td></tr>
@@ -323,11 +323,11 @@ KIHARIRI = f"""
     'kutoka takwimu leta wastani',
     '',
     'darasa Mwanafunzi:',
-    '    fafanua __anzisha__(binafsi, jina, alama):',
+    '    unda __anzisha__(binafsi, jina, alama):',
     '        binafsi.jina = jina',
     '        binafsi.alama = alama',
     '',
-    '    fafanua daraja(binafsi):',
+    '    unda daraja(binafsi):',
     '        kama wastani(binafsi.alama) >= 50:',
     '            rudisha "amefaulu"',
     '        rudisha "hajafaulu"',

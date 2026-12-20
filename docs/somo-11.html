@@ -34,11 +34,11 @@ darasa Bidhaa(miundo.Muundo):
     bei = miundo.UgaWaNamba()
     ipo_dukani = miundo.UgaWaBuli(chaguo_msingi=Kweli)
 
-    fafanua __maandishi__(binafsi):
+    unda __maandishi__(binafsi):
         rudisha binafsi.jina</code></pre></div>
 <p>Kila unapobadilisha miundo, endesha <code>chatu andaa hifadhidata</code>.</p>
 <h2>Kutafuta na kuhifadhi</h2>
-<div class="msimbo"><pre><code>Bidhaa.vitu.unda(jina=&quot;Sukari&quot;, bei=3200)
+<div class="msimbo"><pre><code>Bidhaa.vitu.tengeneza(jina=&quot;Sukari&quot;, bei=3200)
 
 zote = Bidhaa.vitu.zote()
 rahisi = Bidhaa.vitu.chuja(bei__ndogo_kuliko=5000).panga_kwa(&quot;bei&quot;)
@@ -50,7 +50,7 @@ sukari.hifadhi()</code></pre></div>
 <div class="msimbo"><pre><code>kutoka tovuti.vipengele leta Ukurasa, Kichwa, Jedwali
 kutoka .miundo leta Bidhaa
 
-fafanua orodha_ya_bidhaa(ombi):
+unda orodha_ya_bidhaa(ombi):
     ukurasa = Ukurasa(&quot;Bidhaa&quot;)
     ukurasa.ongeza(
         Kichwa(&quot;Bidhaa zetu&quot;),
@@ -61,9 +61,9 @@ fafanua orodha_ya_bidhaa(ombi):
 <div class="msimbo"><pre><code>kutoka tovuti.mkato leta elekeza
 kutoka tovuti.vipengele leta Ukurasa, Fomu, Ingizo
 
-fafanua ongeza_bidhaa(ombi):
+unda ongeza_bidhaa(ombi):
     kama ombi.imetumwa:
-        Bidhaa.vitu.unda(jina=ombi.TUMA[&quot;jina&quot;], bei=namba(ombi.TUMA[&quot;bei&quot;]))
+        Bidhaa.vitu.tengeneza(jina=ombi.TUMA[&quot;jina&quot;], bei=namba(ombi.TUMA[&quot;bei&quot;]))
         rudisha elekeza(&quot;/bidhaa/&quot;)
     ukurasa = Ukurasa(&quot;Ongeza bidhaa&quot;)
     ukurasa.ongeza(Fomu(Ingizo(&quot;jina&quot;, &quot;Jina&quot;), Ingizo(&quot;bei&quot;, &quot;Bei&quot;, aina=&quot;namba&quot;),

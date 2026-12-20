@@ -124,25 +124,35 @@ kwa i katika masafa(6):
 Kauli isiyofanya chochote. Hutumika mahali ambapo lugha inahitaji mstari lakini bado
 huna cha kuandika, kama kazi au darasa utakalolijaza baadaye.
 ---
-fafanua kazi_ya_baadaye():
+unda kazi_ya_baadaye():
     pita
 
 kazi_ya_baadaye()
-@ fafanua
-Hutengeneza kazi: kifungu cha maagizo chenye jina, unachoweza kukiita mara nyingi.
-Majina ndani ya mabano ni hoja ambazo kazi hupokea. Hoja inaweza kupewa thamani ya
-kawaida kwa `jina=thamani`.
+@ unda
+Huunda kazi na kuipa jina. Kazi ni kifungu cha maagizo unachokiandika mara moja na
+kukiita mara nyingi. Huandikwa `unda jina(hoja):`, kisha maagizo yake husogezwa ndani
+chini yake. Mambo matatu hutokea: maagizo hayo huhifadhiwa bila kuendeshwa; hoja ambazo
+kazi inapokea hukumbukwa; na jina hupewa kazi hiyo, kama kigeu kinavyopewa thamani.
+Maagizo huendeshwa pale tu unapoiita kazi kwa jina lake na mabano, kama `salimia("Asha")`.
+Kwa hiyo kazi lazima iundwe kabla ya mstari unaoiita. Hoja inaweza kupewa thamani ya
+kawaida kwa `jina=thamani`. `unda` ndani ya darasa huunda njia ya darasa hilo.
+Kwa kuwa `unda` ni neno la lugha, haliwezi kutumika kama jina la kigeu.
 ---
-fafanua salimia(jina, salamu="Habari"):
+unda salimia(jina, salamu="Habari"):
     andika(salamu + ",", jina + "!")
 
+# Hadi hapa hakuna kilichoandikwa: kazi imeundwa tu.
 salimia("Asha")
 salimia("Juma", salamu="Shikamoo")
+
+# Jina la kazi ni kigeu cha kawaida: linaweza kupewa jina jingine.
+karibisha = salimia
+karibisha("Neema")
 @ rudisha
 Humaliza kazi na kurudisha jibu kwa aliyeiita. Kazi isiyo na `rudisha` hurudisha Hakuna.
 Unaweza kurudisha vitu kadhaa kwa kuvitenganisha kwa koma.
 ---
-fafanua eneo_la_mstatili(urefu_wake, upana):
+unda eneo_la_mstatili(urefu_wake, upana):
     rudisha urefu_wake * upana
 
 andika(eneo_la_mstatili(4, 5))
@@ -160,7 +170,7 @@ zote kwa pamoja. Kila `zalisha` hutoa thamani kisha kazi husimama hadi thamani
 inayofuata iombwe. Hufaa kwa mfululizo mrefu bila kujaza kumbukumbu.
 `zalisha kutoka` hutoa kila kitu cha mkusanyiko mwingine.
 ---
-fafanua hesabu_hadi(mwisho):
+unda hesabu_hadi(mwisho):
     i = 1
     wakati i <= mwisho:
         zalisha i
@@ -174,14 +184,14 @@ Kazi ya `__anzisha__` huitwa kila kitu kipya kinapoundwa. `binafsi` ni kitu chen
 Darasa linaweza kurithi darasa jingine kwa kuliandika ndani ya mabano.
 ---
 darasa Mnyama:
-    fafanua __anzisha__(binafsi, jina):
+    unda __anzisha__(binafsi, jina):
         binafsi.jina = jina
 
-    fafanua lia(binafsi):
+    unda lia(binafsi):
         andika(binafsi.jina, "analia")
 
 darasa Paka(Mnyama):
-    fafanua lia(binafsi):
+    unda lia(binafsi):
         andika(binafsi.jina, "anasema nyau")
 
 Paka("Simba mdogo").lia()
@@ -242,7 +252,7 @@ Huleta kosa kwa makusudi, ili kumjulisha anayetumia msimbo wako kwamba jambo si 
 Huandikwa `rusha AinaYaKosa("ujumbe")`. `rusha` peke yake ndani ya `shika` hulirusha
 tena kosa lililoshikwa.
 ---
-fafanua weka_umri(umri):
+unda weka_umri(umri):
     kama umri < 0:
         rusha KosaLaThamani("umri hauwezi kuwa chini ya sifuri")
     rudisha umri
@@ -291,7 +301,7 @@ kazi zote), ili kazi iweze kukibadilisha badala ya kutengeneza kigeu kipya cha n
 ---
 wageni = 0
 
-fafanua pokea_mgeni():
+unda pokea_mgeni():
     kiulimwengu wageni
     wageni = wageni + 1
 
@@ -302,10 +312,10 @@ andika(wageni)
 Hutangaza ndani ya kazi iliyo ndani ya kazi nyingine kwamba jina fulani ni kigeu cha
 kazi ya nje, ili kazi ya ndani iweze kukibadilisha.
 ---
-fafanua tengeneza_kihesabu():
+unda tengeneza_kihesabu():
     idadi = 0
 
-    fafanua ongeza():
+    unda ongeza():
         ya_nje idadi
         idadi = idadi + 1
         rudisha idadi
@@ -340,11 +350,11 @@ linganisha alama:
     ikiwa _:
         andika("Hajafaulu")
 @ sambamba
-Hutangaza kazi ya sambamba: kazi inayoweza kusimama ikisubiri jambo (kama jibu la
+Pamoja na `unda`, huunda kazi ya sambamba: kazi inayoweza kusimama ikisubiri jambo (kama jibu la
 mtandao) na kuziachia kazi nyingine ziendelee. Hutumika pia kama `sambamba kwa` na
 `sambamba tumia`. Ni kwa programu za juu zinazofanya mambo mengi kwa wakati mmoja.
 ---
-sambamba fafanua pakua(anwani):
+sambamba unda pakua(anwani):
     rudisha "maudhui ya " + anwani
 
 andika(aina(pakua).__jina__)
@@ -352,10 +362,10 @@ andika(aina(pakua).__jina__)
 Ndani ya kazi ya sambamba, husubiri kazi nyingine ya sambamba imalize na kupokea jibu
 lake, huku kazi nyingine zikiendelea.
 ---
-sambamba fafanua pakua(anwani):
+sambamba unda pakua(anwani):
     rudisha "maudhui ya " + anwani
 
-sambamba fafanua kuu():
+sambamba unda kuu():
     maudhui = subiri pakua("mfano.tz")
     andika(maudhui)
 
@@ -663,11 +673,11 @@ Ndani ya njia ya darasa, hukupa darasa mzazi ili uite njia yake. Hutumika zaidi 
 `__anzisha__` ya mzazi kabla ya kuongeza mambo ya darasa lako.
 ---
 darasa Mtu:
-    fafanua __anzisha__(binafsi, jina):
+    unda __anzisha__(binafsi, jina):
         binafsi.jina = jina
 
 darasa Mwanafunzi(Mtu):
-    fafanua __anzisha__(binafsi, jina, shule):
+    unda __anzisha__(binafsi, jina, shule):
         mzazi().__anzisha__(jina)
         binafsi.shule = shule
 
@@ -678,12 +688,12 @@ Kipambo kinachogeuza njia ya darasa kuwa sifa: unaisoma bila mabano, lakini tham
 hukokotolewa kila unapoisoma.
 ---
 darasa Mstatili:
-    fafanua __anzisha__(binafsi, urefu_wake, upana):
+    unda __anzisha__(binafsi, urefu_wake, upana):
         binafsi.urefu_wake = urefu_wake
         binafsi.upana = upana
 
     @sifa
-    fafanua eneo(binafsi):
+    unda eneo(binafsi):
         rudisha binafsi.urefu_wake * binafsi.upana
 
 andika(Mstatili(4, 5).eneo)
@@ -693,7 +703,7 @@ ndani ya darasa kwa mpangilio tu.
 ---
 darasa Hesabu:
     @njia_tuli
-    fafanua mara_mbili(x):
+    unda mara_mbili(x):
         rudisha x * 2
 
 andika(Hesabu.mara_mbili(8))
@@ -702,11 +712,11 @@ Kipambo kinachofanya njia ipokee darasa lenyewe (si kitu kimoja) kama hoja ya kw
 Hutumika zaidi kutengeneza njia mbadala za kuunda vitu.
 ---
 darasa Mtu:
-    fafanua __anzisha__(binafsi, jina):
+    unda __anzisha__(binafsi, jina):
         binafsi.jina = jina
 
     @njia_ya_darasa
-    fafanua mgeni(darasa_lenyewe):
+    unda mgeni(darasa_lenyewe):
         rudisha darasa_lenyewe("Mgeni")
 
 andika(Mtu.mgeni().jina)
@@ -760,7 +770,7 @@ andika(heshi("neno") == heshi("neno"))
 Hurudisha kamusi ya sifa za kitu na thamani zake. Bila hoja, ni sawa na `za_ndani()`.
 ---
 darasa Mtu:
-    fafanua __anzisha__(binafsi):
+    unda __anzisha__(binafsi):
         binafsi.jina = "Asha"
 
 andika(vigeu(Mtu()))
@@ -772,7 +782,7 @@ andika(za_kiulimwengu()["bei"])
 @ za_ndani
 Hurudisha kamusi ya majina yaliyopo mahali ulipo sasa (kwa mfano ndani ya kazi) na thamani zake.
 ---
-fafanua onyesha_vigeu():
+unda onyesha_vigeu():
     a = 1
     rudisha za_ndani()
 
@@ -823,7 +833,7 @@ Kama `kifuatacho`, lakini kwa kirudio cha sambamba; hutumika pamoja na `subiri`.
 Thamani maalum inayoandikwa pia kama `...`. Humaanisha "na kadhalika" au "sehemu hii
 itajazwa baadaye". Baadhi ya maktaba za data huitumia kuchagua vipimo vyote.
 ---
-fafanua nitaijaza_baadaye():
+unda nitaijaza_baadaye():
     ...
 
 andika(Kadhalika)
@@ -832,10 +842,10 @@ Thamani maalum ambayo njia za ulinganisho na hesabu za darasa hurudisha kusema
 "sijui kufanya hivi na aina hii", ili lugha ijaribu njia nyingine.
 ---
 darasa Fedha:
-    fafanua __anzisha__(binafsi, kiasi):
+    unda __anzisha__(binafsi, kiasi):
         binafsi.kiasi = kiasi
 
-    fafanua __sawa__(binafsi, nyingine):
+    unda __sawa__(binafsi, nyingine):
         kama si ni_aina(nyingine, Fedha):
             rudisha Haijatekelezwa
         rudisha binafsi.kiasi == nyingine.kiasi
@@ -932,7 +942,7 @@ shika KosaLaSintaksia iwe kosa:
     andika("Kosa la sintaksia limeshikwa")
 @ KosaLaNafasi
 Mistari haijasogezwa ndani ipasavyo. Mistari iliyo chini ya `kama`, `kwa`, `wakati`,
-`fafanua` au `darasa` lazima isogezwe ndani kwa nafasi sawa (kawaida nafasi nne).
+`unda` au `darasa` lazima isogezwe ndani kwa nafasi sawa (kawaida nafasi nne).
 ---
 jaribu:
     tekeleza("kama Kweli:\nandika(1)")
@@ -996,7 +1006,7 @@ Njia hii bado haijaandikwa. Madarasa mama huirusha kwenye njia ambazo madarasa
 yanayorithi yanatakiwa kuziandika wenyewe.
 ---
 darasa Umbo:
-    fafanua eneo(binafsi):
+    unda eneo(binafsi):
         rusha KosaLaHaijatekelezwa("kila umbo liandike eneo lake")
 
 jaribu:
@@ -1007,7 +1017,7 @@ shika KosaLaHaijatekelezwa iwe kosa:
 Kazi imejiita yenyewe mara nyingi mno bila kufika mwisho. Hakikisha kazi inayojiita ina
 sharti la kusimama, na kila wito unalikaribia sharti hilo.
 ---
-fafanua shuka(n):
+unda shuka(n):
     rudisha shuka(n + 1)
 
 jaribu:
@@ -1020,7 +1030,7 @@ unapobadilisha kigeu cha nje ndani ya kazi bila kutangaza `kiulimwengu` au `ya_n
 ---
 idadi = 0
 
-fafanua ongeza():
+unda ongeza():
     idadi = idadi + 1
 
 jaribu:

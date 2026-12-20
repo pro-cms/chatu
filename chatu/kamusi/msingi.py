@@ -16,7 +16,7 @@ MANENO_MSINGI = {
     "vunja": "break",
     "darasa": "class",
     "endelea": "continue",
-    "fafanua": "def",
+    "unda": "def",
     "futa": "del",
     "au_kama": "elif",
     "sivyo": "else",

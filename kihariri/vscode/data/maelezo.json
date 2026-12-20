@@ -58,15 +58,15 @@
   },
   "pita": {
    "maelezo": "Kauli isiyofanya chochote. Hutumika mahali ambapo lugha inahitaji mstari lakini bado huna cha kuandika, kama kazi au darasa utakalolijaza baadaye.",
-   "mfano": "fafanua kazi_ya_baadaye():\n    pita\n\nkazi_ya_baadaye()"
+   "mfano": "unda kazi_ya_baadaye():\n    pita\n\nkazi_ya_baadaye()"
   },
-  "fafanua": {
-   "maelezo": "Hutengeneza kazi: kifungu cha maagizo chenye jina, unachoweza kukiita mara nyingi. Majina ndani ya mabano ni hoja ambazo kazi hupokea. Hoja inaweza kupewa thamani ya kawaida kwa `jina=thamani`.",
-   "mfano": "fafanua salimia(jina, salamu=\"Habari\"):\n    andika(salamu + \",\", jina + \"!\")\n\nsalimia(\"Asha\")\nsalimia(\"Juma\", salamu=\"Shikamoo\")"
+  "unda": {
+   "maelezo": "Huunda kazi na kuipa jina. Kazi ni kifungu cha maagizo unachokiandika mara moja na kukiita mara nyingi. Huandikwa `unda jina(hoja):`, kisha maagizo yake husogezwa ndani chini yake. Mambo matatu hutokea: maagizo hayo huhifadhiwa bila kuendeshwa; hoja ambazo kazi inapokea hukumbukwa; na jina hupewa kazi hiyo, kama kigeu kinavyopewa thamani. Maagizo huendeshwa pale tu unapoiita kazi kwa jina lake na mabano, kama `salimia(\"Asha\")`. Kwa hiyo kazi lazima iundwe kabla ya mstari unaoiita. Hoja inaweza kupewa thamani ya kawaida kwa `jina=thamani`. `unda` ndani ya darasa huunda njia ya darasa hilo. Kwa kuwa `unda` ni neno la lugha, haliwezi kutumika kama jina la kigeu.",
+   "mfano": "unda salimia(jina, salamu=\"Habari\"):\n    andika(salamu + \",\", jina + \"!\")\n\n# Hadi hapa hakuna kilichoandikwa: kazi imeundwa tu.\nsalimia(\"Asha\")\nsalimia(\"Juma\", salamu=\"Shikamoo\")\n\n# Jina la kazi ni kigeu cha kawaida: linaweza kupewa jina jingine.\nkaribisha = salimia\nkaribisha(\"Neema\")"
   },
   "rudisha": {
    "maelezo": "Humaliza kazi na kurudisha jibu kwa aliyeiita. Kazi isiyo na `rudisha` hurudisha Hakuna. Unaweza kurudisha vitu kadhaa kwa kuvitenganisha kwa koma.",
-   "mfano": "fafanua eneo_la_mstatili(urefu_wake, upana):\n    rudisha urefu_wake * upana\n\nandika(eneo_la_mstatili(4, 5))"
+   "mfano": "unda eneo_la_mstatili(urefu_wake, upana):\n    rudisha urefu_wake * upana\n\nandika(eneo_la_mstatili(4, 5))"
   },
   "lamda": {
    "maelezo": "Hutengeneza kazi ndogo isiyo na jina, ya usemi mmoja tu. Huandikwa `lamda hoja: usemi`. Hufaa pale unapohitaji kazi fupi mara moja, kama ufunguo wa kupanga.",
@@ -74,11 +74,11 @@
   },
   "zalisha": {
    "maelezo": "Hutumika ndani ya kazi kuifanya kizalishi: kazi inayotoa thamani moja moja badala ya zote kwa pamoja. Kila `zalisha` hutoa thamani kisha kazi husimama hadi thamani inayofuata iombwe. Hufaa kwa mfululizo mrefu bila kujaza kumbukumbu. `zalisha kutoka` hutoa kila kitu cha mkusanyiko mwingine.",
-   "mfano": "fafanua hesabu_hadi(mwisho):\n    i = 1\n    wakati i <= mwisho:\n        zalisha i\n        i = i + 1\n\nkwa namba_moja katika hesabu_hadi(3):\n    andika(namba_moja)"
+   "mfano": "unda hesabu_hadi(mwisho):\n    i = 1\n    wakati i <= mwisho:\n        zalisha i\n        i = i + 1\n\nkwa namba_moja katika hesabu_hadi(3):\n    andika(namba_moja)"
   },
   "darasa": {
    "maelezo": "Hutengeneza darasa: kiolezo cha kuunda vitu vyenye sifa (data) na njia (kazi) zake. Kazi ya `__anzisha__` huitwa kila kitu kipya kinapoundwa. `binafsi` ni kitu chenyewe. Darasa linaweza kurithi darasa jingine kwa kuliandika ndani ya mabano.",
-   "mfano": "darasa Mnyama:\n    fafanua __anzisha__(binafsi, jina):\n        binafsi.jina = jina\n\n    fafanua lia(binafsi):\n        andika(binafsi.jina, \"analia\")\n\ndarasa Paka(Mnyama):\n    fafanua lia(binafsi):\n        andika(binafsi.jina, \"anasema nyau\")\n\nPaka(\"Simba mdogo\").lia()"
+   "mfano": "darasa Mnyama:\n    unda __anzisha__(binafsi, jina):\n        binafsi.jina = jina\n\n    unda lia(binafsi):\n        andika(binafsi.jina, \"analia\")\n\ndarasa Paka(Mnyama):\n    unda lia(binafsi):\n        andika(binafsi.jina, \"anasema nyau\")\n\nPaka(\"Simba mdogo\").lia()"
   },
   "leta": {
    "maelezo": "Huleta moduli (faili au maktaba yenye kazi zilizo tayari) ili uitumie kwenye programu. Baada ya kuleta, tumia `moduli.jina`. Pia huleta faili zako nyingine za `.sw`.",
@@ -106,7 +106,7 @@
   },
   "rusha": {
    "maelezo": "Huleta kosa kwa makusudi, ili kumjulisha anayetumia msimbo wako kwamba jambo si sahihi. Huandikwa `rusha AinaYaKosa(\"ujumbe\")`. `rusha` peke yake ndani ya `shika` hulirusha tena kosa lililoshikwa.",
-   "mfano": "fafanua weka_umri(umri):\n    kama umri < 0:\n        rusha KosaLaThamani(\"umri hauwezi kuwa chini ya sifuri\")\n    rudisha umri\n\njaribu:\n    weka_umri(-5)\nshika KosaLaThamani iwe kosa:\n    andika(kosa)"
+   "mfano": "unda weka_umri(umri):\n    kama umri < 0:\n        rusha KosaLaThamani(\"umri hauwezi kuwa chini ya sifuri\")\n    rudisha umri\n\njaribu:\n    weka_umri(-5)\nshika KosaLaThamani iwe kosa:\n    andika(kosa)"
   },
   "thibitisha": {
    "maelezo": "Hukagua kwamba sharti ni kweli. Likiwa si kweli, programu husimama kwa KosaLaUthibitisho pamoja na ujumbe ulioutoa. Hutumika kujihakikishia kwamba msimbo unafanya unavyotarajia.",
@@ -126,11 +126,11 @@
   },
   "kiulimwengu": {
    "maelezo": "Hutangaza ndani ya kazi kwamba jina fulani ni kigeu cha programu nzima (kilicho nje ya kazi zote), ili kazi iweze kukibadilisha badala ya kutengeneza kigeu kipya cha ndani.",
-   "mfano": "wageni = 0\n\nfafanua pokea_mgeni():\n    kiulimwengu wageni\n    wageni = wageni + 1\n\npokea_mgeni()\npokea_mgeni()\nandika(wageni)"
+   "mfano": "wageni = 0\n\nunda pokea_mgeni():\n    kiulimwengu wageni\n    wageni = wageni + 1\n\npokea_mgeni()\npokea_mgeni()\nandika(wageni)"
   },
   "ya_nje": {
    "maelezo": "Hutangaza ndani ya kazi iliyo ndani ya kazi nyingine kwamba jina fulani ni kigeu cha kazi ya nje, ili kazi ya ndani iweze kukibadilisha.",
-   "mfano": "fafanua tengeneza_kihesabu():\n    idadi = 0\n\n    fafanua ongeza():\n        ya_nje idadi\n        idadi = idadi + 1\n        rudisha idadi\n\n    rudisha ongeza\n\nhesabu = tengeneza_kihesabu()\nhesabu()\nandika(hesabu())"
+   "mfano": "unda tengeneza_kihesabu():\n    idadi = 0\n\n    unda ongeza():\n        ya_nje idadi\n        idadi = idadi + 1\n        rudisha idadi\n\n    rudisha ongeza\n\nhesabu = tengeneza_kihesabu()\nhesabu()\nandika(hesabu())"
   },
   "linganisha": {
    "maelezo": "Hulinganisha thamani moja na maumbo kadhaa, moja baada ya jingine, na kuendesha sehemu ya `ikiwa` ya kwanza inayolingana. Ni njia safi ya kuandika maamuzi mengi juu ya kitu kimoja.",
@@ -141,12 +141,12 @@
    "mfano": "alama = 75\nlinganisha alama:\n    ikiwa 100:\n        andika(\"Kamili\")\n    ikiwa x kama x >= 50:\n        andika(\"Amefaulu\")\n    ikiwa _:\n        andika(\"Hajafaulu\")"
   },
   "sambamba": {
-   "maelezo": "Hutangaza kazi ya sambamba: kazi inayoweza kusimama ikisubiri jambo (kama jibu la mtandao) na kuziachia kazi nyingine ziendelee. Hutumika pia kama `sambamba kwa` na `sambamba tumia`. Ni kwa programu za juu zinazofanya mambo mengi kwa wakati mmoja.",
-   "mfano": "sambamba fafanua pakua(anwani):\n    rudisha \"maudhui ya \" + anwani\n\nandika(aina(pakua).__jina__)"
+   "maelezo": "Pamoja na `unda`, huunda kazi ya sambamba: kazi inayoweza kusimama ikisubiri jambo (kama jibu la mtandao) na kuziachia kazi nyingine ziendelee. Hutumika pia kama `sambamba kwa` na `sambamba tumia`. Ni kwa programu za juu zinazofanya mambo mengi kwa wakati mmoja.",
+   "mfano": "sambamba unda pakua(anwani):\n    rudisha \"maudhui ya \" + anwani\n\nandika(aina(pakua).__jina__)"
   },
   "subiri": {
    "maelezo": "Ndani ya kazi ya sambamba, husubiri kazi nyingine ya sambamba imalize na kupokea jibu lake, huku kazi nyingine zikiendelea.",
-   "mfano": "sambamba fafanua pakua(anwani):\n    rudisha \"maudhui ya \" + anwani\n\nsambamba fafanua kuu():\n    maudhui = subiri pakua(\"mfano.tz\")\n    andika(maudhui)\n\nandika(aina(kuu).__jina__)"
+   "mfano": "sambamba unda pakua(anwani):\n    rudisha \"maudhui ya \" + anwani\n\nsambamba unda kuu():\n    maudhui = subiri pakua(\"mfano.tz\")\n    andika(maudhui)\n\nandika(aina(kuu).__jina__)"
   }
  },
  "vijengwa": {
@@ -352,19 +352,19 @@
   },
   "mzazi": {
    "maelezo": "Ndani ya njia ya darasa, hukupa darasa mzazi ili uite njia yake. Hutumika zaidi kuita `__anzisha__` ya mzazi kabla ya kuongeza mambo ya darasa lako.",
-   "mfano": "darasa Mtu:\n    fafanua __anzisha__(binafsi, jina):\n        binafsi.jina = jina\n\ndarasa Mwanafunzi(Mtu):\n    fafanua __anzisha__(binafsi, jina, shule):\n        mzazi().__anzisha__(jina)\n        binafsi.shule = shule\n\nm = Mwanafunzi(\"Neema\", \"Azania\")\nandika(m.jina, m.shule)"
+   "mfano": "darasa Mtu:\n    unda __anzisha__(binafsi, jina):\n        binafsi.jina = jina\n\ndarasa Mwanafunzi(Mtu):\n    unda __anzisha__(binafsi, jina, shule):\n        mzazi().__anzisha__(jina)\n        binafsi.shule = shule\n\nm = Mwanafunzi(\"Neema\", \"Azania\")\nandika(m.jina, m.shule)"
   },
   "sifa": {
    "maelezo": "Kipambo kinachogeuza njia ya darasa kuwa sifa: unaisoma bila mabano, lakini thamani yake hukokotolewa kila unapoisoma.",
-   "mfano": "darasa Mstatili:\n    fafanua __anzisha__(binafsi, urefu_wake, upana):\n        binafsi.urefu_wake = urefu_wake\n        binafsi.upana = upana\n\n    @sifa\n    fafanua eneo(binafsi):\n        rudisha binafsi.urefu_wake * binafsi.upana\n\nandika(Mstatili(4, 5).eneo)"
+   "mfano": "darasa Mstatili:\n    unda __anzisha__(binafsi, urefu_wake, upana):\n        binafsi.urefu_wake = urefu_wake\n        binafsi.upana = upana\n\n    @sifa\n    unda eneo(binafsi):\n        rudisha binafsi.urefu_wake * binafsi.upana\n\nandika(Mstatili(4, 5).eneo)"
   },
   "njia_tuli": {
    "maelezo": "Kipambo kinachofanya njia ya darasa isipokee `binafsi`: ni kazi ya kawaida iliyowekwa ndani ya darasa kwa mpangilio tu.",
-   "mfano": "darasa Hesabu:\n    @njia_tuli\n    fafanua mara_mbili(x):\n        rudisha x * 2\n\nandika(Hesabu.mara_mbili(8))"
+   "mfano": "darasa Hesabu:\n    @njia_tuli\n    unda mara_mbili(x):\n        rudisha x * 2\n\nandika(Hesabu.mara_mbili(8))"
   },
   "njia_ya_darasa": {
    "maelezo": "Kipambo kinachofanya njia ipokee darasa lenyewe (si kitu kimoja) kama hoja ya kwanza. Hutumika zaidi kutengeneza njia mbadala za kuunda vitu.",
-   "mfano": "darasa Mtu:\n    fafanua __anzisha__(binafsi, jina):\n        binafsi.jina = jina\n\n    @njia_ya_darasa\n    fafanua mgeni(darasa_lenyewe):\n        rudisha darasa_lenyewe(\"Mgeni\")\n\nandika(Mtu.mgeni().jina)"
+   "mfano": "darasa Mtu:\n    unda __anzisha__(binafsi, jina):\n        binafsi.jina = jina\n\n    @njia_ya_darasa\n    unda mgeni(darasa_lenyewe):\n        rudisha darasa_lenyewe(\"Mgeni\")\n\nandika(Mtu.mgeni().jina)"
   },
   "pata_sifa": {
    "maelezo": "Hurudisha sifa ya kitu kwa kutaja jina lake kama maandishi. Hoja ya tatu ni thamani ya kurudisha sifa isipokuwepo.",
@@ -396,7 +396,7 @@
   },
   "vigeu": {
    "maelezo": "Hurudisha kamusi ya sifa za kitu na thamani zake. Bila hoja, ni sawa na `za_ndani()`.",
-   "mfano": "darasa Mtu:\n    fafanua __anzisha__(binafsi):\n        binafsi.jina = \"Asha\"\n\nandika(vigeu(Mtu()))"
+   "mfano": "darasa Mtu:\n    unda __anzisha__(binafsi):\n        binafsi.jina = \"Asha\"\n\nandika(vigeu(Mtu()))"
   },
   "za_kiulimwengu": {
    "maelezo": "Hurudisha kamusi ya majina yote ya programu nzima (yaliyo nje ya kazi) na thamani zake.",
@@ -404,7 +404,7 @@
   },
   "za_ndani": {
    "maelezo": "Hurudisha kamusi ya majina yaliyopo mahali ulipo sasa (kwa mfano ndani ya kazi) na thamani zake.",
-   "mfano": "fafanua onyesha_vigeu():\n    a = 1\n    rudisha za_ndani()\n\nandika(onyesha_vigeu())"
+   "mfano": "unda onyesha_vigeu():\n    a = 1\n    rudisha za_ndani()\n\nandika(onyesha_vigeu())"
   },
   "tathmini": {
    "maelezo": "Hukokotoa usemi wa Chatu ulioandikwa kama maandishi na kurudisha jibu lake. Usiutumie kwa maandishi kutoka kwa watu usiowaamini.",
@@ -452,11 +452,11 @@
   },
   "Kadhalika": {
    "maelezo": "Thamani maalum inayoandikwa pia kama `...`. Humaanisha \"na kadhalika\" au \"sehemu hii itajazwa baadaye\". Baadhi ya maktaba za data huitumia kuchagua vipimo vyote.",
-   "mfano": "fafanua nitaijaza_baadaye():\n    ...\n\nandika(Kadhalika)"
+   "mfano": "unda nitaijaza_baadaye():\n    ...\n\nandika(Kadhalika)"
   },
   "Haijatekelezwa": {
    "maelezo": "Thamani maalum ambayo njia za ulinganisho na hesabu za darasa hurudisha kusema \"sijui kufanya hivi na aina hii\", ili lugha ijaribu njia nyingine.",
-   "mfano": "darasa Fedha:\n    fafanua __anzisha__(binafsi, kiasi):\n        binafsi.kiasi = kiasi\n\n    fafanua __sawa__(binafsi, nyingine):\n        kama si ni_aina(nyingine, Fedha):\n            rudisha Haijatekelezwa\n        rudisha binafsi.kiasi == nyingine.kiasi\n\nandika(Fedha(5) == Fedha(5))"
+   "mfano": "darasa Fedha:\n    unda __anzisha__(binafsi, kiasi):\n        binafsi.kiasi = kiasi\n\n    unda __sawa__(binafsi, nyingine):\n        kama si ni_aina(nyingine, Fedha):\n            rudisha Haijatekelezwa\n        rudisha binafsi.kiasi == nyingine.kiasi\n\nandika(Fedha(5) == Fedha(5))"
   }
  },
  "makosa": {
@@ -501,7 +501,7 @@
    "mfano": "jaribu:\n    tekeleza(\"kama 5 > 3\\n    andika(1)\")\nshika KosaLaSintaksia iwe kosa:\n    andika(\"Kosa la sintaksia limeshikwa\")"
   },
   "KosaLaNafasi": {
-   "maelezo": "Mistari haijasogezwa ndani ipasavyo. Mistari iliyo chini ya `kama`, `kwa`, `wakati`, `fafanua` au `darasa` lazima isogezwe ndani kwa nafasi sawa (kawaida nafasi nne).",
+   "maelezo": "Mistari haijasogezwa ndani ipasavyo. Mistari iliyo chini ya `kama`, `kwa`, `wakati`, `unda` au `darasa` lazima isogezwe ndani kwa nafasi sawa (kawaida nafasi nne).",
    "mfano": "jaribu:\n    tekeleza(\"kama Kweli:\\nandika(1)\")\nshika KosaLaNafasi:\n    andika(\"Mstari wa pili ulipaswa kusogezwa ndani\")"
   },
   "KosaLaTabo": {
@@ -546,15 +546,15 @@
   },
   "KosaLaHaijatekelezwa": {
    "maelezo": "Njia hii bado haijaandikwa. Madarasa mama huirusha kwenye njia ambazo madarasa yanayorithi yanatakiwa kuziandika wenyewe.",
-   "mfano": "darasa Umbo:\n    fafanua eneo(binafsi):\n        rusha KosaLaHaijatekelezwa(\"kila umbo liandike eneo lake\")\n\njaribu:\n    Umbo().eneo()\nshika KosaLaHaijatekelezwa iwe kosa:\n    andika(kosa)"
+   "mfano": "darasa Umbo:\n    unda eneo(binafsi):\n        rusha KosaLaHaijatekelezwa(\"kila umbo liandike eneo lake\")\n\njaribu:\n    Umbo().eneo()\nshika KosaLaHaijatekelezwa iwe kosa:\n    andika(kosa)"
   },
   "KosaLaKujirudia": {
    "maelezo": "Kazi imejiita yenyewe mara nyingi mno bila kufika mwisho. Hakikisha kazi inayojiita ina sharti la kusimama, na kila wito unalikaribia sharti hilo.",
-   "mfano": "fafanua shuka(n):\n    rudisha shuka(n + 1)\n\njaribu:\n    shuka(1)\nshika KosaLaKujirudia:\n    andika(\"Kazi ilijiita bila kikomo\")"
+   "mfano": "unda shuka(n):\n    rudisha shuka(n + 1)\n\njaribu:\n    shuka(1)\nshika KosaLaKujirudia:\n    andika(\"Kazi ilijiita bila kikomo\")"
   },
   "KosaLaKigeuHakijawekwa": {
    "maelezo": "Ndani ya kazi, umetumia kigeu cha ndani kabla ya kukipa thamani. Mara nyingi hutokea unapobadilisha kigeu cha nje ndani ya kazi bila kutangaza `kiulimwengu` au `ya_nje`.",
-   "mfano": "idadi = 0\n\nfafanua ongeza():\n    idadi = idadi + 1\n\njaribu:\n    ongeza()\nshika KosaLaKigeuHakijawekwa:\n    andika(\"Tangaza: kiulimwengu idadi\")"
+   "mfano": "idadi = 0\n\nunda ongeza():\n    idadi = idadi + 1\n\njaribu:\n    ongeza()\nshika KosaLaKigeuHakijawekwa:\n    andika(\"Tangaza: kiulimwengu idadi\")"
   },
   "KosaLaUtekelezaji": {
    "maelezo": "Kosa lililotokea wakati programu inaendeshwa ambalo halimo katika makundi mengine. Soma ujumbe wake kujua kilichotokea.",
@@ -1589,7 +1589,7 @@
   "tovuti.watumiaji.vipambo": {
    "maelezo": "Vipambo vya kulinda mitazamo, kama lazima_aingie kinachomtaka mtumiaji aingie kwanza.",
    "majina": {
-    "lazima_aingie": "Kipambo cha mtazamo: mtumiaji ambaye hajaingia hupelekwa kwenye ukurasa wa kuingia. Mfano: @lazima_aingie juu ya fafanua."
+    "lazima_aingie": "Kipambo cha mtazamo: mtumiaji ambaye hajaingia hupelekwa kwenye ukurasa wa kuingia. Mfano: @lazima_aingie juu ya unda."
    }
   },
   "tovuti.watumiaji.mitazamo": {
@@ -3182,15 +3182,15 @@
    "Maelezo ya fomu": "Orodha ya majina ya nyuga za muundo ambazo hazitaonekana kwenye fomu; nyingine zote huonekana.",
    "usimamizi wa muundo": "Orodha ya nyuga ambazo hazitaonekana kwenye fomu ya kuhariri kitu."
   },
-  "unda": {
-   "swali la hifadhidata": "Hutengeneza kitu kipya, hukihifadhi kwenye hifadhidata na kukirudisha. Mfano: Bidhaa.vitu.unda(jina=\"Sukari\", bei=3200).",
-   "vitu vya muundo": "Hutengeneza kitu kipya, hukihifadhi kwenye hifadhidata na kukirudisha. Mfano: Bidhaa.vitu.unda(jina=\"Sukari\", bei=3200)."
+  "tengeneza": {
+   "swali la hifadhidata": "Hutengeneza kitu kipya, hukihifadhi kwenye hifadhidata na kukirudisha. Mfano: Bidhaa.vitu.tengeneza(jina=\"Sukari\", bei=3200).",
+   "vitu vya muundo": "Hutengeneza kitu kipya, hukihifadhi kwenye hifadhidata na kukirudisha. Mfano: Bidhaa.vitu.tengeneza(jina=\"Sukari\", bei=3200)."
   },
-  "pata_au_unda": {
+  "pata_au_tengeneza": {
    "swali la hifadhidata": "Hutafuta kitu chenye masharti hayo; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa.",
    "vitu vya muundo": "Hutafuta kitu chenye masharti hayo; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa."
   },
-  "sasisha_au_unda": {
+  "sasisha_au_tengeneza": {
    "swali la hifadhidata": "Husasisha kitu kinachotimiza masharti kwa thamani za chaguo_msingi_za; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa.",
    "vitu vya muundo": "Husasisha kitu kinachotimiza masharti kwa thamani za chaguo_msingi_za; kisipopatikana hukiunda. Hurudisha jozi: kitu, na Kweli kama kimeundwa."
   },

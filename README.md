@@ -7,7 +7,7 @@ Chatu ni lugha ya programu kwa Kiswahili. Maneno ya lugha, vijengwa, makosa, mod
 - Jaribu ndani ya kivinjari: https://pro-cms.github.io/chatu/jaribu.html
 
 ```
-fafanua salamu(jina):
+unda salamu(jina):
     kama jina == "":
         rudisha "Habari, mgeni!"
     sivyo:

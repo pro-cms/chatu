@@ -16,40 +16,40 @@
 <h1>Somo la 7: Madarasa</h1>
 <p>Darasa ni kielelezo cha kutengeneza vitu vinavyofanana. Kila kitu kina data yake (sifa) na matendo yake (njia).</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Akaunti:
-    fafanua __anzisha__(binafsi, mmiliki, salio=0):
+    unda __anzisha__(binafsi, mmiliki, salio=0):
         binafsi.mmiliki = mmiliki
         binafsi.salio = salio
 
-    fafanua weka(binafsi, kiasi):
+    unda weka(binafsi, kiasi):
         binafsi.salio = binafsi.salio + kiasi
 
-    fafanua chukua(binafsi, kiasi):
+    unda chukua(binafsi, kiasi):
         kama kiasi &gt; binafsi.salio:
             andika(&quot;Salio halitoshi&quot;)
             rudisha
         binafsi.salio = binafsi.salio - kiasi
 
-    fafanua __maandishi__(binafsi):
+    unda __maandishi__(binafsi):
         rudisha f&quot;Akaunti ya {binafsi.mmiliki}: shilingi {binafsi.salio}&quot;
 
 akaunti = Akaunti(&quot;Asha&quot;, 5000)
 akaunti.weka(2500)
 akaunti.chukua(10000)
 andika(akaunti)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Akaunti</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, mmiliki, salio=<span class="r-n">0</span>):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, mmiliki, salio=<span class="r-n">0</span>):
         <span class="r-v">binafsi</span>.mmiliki = mmiliki
         <span class="r-v">binafsi</span>.salio = salio
 
-    <span class="r-k">fafanua</span> <span class="r-f">weka</span>(<span class="r-v">binafsi</span>, kiasi):
+    <span class="r-k">unda</span> <span class="r-f">weka</span>(<span class="r-v">binafsi</span>, kiasi):
         <span class="r-v">binafsi</span>.salio = <span class="r-v">binafsi</span>.salio + kiasi
 
-    <span class="r-k">fafanua</span> <span class="r-f">chukua</span>(<span class="r-v">binafsi</span>, kiasi):
+    <span class="r-k">unda</span> <span class="r-f">chukua</span>(<span class="r-v">binafsi</span>, kiasi):
         <span class="r-k">kama</span> kiasi &gt; <span class="r-v">binafsi</span>.salio:
             <span class="r-b">andika</span>(<span class="r-s">"Salio halitoshi"</span>)
             <span class="r-k">rudisha</span>
         <span class="r-v">binafsi</span>.salio = <span class="r-v">binafsi</span>.salio - kiasi
 
-    <span class="r-k">fafanua</span> <span class="r-f">__maandishi__</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">__maandishi__</span>(<span class="r-v">binafsi</span>):
         <span class="r-k">rudisha</span> <span class="r-s">f"Akaunti ya {binafsi.mmiliki}: shilingi {binafsi.salio}"</span>
 
 akaunti = <span class="r-w">Akaunti</span>(<span class="r-s">"Asha"</span>, <span class="r-n">5000</span>)
@@ -60,40 +60,40 @@ akaunti.<span class="r-w">chukua</span>(<span class="r-n">10000</span>)
 <h2>Kurithi</h2>
 <p>Darasa linaweza kurithi kutoka darasa jingine na kuongeza yake:</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mnyama:
-    fafanua __anzisha__(binafsi, jina):
+    unda __anzisha__(binafsi, jina):
         binafsi.jina = jina
 
-    fafanua sauti(binafsi):
+    unda sauti(binafsi):
         rudisha &quot;...&quot;
 
-    fafanua jitambulishe(binafsi):
+    unda jitambulishe(binafsi):
         andika(f&quot;{binafsi.jina} husema {binafsi.sauti()}&quot;)
 
 darasa Mbwa(Mnyama):
-    fafanua sauti(binafsi):
+    unda sauti(binafsi):
         rudisha &quot;Hau hau&quot;
 
 darasa Paka(Mnyama):
-    fafanua sauti(binafsi):
+    unda sauti(binafsi):
         rudisha &quot;Nyau&quot;
 
 kwa mnyama katika [Mbwa(&quot;Simba&quot;), Paka(&quot;Mimi&quot;)]:
     mnyama.jitambulishe()">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mnyama</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
         <span class="r-v">binafsi</span>.jina = jina
 
-    <span class="r-k">fafanua</span> <span class="r-f">sauti</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">sauti</span>(<span class="r-v">binafsi</span>):
         <span class="r-k">rudisha</span> <span class="r-s">"..."</span>
 
-    <span class="r-k">fafanua</span> <span class="r-f">jitambulishe</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">jitambulishe</span>(<span class="r-v">binafsi</span>):
         <span class="r-b">andika</span>(<span class="r-s">f"{binafsi.jina} husema {binafsi.sauti()}"</span>)
 
 <span class="r-k">darasa</span> <span class="r-f">Mbwa</span>(Mnyama):
-    <span class="r-k">fafanua</span> <span class="r-f">sauti</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">sauti</span>(<span class="r-v">binafsi</span>):
         <span class="r-k">rudisha</span> <span class="r-s">"Hau hau"</span>
 
 <span class="r-k">darasa</span> <span class="r-f">Paka</span>(Mnyama):
-    <span class="r-k">fafanua</span> <span class="r-f">sauti</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">sauti</span>(<span class="r-v">binafsi</span>):
         <span class="r-k">rudisha</span> <span class="r-s">"Nyau"</span>
 
 <span class="r-k">kwa</span> mnyama <span class="r-k">katika</span> [<span class="r-w">Mbwa</span>(<span class="r-s">"Simba"</span>), <span class="r-w">Paka</span>(<span class="r-s">"Mimi"</span>)]:

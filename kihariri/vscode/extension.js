@@ -140,7 +140,7 @@ function alama(hati) {
   const rundo = [];
   for (let i = 0; i < hati.lineCount; i++) {
     const mstari = hati.lineAt(i);
-    const m = /^(\s*)(?:sambamba\s+)?(fafanua|darasa)\s+([\p{L}_][\p{L}\p{N}_]*)/u.exec(mstari.text);
+    const m = /^(\s*)(?:sambamba\s+)?(unda|darasa)\s+([\p{L}_][\p{L}\p{N}_]*)/u.exec(mstari.text);
     if (!m) continue;
     const kina = m[1].length;
     const a = new vscode.DocumentSymbol(

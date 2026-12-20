@@ -28,6 +28,7 @@ The rest of the repository is in Swahili; this file is in English because it is 
 
 | Python | Before | Now | Reason |
 | --- | --- | --- | --- |
+| `def` | `fafanua` | `unda` | Says what it does: creates a function and names it. Nuru uses it. |
 | `print` | `chapa` | `andika` | Owner's choice; also what Nuru, Kwenda and pyswahili use. |
 | `else` | `vinginevyo` | `sivyo` | Shorter; used by Nuru and Kwenda. |
 | `except` | `isipokuwa` | `shika` | `isipokuwa` means "unless", which misdescribes it. `jaribu`/`shika` (try/catch) is what Kwenda uses. |
@@ -38,7 +39,7 @@ The rest of the repository is in Swahili; this file is in English because it is 
 | `global` | `kimataifa` | `kiulimwengu` | `kimataifa` means international. |
 | `nonlocal` | `si_ndani` | `ya_nje` | Says what it is (the outer function's variable) instead of what it is not. |
 
-Kept after review: `fafanua` (def), although Nuru uses `unda` and Kwenda `kazi`. `kazi` and `unda` are too useful as ordinary names (`kazi` = task/function, `unda` = create a record).
+**`def` is `unda` (owner's decision, 20 Dec 2026), replacing `fafanua`.** `fafanua` means "explain or clarify", which translates the English word "define" but not what `def` does: it creates a function object and binds a name to it. `unda` ("create") says that, and Nuru uses the same word. The cost is that `unda` can no longer be a user's variable name, and the Django pack's `create` became `tengeneza` (`Kitabu.vitu.tengeneza(...)`, `pata_au_tengeneza`, `sasisha_au_tengeneza`).
 
 Library names were also reviewed while their definitions were written; 34 misleading ones were renamed (for example `ni_tupu` to `ni_hakuna` for `isnull`, `nukuu` to `simba_anwani` for URL quoting, `NjiaTupu` to `NjiaYaJina` for `PurePath`).
 

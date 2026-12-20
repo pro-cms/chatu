@@ -1,21 +1,21 @@
 # Madarasa na kushughulikia makosa.
 
 darasa Akaunti:
-    fafanua __anzisha__(binafsi, mmiliki, salio=0):
+    unda __anzisha__(binafsi, mmiliki, salio=0):
         binafsi.mmiliki = mmiliki
         binafsi.salio = salio
 
-    fafanua weka_pesa(binafsi, kiasi):
+    unda weka_pesa(binafsi, kiasi):
         kama kiasi <= 0:
             rusha KosaLaThamani("kiasi lazima kiwe zaidi ya sifuri")
         binafsi.salio += kiasi
 
-    fafanua toa_pesa(binafsi, kiasi):
+    unda toa_pesa(binafsi, kiasi):
         kama kiasi > binafsi.salio:
             rusha KosaLaThamani("salio halitoshi")
         binafsi.salio -= kiasi
 
-    fafanua __maandishi__(binafsi):
+    unda __maandishi__(binafsi):
         rudisha f"Akaunti ya {binafsi.mmiliki}: TZS {binafsi.salio:,}"
 
 

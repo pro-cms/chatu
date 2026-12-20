@@ -37,7 +37,7 @@ darasa Bidhaa(miundo.Muundo):
     bei = miundo.UgaWaNamba()
     ipo_dukani = miundo.UgaWaBuli(chaguo_msingi=Kweli)
 
-    fafanua __maandishi__(binafsi):
+    unda __maandishi__(binafsi):
         rudisha binafsi.jina
 ```
 
@@ -46,7 +46,7 @@ Kila unapobadilisha miundo, endesha `chatu andaa hifadhidata`.
 ## Kutafuta na kuhifadhi
 
 ```
-Bidhaa.vitu.unda(jina="Sukari", bei=3200)
+Bidhaa.vitu.tengeneza(jina="Sukari", bei=3200)
 
 zote = Bidhaa.vitu.zote()
 rahisi = Bidhaa.vitu.chuja(bei__ndogo_kuliko=5000).panga_kwa("bei")
@@ -63,7 +63,7 @@ Viambishi vya kuchuja: `__ina`, `__inaanza_na`, `__kubwa_kuliko`, `__ndogo_kulik
 kutoka tovuti.vipengele leta Ukurasa, Kichwa, Jedwali
 kutoka .miundo leta Bidhaa
 
-fafanua orodha_ya_bidhaa(ombi):
+unda orodha_ya_bidhaa(ombi):
     ukurasa = Ukurasa("Bidhaa")
     ukurasa.ongeza(
         Kichwa("Bidhaa zetu"),
@@ -78,9 +78,9 @@ fafanua orodha_ya_bidhaa(ombi):
 kutoka tovuti.mkato leta elekeza
 kutoka tovuti.vipengele leta Ukurasa, Fomu, Ingizo
 
-fafanua ongeza_bidhaa(ombi):
+unda ongeza_bidhaa(ombi):
     kama ombi.imetumwa:
-        Bidhaa.vitu.unda(jina=ombi.TUMA["jina"], bei=namba(ombi.TUMA["bei"]))
+        Bidhaa.vitu.tengeneza(jina=ombi.TUMA["jina"], bei=namba(ombi.TUMA["bei"]))
         rudisha elekeza("/bidhaa/")
     ukurasa = Ukurasa("Ongeza bidhaa")
     ukurasa.ongeza(Fomu(Ingizo("jina", "Jina"), Ingizo("bei", "Bei", aina="namba"),

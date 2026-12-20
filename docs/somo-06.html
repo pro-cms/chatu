@@ -15,51 +15,55 @@
 <main class="somo">
 <h1>Somo la 6: Kazi</h1>
 <p>Kazi ni kipande cha programu chenye jina. Unakiandika mara moja na kukiita mara nyingi.</p>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua salimu(jina):
+<p>Neno <code>unda</code> huunda kazi. Baada yake huja jina la kazi, kisha mabano yenye hoja (taarifa ambazo kazi inahitaji), kisha nukta-pacha. Maagizo ya kazi husogezwa ndani chini yake.</p>
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="unda salimu(jina):
     andika(f&quot;Habari, {jina}!&quot;)
 
 salimu(&quot;Asha&quot;)
-salimu(&quot;Juma&quot;)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">salimu</span>(jina):
+salimu(&quot;Juma&quot;)">Jaribu</button><pre><code><span class="r-k">unda</span> <span class="r-f">salimu</span>(jina):
     <span class="r-b">andika</span>(<span class="r-s">f"Habari, {jina}!"</span>)
 
 <span class="r-w">salimu</span>(<span class="r-s">"Asha"</span>)
 <span class="r-w">salimu</span>(<span class="r-s">"Juma"</span>)</code></pre></div>
+<p>Mistari miwili ya kwanza inaunda kazi tu; haiandiki chochote. Maagizo yake huendeshwa pale unapoiita kwa jina lake na mabano: <code>salimu(&quot;Asha&quot;)</code>. Kila unapoiita, huendeshwa upya.</p>
+<div class="jedwali"><table><thead><tr><th>Sehemu</th><th>Maana yake</th></tr></thead><tbody><tr><td><code>unda</code></td><td>neno la lugha linalounda kazi</td></tr><tr><td><code>salimu</code></td><td>jina la kazi; unalichagua wewe</td></tr><tr><td><code>(jina)</code></td><td>hoja: taarifa ambayo kazi inapokea kila inapoitwa</td></tr><tr><td><code>:</code></td><td>mwanzo wa maagizo ya kazi</td></tr><tr><td>mistari iliyosogezwa ndani</td><td>maagizo yanayoendeshwa kazi inapoitwa</td></tr></tbody></table></div>
+<p>Kazi lazima iundwe kabla ya mstari unaoiita, kwa sababu programu husomwa kutoka juu kwenda chini.</p>
 <h2>Kurudisha jibu</h2>
 <p><code>rudisha</code> hutoa jibu kwa aliyeita kazi:</p>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua eneo_la_mstatili(urefu_wake, upana):
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="unda eneo_la_mstatili(urefu_wake, upana):
     rudisha urefu_wake * upana
 
 shamba = eneo_la_mstatili(20, 15)
-andika(&quot;Eneo ni&quot;, shamba)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">eneo_la_mstatili</span>(urefu_wake, upana):
+andika(&quot;Eneo ni&quot;, shamba)">Jaribu</button><pre><code><span class="r-k">unda</span> <span class="r-f">eneo_la_mstatili</span>(urefu_wake, upana):
     <span class="r-k">rudisha</span> urefu_wake * upana
 
 shamba = <span class="r-w">eneo_la_mstatili</span>(<span class="r-n">20</span>, <span class="r-n">15</span>)
 <span class="r-b">andika</span>(<span class="r-s">"Eneo ni"</span>, shamba)</code></pre></div>
 <h2>Thamani za kuanzia</h2>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua bei_na_kodi(bei, kodi=18):
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="unda bei_na_kodi(bei, kodi=18):
     rudisha bei + bei * kodi / 100
 
 andika(bei_na_kodi(1000))
-andika(bei_na_kodi(1000, kodi=10))">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">bei_na_kodi</span>(bei, kodi=<span class="r-n">18</span>):
+andika(bei_na_kodi(1000, kodi=10))">Jaribu</button><pre><code><span class="r-k">unda</span> <span class="r-f">bei_na_kodi</span>(bei, kodi=<span class="r-n">18</span>):
     <span class="r-k">rudisha</span> bei + bei * kodi / <span class="r-n">100</span>
 
 <span class="r-b">andika</span>(<span class="r-w">bei_na_kodi</span>(<span class="r-n">1000</span>))
 <span class="r-b">andika</span>(<span class="r-w">bei_na_kodi</span>(<span class="r-n">1000</span>, kodi=<span class="r-n">10</span>))</code></pre></div>
 <h2>Kazi inayoita kazi nyingine</h2>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua ni_shufwa(n):
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="unda ni_shufwa(n):
     rudisha n % 2 == 0
 
-fafanua hesabu_shufwa(namba_zote):
+unda hesabu_shufwa(namba_zote):
     idadi = 0
     kwa n katika namba_zote:
         kama ni_shufwa(n):
             idadi = idadi + 1
     rudisha idadi
 
-andika(hesabu_shufwa([3, 8, 12, 7, 20]))">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">ni_shufwa</span>(n):
+andika(hesabu_shufwa([3, 8, 12, 7, 20]))">Jaribu</button><pre><code><span class="r-k">unda</span> <span class="r-f">ni_shufwa</span>(n):
     <span class="r-k">rudisha</span> n % <span class="r-n">2</span> == <span class="r-n">0</span>
 
-<span class="r-k">fafanua</span> <span class="r-f">hesabu_shufwa</span>(namba_zote):
+<span class="r-k">unda</span> <span class="r-f">hesabu_shufwa</span>(namba_zote):
     idadi = <span class="r-n">0</span>
     <span class="r-k">kwa</span> n <span class="r-k">katika</span> namba_zote:
         <span class="r-k">kama</span> <span class="r-w">ni_shufwa</span>(n):

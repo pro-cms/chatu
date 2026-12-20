@@ -1,7 +1,7 @@
 """Huandaa msimbo wa Chatu ili Python iuendeshe.
 
 Hatua tatu:
-1. Maneno ya lugha (kama, kwa, fafanua, ...) na majina maalum (__anzisha__)
+1. Maneno ya lugha (kama, kwa, unda, ...) na majina maalum (__anzisha__)
    hubadilishwa kuwa ya Python. Mistari hubaki ile ile.
 2. Msimbo husomwa kuwa mti wa sintaksia.
 3. Sifa (x.neno), hoja zenye majina na kauli za `leta` zinazotumia maneno ya

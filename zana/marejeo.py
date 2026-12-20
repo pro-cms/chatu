@@ -35,7 +35,7 @@ def rangi(msimbo):
             kabla = msimbo[m.start() - 1:m.start()]
             if kabla == ".":
                 aina = "w" if baada == "(" else ""
-            elif lililopita in ("fafanua", "darasa"):
+            elif lililopita in ("unda", "darasa"):
                 aina = "f"
             elif maandishi in _THAMANI:
                 aina = "t"
@@ -241,7 +241,7 @@ kwa mfano <code>shika KosaLaUtafutaji</code> hushika <code>KosaLaFaharasa</code>
 
 _MIFANO_YA_MAKOSA = {
     "mfano_wa_kosa": 'bei = 500\nandika(be * 2)',
-    "shika": '''fafanua soma_umri(maandishi_ya_umri):
+    "shika": '''unda soma_umri(maandishi_ya_umri):
     jaribu:
         umri = namba(maandishi_ya_umri)
     shika KosaLaThamani:
@@ -255,7 +255,7 @@ _MIFANO_YA_MAKOSA = {
 
 soma_umri("25")
 soma_umri("ishirini")''',
-    "rusha": '''fafanua toa_fedha(salio, kiasi):
+    "rusha": '''unda toa_fedha(salio, kiasi):
     kama kiasi <= 0:
         rusha KosaLaThamani("kiasi lazima kiwe zaidi ya sifuri")
     kama kiasi > salio:
@@ -269,7 +269,7 @@ shika KosaLaThamani iwe kosa:
     "lako": '''darasa KosaLaSalio(Kosa):
     """Hurushwa salio lisipotosha."""
 
-    fafanua __anzisha__(binafsi, salio, kiasi):
+    unda __anzisha__(binafsi, salio, kiasi):
         mzazi().__anzisha__(f"unahitaji {kiasi}, una {salio}")
         binafsi.pungufu = kiasi - salio
 
@@ -278,7 +278,7 @@ jaribu:
 shika KosaLaSalio iwe kosa:
     andika(kosa)
     andika("Pungufu:", kosa.pungufu)''',
-    "chanzo": '''fafanua soma_bei(maandishi_ya_bei):
+    "chanzo": '''unda soma_bei(maandishi_ya_bei):
     jaribu:
         rudisha namba(maandishi_ya_bei)
     shika KosaLaThamani iwe kosa:
@@ -475,7 +475,7 @@ def amri_html():
 # -------------------------------------------------------------------- marejeo
 def marejeo_html():
     kadi = [
-        ("maneno.html", "Maneno ya lugha", f"Maneno {len(maelezo.MANENO)} ya lugha: kama, kwa, fafanua, darasa na mengine."),
+        ("maneno.html", "Maneno ya lugha", f"Maneno {len(maelezo.MANENO)} ya lugha: kama, kwa, unda, darasa na mengine."),
         ("vijengwa.html", "Vijengwa", f"Kazi na aina {len(maelezo.VIJENGWA)} zilizo tayari: andika, urefu, orodha, masafa."),
         ("makosa.html", "Makosa", f"Jinsi ya kusoma, kushika na kurusha makosa, na maana ya makosa yote {len(maelezo.MAKOSA)}."),
         ("aina.html", "Aina na njia zake", "Njia za maandishi, orodha, kamusi, seti, namba na faili."),

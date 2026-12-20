@@ -30,7 +30,7 @@ Soma mstari wa mwisho kwanza: unasema nini kimeharibika.
 ## Kushughulikia makosa
 
 ```chatu
-fafanua gawa_salama(a, b):
+unda gawa_salama(a, b):
     jaribu:
         rudisha a / b
     shika KosaLaKugawaKwaSifuri:

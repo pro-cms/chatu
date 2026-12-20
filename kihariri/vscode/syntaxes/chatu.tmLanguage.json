@@ -1125,7 +1125,7 @@
     },
     {
      "name": "storage.type.function.chatu",
-     "match": "(?<!\\.)\\b(fafanua|lamda)\\b"
+     "match": "(?<!\\.)\\b(lamda|unda)\\b"
     },
     {
      "name": "storage.type.class.chatu",
@@ -1181,7 +1181,7 @@
    "patterns": [
     {
      "name": "meta.function-call.chatu",
-     "begin": "(?<!\\.)\\b(?!(?:kiulimwengu|thibitisha|hatimaye|sambamba|au_kama|endelea|fafanua|rudisha|zalisha|Hakuna|darasa|jaribu|katika|kutoka|subiri|wakati|ya_nje|Kweli|Uongo|lamda|rusha|shika|sivyo|tumia|vunja|futa|kama|leta|pita|iwe|kwa|au|na|ni|si)\\b)([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
+     "begin": "(?<!\\.)\\b(?!(?:kiulimwengu|thibitisha|hatimaye|sambamba|au_kama|endelea|rudisha|zalisha|Hakuna|darasa|jaribu|katika|kutoka|subiri|wakati|ya_nje|Kweli|Uongo|lamda|rusha|shika|sivyo|tumia|vunja|futa|kama|leta|pita|unda|iwe|kwa|au|na|ni|si)\\b)([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
      "beginCaptures": {
       "1": {
        "patterns": [
@@ -1649,7 +1649,7 @@
    "patterns": [
     {
      "name": "meta.function.chatu",
-     "begin": "^\\s*(?:(sambamba)\\s+)?(fafanua)\\s+([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
+     "begin": "^\\s*(?:(sambamba)\\s+)?(unda)\\s+([[:alpha:]_][[:alnum:]_]*)\\s*(\\()",
      "beginCaptures": {
       "1": {
        "name": "storage.modifier.async.chatu"

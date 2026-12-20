@@ -1,6 +1,6 @@
 # Programu ya kwanza: salamu.
 
-fafanua salamu(jina):
+unda salamu(jina):
     kama jina == "":
         rudisha "Habari, mgeni!"
     sivyo:

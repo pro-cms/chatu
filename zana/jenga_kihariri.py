@@ -185,7 +185,7 @@ def sarufi():
          "patterns": [{"include": "#usemi"}]},
         {"name": "variable.parameter.function.chatu", "match": JINA},
     ]
-    fafanua = kamusi.MANENO_MSINGI_KINYUME["def"]
+    unda = kamusi.MANENO_MSINGI_KINYUME["def"]
     darasa = kamusi.MANENO_MSINGI_KINYUME["class"]
     sambamba = kamusi.MANENO_MSINGI_KINYUME["async"]
     leta = kamusi.MANENO_MSINGI_KINYUME["import"]
@@ -314,7 +314,7 @@ def sarufi():
         }]},
         "kazi": {"patterns": [{
             "name": "meta.function.chatu",
-            "begin": rf"^\s*(?:({sambamba})\s+)?({fafanua})\s+({JINA})\s*(\()",
+            "begin": rf"^\s*(?:({sambamba})\s+)?({unda})\s+({JINA})\s*(\()",
             "beginCaptures": {
                 "1": {"name": "storage.modifier.async.chatu"},
                 "2": {"name": "storage.type.function.chatu"},

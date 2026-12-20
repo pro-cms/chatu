@@ -21,13 +21,13 @@ kutoka tovuti.mkato leta onyesha, pata_au_404
 kutoka tovuti.majibu leta Jibu
 kutoka tovuti leta miundo
 
-fafanua kwa_kiolezo(ombi):
+unda kwa_kiolezo(ombi):
     rudisha onyesha(ombi, "orodha.html", {"vitu": Kitu.vitu.panga_kwa("jina")})
 
-fafanua kimoja(ombi, kitambulisho):
+unda kimoja(ombi, kitambulisho):
     rudisha Jibu(pata_au_404(Kitu, ufunguo_mkuu=kitambulisho).jina)
 
-fafanua maswali(ombi):
+unda maswali(ombi):
     a = Kitu.vitu.chuja(jina__ina="CHATU").idadi()
     b = Kitu.vitu.chuja(tarehe__mwaka__kubwa_au_sawa=2020).bila(jina__inaanza_na="z").idadi()
     c = Kitu.vitu.chuja(miundo.Q(jina__ina_hasa="Chatu") | miundo.Q(kitambulisho=999)).wa_kwanza()
@@ -38,7 +38,7 @@ fafanua maswali(ombi):
         e = maandishi(kosa)
     rudisha Jibu(f"{a}|{b}|{c}|{d}|{e}")
 
-fafanua bovu(ombi):
+unda bovu(ombi):
     rudisha 1 / 0
 '''
 

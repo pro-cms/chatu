@@ -334,11 +334,11 @@ gari.rangi = <span class="r-s">"bluu"</span>
 </section>
 <section class="neno" id="vigeu"><h3><code>vigeu</code><a class="nanga" href="#vigeu" aria-label="Kiungo cha vigeu">#</a></h3><p>Hurudisha kamusi ya sifa za kitu na thamani zake. Bila hoja, ni sawa na <code>za_ndani()</code>.</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mtu:
-    fafanua __anzisha__(binafsi):
+    unda __anzisha__(binafsi):
         binafsi.jina = &quot;Asha&quot;
 
 andika(vigeu(Mtu()))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mtu</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>):
         <span class="r-v">binafsi</span>.jina = <span class="r-s">"Asha"</span>
 
 <span class="r-b">andika</span>(<span class="r-b">vigeu</span>(<span class="r-w">Mtu</span>()))</code></pre></div>
@@ -355,21 +355,21 @@ b = a
 </section>
 <section class="neno" id="mzazi"><h3><code>mzazi</code><a class="nanga" href="#mzazi" aria-label="Kiungo cha mzazi">#</a></h3><p>Ndani ya njia ya darasa, hukupa darasa mzazi ili uite njia yake. Hutumika zaidi kuita <code>__anzisha__</code> ya mzazi kabla ya kuongeza mambo ya darasa lako.</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mtu:
-    fafanua __anzisha__(binafsi, jina):
+    unda __anzisha__(binafsi, jina):
         binafsi.jina = jina
 
 darasa Mwanafunzi(Mtu):
-    fafanua __anzisha__(binafsi, jina, shule):
+    unda __anzisha__(binafsi, jina, shule):
         mzazi().__anzisha__(jina)
         binafsi.shule = shule
 
 m = Mwanafunzi(&quot;Neema&quot;, &quot;Azania&quot;)
 andika(m.jina, m.shule)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mtu</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
         <span class="r-v">binafsi</span>.jina = jina
 
 <span class="r-k">darasa</span> <span class="r-f">Mwanafunzi</span>(Mtu):
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina, shule):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina, shule):
         <span class="r-b">mzazi</span>().<span class="r-w">__anzisha__</span>(jina)
         <span class="r-v">binafsi</span>.shule = shule
 
@@ -378,21 +378,21 @@ m = <span class="r-w">Mwanafunzi</span>(<span class="r-s">"Neema"</span>, <span 
 </section>
 <section class="neno" id="sifa"><h3><code>sifa</code><a class="nanga" href="#sifa" aria-label="Kiungo cha sifa">#</a></h3><p>Kipambo kinachogeuza njia ya darasa kuwa sifa: unaisoma bila mabano, lakini thamani yake hukokotolewa kila unapoisoma.</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mstatili:
-    fafanua __anzisha__(binafsi, urefu_wake, upana):
+    unda __anzisha__(binafsi, urefu_wake, upana):
         binafsi.urefu_wake = urefu_wake
         binafsi.upana = upana
 
     @sifa
-    fafanua eneo(binafsi):
+    unda eneo(binafsi):
         rudisha binafsi.urefu_wake * binafsi.upana
 
 andika(Mstatili(4, 5).eneo)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mstatili</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, urefu_wake, upana):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, urefu_wake, upana):
         <span class="r-v">binafsi</span>.urefu_wake = urefu_wake
         <span class="r-v">binafsi</span>.upana = upana
 
     @<span class="r-b">sifa</span>
-    <span class="r-k">fafanua</span> <span class="r-f">eneo</span>(<span class="r-v">binafsi</span>):
+    <span class="r-k">unda</span> <span class="r-f">eneo</span>(<span class="r-v">binafsi</span>):
         <span class="r-k">rudisha</span> <span class="r-v">binafsi</span>.urefu_wake * <span class="r-v">binafsi</span>.upana
 
 <span class="r-b">andika</span>(<span class="r-w">Mstatili</span>(<span class="r-n">4</span>, <span class="r-n">5</span>).eneo)</code></pre></div>
@@ -400,31 +400,31 @@ andika(Mstatili(4, 5).eneo)">Jaribu</button><pre><code><span class="r-k">darasa<
 <section class="neno" id="njia_tuli"><h3><code>njia_tuli</code><a class="nanga" href="#njia_tuli" aria-label="Kiungo cha njia_tuli">#</a></h3><p>Kipambo kinachofanya njia ya darasa isipokee <code>binafsi</code>: ni kazi ya kawaida iliyowekwa ndani ya darasa kwa mpangilio tu.</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Hesabu:
     @njia_tuli
-    fafanua mara_mbili(x):
+    unda mara_mbili(x):
         rudisha x * 2
 
 andika(Hesabu.mara_mbili(8))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Hesabu</span>:
     @<span class="r-b">njia_tuli</span>
-    <span class="r-k">fafanua</span> <span class="r-f">mara_mbili</span>(x):
+    <span class="r-k">unda</span> <span class="r-f">mara_mbili</span>(x):
         <span class="r-k">rudisha</span> x * <span class="r-n">2</span>
 
 <span class="r-b">andika</span>(Hesabu.<span class="r-w">mara_mbili</span>(<span class="r-n">8</span>))</code></pre></div>
 </section>
 <section class="neno" id="njia_ya_darasa"><h3><code>njia_ya_darasa</code><a class="nanga" href="#njia_ya_darasa" aria-label="Kiungo cha njia_ya_darasa">#</a></h3><p>Kipambo kinachofanya njia ipokee darasa lenyewe (si kitu kimoja) kama hoja ya kwanza. Hutumika zaidi kutengeneza njia mbadala za kuunda vitu.</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Mtu:
-    fafanua __anzisha__(binafsi, jina):
+    unda __anzisha__(binafsi, jina):
         binafsi.jina = jina
 
     @njia_ya_darasa
-    fafanua mgeni(darasa_lenyewe):
+    unda mgeni(darasa_lenyewe):
         rudisha darasa_lenyewe(&quot;Mgeni&quot;)
 
 andika(Mtu.mgeni().jina)">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Mtu</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, jina):
         <span class="r-v">binafsi</span>.jina = jina
 
     @<span class="r-b">njia_ya_darasa</span>
-    <span class="r-k">fafanua</span> <span class="r-f">mgeni</span>(darasa_lenyewe):
+    <span class="r-k">unda</span> <span class="r-f">mgeni</span>(darasa_lenyewe):
         <span class="r-k">rudisha</span> <span class="r-w">darasa_lenyewe</span>(<span class="r-s">"Mgeni"</span>)
 
 <span class="r-b">andika</span>(Mtu.<span class="r-w">mgeni</span>().jina)</code></pre></div>
@@ -447,11 +447,11 @@ andika(za_kiulimwengu()[&quot;bei&quot;])">Jaribu</button><pre><code>bei = <span
 <span class="r-b">andika</span>(<span class="r-b">za_kiulimwengu</span>()[<span class="r-s">"bei"</span>])</code></pre></div>
 </section>
 <section class="neno" id="za_ndani"><h3><code>za_ndani</code><a class="nanga" href="#za_ndani" aria-label="Kiungo cha za_ndani">#</a></h3><p>Hurudisha kamusi ya majina yaliyopo mahali ulipo sasa (kwa mfano ndani ya kazi) na thamani zake.</p>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua onyesha_vigeu():
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="unda onyesha_vigeu():
     a = 1
     rudisha za_ndani()
 
-andika(onyesha_vigeu())">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">onyesha_vigeu</span>():
+andika(onyesha_vigeu())">Jaribu</button><pre><code><span class="r-k">unda</span> <span class="r-f">onyesha_vigeu</span>():
     a = <span class="r-n">1</span>
     <span class="r-k">rudisha</span> <span class="r-b">za_ndani</span>()
 
@@ -471,29 +471,29 @@ andika(onyesha_vigeu())">Jaribu</button><pre><code><span class="r-k">fafanua</sp
 </section>
 <h2>Thamani maalum</h2><p class="chipu"><a href="#Kadhalika"><code>Kadhalika</code></a><a href="#Haijatekelezwa"><code>Haijatekelezwa</code></a></p>
 <section class="neno" id="Kadhalika"><h3><code>Kadhalika</code><a class="nanga" href="#Kadhalika" aria-label="Kiungo cha Kadhalika">#</a></h3><p>Thamani maalum inayoandikwa pia kama <code>...</code>. Humaanisha "na kadhalika" au "sehemu hii itajazwa baadaye". Baadhi ya maktaba za data huitumia kuchagua vipimo vyote.</p>
-<div class="msimbo"><button class="jaribu" type="button" data-msimbo="fafanua nitaijaza_baadaye():
+<div class="msimbo"><button class="jaribu" type="button" data-msimbo="unda nitaijaza_baadaye():
     ...
 
-andika(Kadhalika)">Jaribu</button><pre><code><span class="r-k">fafanua</span> <span class="r-f">nitaijaza_baadaye</span>():
+andika(Kadhalika)">Jaribu</button><pre><code><span class="r-k">unda</span> <span class="r-f">nitaijaza_baadaye</span>():
     ...
 
 <span class="r-b">andika</span>(<span class="r-t">Kadhalika</span>)</code></pre></div>
 </section>
 <section class="neno" id="Haijatekelezwa"><h3><code>Haijatekelezwa</code><a class="nanga" href="#Haijatekelezwa" aria-label="Kiungo cha Haijatekelezwa">#</a></h3><p>Thamani maalum ambayo njia za ulinganisho na hesabu za darasa hurudisha kusema "sijui kufanya hivi na aina hii", ili lugha ijaribu njia nyingine.</p>
 <div class="msimbo"><button class="jaribu" type="button" data-msimbo="darasa Fedha:
-    fafanua __anzisha__(binafsi, kiasi):
+    unda __anzisha__(binafsi, kiasi):
         binafsi.kiasi = kiasi
 
-    fafanua __sawa__(binafsi, nyingine):
+    unda __sawa__(binafsi, nyingine):
         kama si ni_aina(nyingine, Fedha):
             rudisha Haijatekelezwa
         rudisha binafsi.kiasi == nyingine.kiasi
 
 andika(Fedha(5) == Fedha(5))">Jaribu</button><pre><code><span class="r-k">darasa</span> <span class="r-f">Fedha</span>:
-    <span class="r-k">fafanua</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, kiasi):
+    <span class="r-k">unda</span> <span class="r-f">__anzisha__</span>(<span class="r-v">binafsi</span>, kiasi):
         <span class="r-v">binafsi</span>.kiasi = kiasi
 
-    <span class="r-k">fafanua</span> <span class="r-f">__sawa__</span>(<span class="r-v">binafsi</span>, nyingine):
+    <span class="r-k">unda</span> <span class="r-f">__sawa__</span>(<span class="r-v">binafsi</span>, nyingine):
         <span class="r-k">kama</span> <span class="r-k">si</span> <span class="r-b">ni_aina</span>(nyingine, Fedha):
             <span class="r-k">rudisha</span> <span class="r-t">Haijatekelezwa</span>
         <span class="r-k">rudisha</span> <span class="r-v">binafsi</span>.kiasi == nyingine.kiasi
